@@ -1,4 +1,15 @@
+const dns = require('dns');
 const mongoose = require('mongoose');
+
+// On some Windows/dev-sandbox setups, Node's own DNS resolver (c-ares) ends
+// up pointed at a nameserver that refuses queries (commonly 127.0.0.1),
+// even though the OS's own resolver works fine — this breaks the SRV/TXT
+// lookups a `mongodb+srv://` URI needs. If DNS_SERVERS is set, point
+// Node's resolver at it explicitly. Leave unset in normal
+// hosting (Render/Railway/Hostinger) where this isn't an issue.
+if (process.env.DNS_SERVERS) {
+  dns.setServers(process.env.DNS_SERVERS.split(',').map((s) => s.trim()).filter(Boolean));
+}
 
 let connectPromise = null;
 
