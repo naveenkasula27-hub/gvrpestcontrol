@@ -84,31 +84,31 @@ const SERVICES = [
     detail: 'Our Annual Maintenance Contract bundles cockroach, ant and general pest treatment into scheduled visits, so you never have to call in a one-off emergency. Good fit for routine upkeep or before moving into a new home or office.',
     points: ['Scheduled quarterly visits', 'Covers cockroach, ant and general pests', 'Priority emergency call-outs for AMC customers', 'Single annual invoice'],
     priceFrom: 3999, priceUnit: 'per year (1–2 BHK)' },
-  { n: '09', slug: 'lizard-control', name: 'Lizard Control', icon: '🦎',
+  { n: '09', slug: 'lizard-control', name: 'Lizard Control', icon: '🦎', img: 'lizard.webp',
     short: 'Entry-point sealing and repellent treatment to keep geckos and lizards out of living spaces.',
     alt: 'Lizard Control Service in Hyderabad',
     detail: 'Lizards enter through gaps around windows, pipes and ventilation, usually drawn in by the insects they feed on. We combine insect control (removing their food source) with repellent application and entry-point sealing to reduce lizard activity indoors.',
     points: ['Entry-point and gap sealing', 'Repellent spray for walls and corners', 'Paired with insect control for lasting results', 'Safe for homes with kids and pets'],
     priceFrom: 999, priceUnit: 'per visit' },
-  { n: '10', slug: 'spider-control', name: 'Spider Control', icon: '🕷️',
+  { n: '10', slug: 'spider-control', name: 'Spider Control', icon: '🕷️', img: 'spider.webp',
     short: 'Web removal and residual treatment for spiders in garages, storerooms and ceiling corners.',
     alt: 'Spider Control Service in Hyderabad',
     detail: 'Spiders build webs in undisturbed corners, garages, storerooms and false ceilings. We clear existing webs and egg sacs, then apply a residual treatment to commonly webbed areas to prevent regrowth.',
     points: ['Complete web and egg-sac removal', 'Residual treatment for ceilings and corners', 'Covers garages, storerooms and balconies', 'Follow-up visit for heavy infestations'],
     priceFrom: 1199, priceUnit: 'per visit' },
-  { n: '11', slug: 'silverfish-control', name: 'Silverfish Control', icon: '🐛',
+  { n: '11', slug: 'silverfish-control', name: 'Silverfish Control', icon: '🐛', img: 'silverfish.webp',
     short: 'Targeted treatment for silverfish damaging books, wallpaper and stored documents.',
     alt: 'Silverfish Control Service in Hyderabad',
     detail: 'Silverfish thrive in damp, dark areas and feed on paper, book bindings, wallpaper paste and fabric. We treat storage areas, bookshelves and damp corners with a residual spray, and advise on moisture control to prevent recurrence.',
     points: ['Treats bookshelves, storage and damp corners', 'Protects documents, books and wallpaper', 'Moisture-control guidance included', 'Safe, low-odour application'],
     priceFrom: 1099, priceUnit: 'per visit' },
-  { n: '12', slug: 'fly-control', name: 'Fly Control', icon: '🪰',
+  { n: '12', slug: 'fly-control', name: 'Fly Control', icon: '🪰', img: 'fly.webp',
     short: 'Fogging, UV trap placement and sanitation-based treatment for persistent fly problems.',
     alt: 'Fly Control Service in Hyderabad',
     detail: 'Flies breed quickly around kitchens, garbage areas and drains. We combine fogging, UV light trap placement and sanitation recommendations to bring down fly activity indoors and in outdoor dining or kitchen areas.',
     points: ['Fogging and residual treatment', 'UV light trap placement', 'Covers kitchens, drains and garbage areas', 'Suited for homes, restaurants and offices'],
     priceFrom: 1399, priceUnit: 'per visit' },
-  { n: '13', slug: 'snake-control', name: 'Snake Repellent Treatment', icon: '🐍',
+  { n: '13', slug: 'snake-control', name: 'Snake Repellent Treatment', icon: '🐍', img: 'snake.webp',
     short: 'Perimeter repellent treatment and entry-point sealing to deter snakes — not capture or removal.',
     alt: 'Snake Repellent Treatment in Hyderabad',
     detail: 'We are not licensed wildlife handlers and do not capture or remove snakes. What we offer is preventive perimeter repellent treatment, rodent control (removing a key food source) and entry-point sealing around compounds and gardens to reduce the chance of snakes entering the property. For an active snake sighting, contact your local forest department or a licensed snake-rescue service immediately.',
@@ -765,7 +765,7 @@ const aboutBody = `
     <section class="section about-section" style="padding-top:3rem;">
       <div class="container">
         <div class="about__grid">
-          <div class="about__visual"><div class="about__image-card"><img src="assets/images/optimized/about.webp" alt="GVR Pest Control technician inspecting a property in Hyderabad" class="about__img" loading="lazy" width="600" height="480"></div></div>
+          <div class="about__visual"><div class="about__image-card"><img src="assets/images/optimized/founder-portrait.webp" alt="Ganta Raju, Founder of GVR Pest Control" class="about__img" loading="lazy" width="640" height="480"></div></div>
           <div class="about__content">
             ${sectionTag('About GVR Pest Control')}
             <h1 class="section-title">About GVR Pest Control</h1>
@@ -966,7 +966,7 @@ const bookingBody = `
     <section class="section" style="padding-top:2.5rem;">
       <div class="container">
         <div class="about__grid">
-          <div class="about__visual"><div class="about__image-card"><img src="assets/images/optimized/booking.webp" alt="GVR Pest Control technician preparing for an inspection" class="about__img" loading="lazy" width="600" height="420"></div></div>
+          <div class="about__visual"><div class="about__image-card"><img src="assets/images/optimized/founder-portrait.webp" alt="Ganta Raju, Founder of GVR Pest Control" class="about__img" loading="lazy" width="640" height="420"></div></div>
           <div class="contact-form-wrapper">
             <div class="form-card">
               <h3 class="form-card__title">Request a Free Inspection</h3>
