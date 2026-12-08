@@ -647,3 +647,83 @@ html.js-anim .anim-ready.in-view {
    missing the .icon sizing class, rendering oversized on narrow viewports.
    ========================================================================== */
 .btn > svg:not(.icon) { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* ==========================================================================
+   PRODUCTS PAGE — informational showcase (no prices/cart/reviews)
+   ========================================================================== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--color-secondary);
+}
+.product-card__icon {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+.product-card__category {
+  display: inline-block;
+  background: var(--color-accent-lime-light);
+  color: var(--color-accent-lime-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.product-card__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-dark-text);
+  margin: 0;
+}
+.product-card__desc {
+  color: var(--color-muted-text);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.product-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  gap: 10px;
+}
+.product-card__link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.product-card__link:hover { text-decoration: underline; }
+
+/* Nav now carries 8 items (added Products + Gallery) — tighten spacing in
+   the narrower part of the desktop range so "Contact Us" doesn't wrap. */
+@media (min-width: 992px) and (max-width: 1260px) {
+  .nav-desktop__list { gap: 12px; }
+  .nav-link { font-size: 0.85rem; white-space: nowrap; }
+}

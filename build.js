@@ -114,6 +114,12 @@ const SERVICES = [
     detail: 'We are not licensed wildlife handlers and do not capture or remove snakes. What we offer is preventive perimeter repellent treatment, rodent control (removing a key food source) and entry-point sealing around compounds and gardens to reduce the chance of snakes entering the property. For an active snake sighting, contact your local forest department or a licensed snake-rescue service immediately.',
     points: ['Perimeter repellent treatment', 'Rodent control to remove food source', 'Entry-point and gap sealing', 'Does not include snake capture or removal'],
     priceFrom: 1999, priceUnit: 'per visit' },
+  { n: '14', slug: 'anti-termite-piping', name: 'Anti-Termite Piping System', icon: '🧱',
+    short: 'Reticulation piping installed during construction for long-term, re-treatable termite protection.',
+    alt: 'Anti-Termite Piping System Installation in Hyderabad',
+    detail: 'For new builds, a network of perforated pipes is laid into the foundation before flooring, connected to access points around the structure. This lets the soil barrier be topped up or re-treated for years without breaking the floor — a one-time investment that keeps termite protection renewable for the life of the building.',
+    points: ['Installed before flooring during construction', 'Chemical barrier can be re-applied for years without digging', 'Covers the full foundation perimeter', 'Best suited for villas, gated communities and new commercial builds'],
+    priceFrom: 25, priceUnit: 'per sq.ft' },
 ];
 
 // Renders a service's photo, or — for services without a licensed photo yet
@@ -125,6 +131,24 @@ function serviceMedia(s, rel, cls, w, h) {
   }
   return `<div class="${cls} icon-placeholder" role="img" aria-label="${s.alt}"><span class="icon-placeholder__emoji">${s.icon}</span></div>`;
 }
+
+// Informational showcase only — not a store. No prices, no cart, no fake
+// reviews: these are the categories of products/equipment our technicians
+// use during treatment, grouped by the pest they target, each linking to
+// the related service and a WhatsApp enquiry.
+const PRODUCTS = [
+  { category: 'Cockroach', icon: '🪳', name: 'Gel Bait & Residual Spray', desc: 'Low-odour gel bait placed at harbourage points, paired with a residual spray for kitchens and storage areas.', relatedSlug: 'cockroach-control' },
+  { category: 'Termite', icon: '🪵', name: 'Anti-Termite Soil Treatment', desc: 'Approved chemical barrier applied to soil and foundations, backed by a written warranty.', relatedSlug: 'termite-control' },
+  { category: 'Termite', icon: '🧱', name: 'Reticulation Piping System', desc: 'Pre-installed pipe network for new builds, letting the termite barrier be re-applied for years without breaking the floor.', relatedSlug: 'anti-termite-piping' },
+  { category: 'Rodent', icon: '🐀', name: 'Bait Stations & Glue Traps', desc: 'Tamper-resistant bait stations and glue traps placed along rodent runs, entry points and storage areas.', relatedSlug: 'rodent-control' },
+  { category: 'Mosquito', icon: '🦟', name: 'Fogging & Larvicide Treatment', desc: 'Space fogging for adult mosquitoes plus larvicide treatment at breeding sources like drains and stagnant water.', relatedSlug: 'mosquito-control' },
+  { category: 'Bed Bug', icon: '🛏️', name: 'Residual Spray & Steam Treatment', desc: 'Targeted spray and steam treatment for mattresses, bed frames and furniture joints where bed bugs hide.', relatedSlug: 'bed-bug-control' },
+  { category: 'Ant', icon: '🐜', name: 'Colony Bait Treatment', desc: 'Bait formulated to be carried back to the colony, treating the nest rather than just visible trails.', relatedSlug: 'ant-control' },
+  { category: 'Wood Borer', icon: '🪱', name: 'Injection & Surface Treatment', desc: 'Chemical injected into borer holes plus a surface coat to protect furniture, doors and wooden fittings.', relatedSlug: 'wood-borer-control' },
+  { category: 'Lizard', icon: '🦎', name: 'Repellent Spray', desc: 'Repellent application for walls and corners, paired with entry-point sealing to reduce lizard activity.', relatedSlug: 'lizard-control' },
+  { category: 'Fly', icon: '🪰', name: 'UV Light Trap', desc: 'UV trap installation for kitchens and dining areas, combined with residual spray and sanitation guidance.', relatedSlug: 'fly-control' },
+  { category: 'General Pest', icon: '🛡️', name: 'AMC Treatment Kit', desc: 'The combined set of products used across our quarterly General Pest Control (AMC) visits.', relatedSlug: 'general-pest-control' },
+];
 
 const SECTORS = [
   { icon: '🏠', name: 'Residential Homes & Villas' },
@@ -171,11 +195,11 @@ const BRANCHES = [
   { name: 'Golconda Chowrastha (Main Office)', address: 'Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020', mapQuery: 'Golconda Chowrastha, Hyderabad' },
 ];
 
-const LOCALITIES = ['Golconda Chowrastha','Banjara Hills','Jubilee Hills','Gachibowli','Hitec City','Madhapur','Kukatpally','Secunderabad','Ameerpet','Begumpet','Dilsukhnagar','Mehdipatnam','Tolichowki','Manikonda','Kondapur','Charminar Area','Uppal','LB Nagar','Miyapur','Chandanagar','Bachupally','Alwal','Malkajgiri','Attapur','Nizampet','Shamshabad','Patancheru','Vanasthalipuram','Nagole','Kompally'];
+const LOCALITIES = ['Golconda Chowrastha','Banjara Hills','Jubilee Hills','Gachibowli','Hitec City','Madhapur','Kukatpally','Secunderabad','Ameerpet','Begumpet','Dilsukhnagar','Mehdipatnam','Tolichowki','Manikonda','Kondapur','Charminar Area','Uppal','LB Nagar','Miyapur','Chandanagar','Bachupally','Alwal','Malkajgiri','Attapur','Nizampet','Shamshabad','Patancheru','Vanasthalipuram','Nagole','Kompally','Kothapet','Tarnaka','Habsiguda','Narsingi','Nanakramguda','Kokapet','Tellapur','Serilingampally','Rajendranagar','Falaknuma','Himayat Nagar','Khairatabad','Abids','Punjagutta','Somajiguda','Sainikpuri','Bowenpally','ECIL','Nacharam'];
 
-// Nearby Telangana towns served on request, outside the core Hyderabad
-// coverage area above — confirm availability before promising a visit.
-const TELANGANA_TOWNS = ['Warangal','Nizamabad','Karimnagar','Khammam','Siddipet','Nalgonda','Mahbubnagar','Sangareddy','Medak','Rangareddy'];
+// All 33 districts of Telangana — service outside core Hyderabad coverage
+// is on request for larger bookings; confirm availability before promising a visit.
+const TELANGANA_TOWNS = ['Rangareddy','Medchal-Malkajgiri','Sangareddy','Medak','Siddipet','Vikarabad','Nalgonda','Suryapet','Yadadri Bhuvanagiri','Warangal','Hanumakonda','Jangaon','Mahabubabad','Bhadradri Kothagudem','Khammam','Mahabubnagar','Nagarkurnool','Wanaparthy','Jogulamba Gadwal','Narayanpet','Nirmal','Nizamabad','Jagtial','Peddapalli','Rajanna Sircilla','Kamareddy','Adilabad','Kumuram Bheem Asifabad','Mancherial','Jayashankar Bhupalapally','Mulugu','Karimnagar'];
 
 const FAQS = [
   ['What pest control services does GVR Pest Control provide?', 'We provide cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control (AMC) services for homes and businesses across Hyderabad.'],
@@ -184,7 +208,7 @@ const FAQS = [
   ['Do you provide commercial pest control?', 'Yes — offices, restaurants, hospitals, schools, warehouses and other commercial sites, with scheduled or AMC-based plans.'],
   ['Do you offer Annual Maintenance Contracts (AMC)?', 'Yes, our General Pest Control AMC covers scheduled quarterly visits under one annual plan.'],
   [`How can I contact GVR Pest Control?`, `Call <a href="tel:${PHONE_TEL}" class="text-link">${PHONE_DISPLAY}</a> or use the booking form to request a free inspection.`],
-  ['Do you serve areas across Hyderabad and Telangana?', 'Yes, we serve customers across Hyderabad, and travel to nearby Telangana towns on request for larger bookings. Contact our team to confirm availability for your exact location.'],
+  ['Do you serve areas across Hyderabad and Telangana?', 'Yes, we serve customers across Hyderabad, and travel to all 33 districts of Telangana on request for larger bookings. Contact our team to confirm availability for your exact location.'],
 ];
 
 // Early-warning signs, shown per pest so visitors can self-identify a problem
@@ -237,7 +261,8 @@ const SERVICE_NAV_ICONS = {
 function nav(rel, active) {
   const items = [
     ['Home', 'index.html'], ['About', 'about.html'], ['Services', 'services.html'],
-    ['Sectors', 'sectors.html'], ['Pricing', 'pricing.html'], ['Contact Us', 'contact.html']
+    ['Products', 'products.html'], ['Gallery', 'gallery.html'], ['Sectors', 'sectors.html'],
+    ['Pricing', 'pricing.html'], ['Contact Us', 'contact.html']
   ];
   const servicesDropdown = `
       <div class="nav-dropdown">
@@ -398,6 +423,7 @@ function footerAndChrome(rel) {
           <ul class="footer__links">
             <li><a href="${rel}about.html">About</a></li>
             <li><a href="${rel}services.html">Services</a></li>
+            <li><a href="${rel}products.html">Products</a></li>
             <li><a href="${rel}sectors.html">Sectors We Serve</a></li>
             <li><a href="${rel}pricing.html">Pricing</a></li>
             <li><a href="${rel}branches.html">Branches</a></li>
@@ -1039,8 +1065,8 @@ const areasBody = `
       <div class="container">
         <div class="section-header text-center">
           ${sectionTag('Beyond Hyderabad')}
-          <h2 class="section-title">We Also Serve Across Telangana</h2>
-          <p class="section-subtitle">On request, our team travels to nearby Telangana towns for larger residential and commercial bookings.</p>
+          <h2 class="section-title">Statewide Service Across All 33 Districts of Telangana</h2>
+          <p class="section-subtitle">Based in Hyderabad, our team travels across Telangana on request for larger residential and commercial bookings.</p>
         </div>
         <div class="localities__chips localities__chips--center">${TELANGANA_TOWNS.map(t => `<span class="chip">${t}</span>`).join('')}</div>
         <p class="localities__note text-center">Outside Hyderabad, service depends on property size and distance — call or WhatsApp us to confirm availability and scheduling before booking.</p>
@@ -1198,6 +1224,40 @@ writeFile('gallery.html', page('', 'gallery.html', {
   canonical: 'gallery.html', body: galleryBody
 }));
 
+// ---------------- PRODUCTS (informational showcase, not a store) ----------------
+const PRODUCT_CATEGORIES = [...new Set(PRODUCTS.map(p => p.category))];
+const productsBody = `
+    <section class="section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('What We Use')}
+          <h1 class="section-title">Products We Use</h1>
+          <p class="section-subtitle">The categories of treatment products and equipment our technicians carry on every visit — grouped by the pest they target. This is an informational guide, not a store; for pricing or to book a treatment, contact our team.</p>
+        </div>
+        <div class="localities__chips localities__chips--center" style="margin-bottom:2.5rem;">${PRODUCT_CATEGORIES.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+        <div class="product-grid">
+          ${PRODUCTS.map(p => `
+          <div class="product-card">
+            <div class="product-card__icon">${p.icon}</div>
+            <span class="product-card__category">${p.category}</span>
+            <h3 class="product-card__name">${p.name}</h3>
+            <p class="product-card__desc">${p.desc}</p>
+            <div class="product-card__actions">
+              <a href="services/${p.relatedSlug}.html" class="product-card__link">Related Service ${ICONS.arrow}</a>
+              <a href="${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I would like to know more about: ' + p.name)}" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Enquire</span></a>
+            </div>
+          </div>`).join('')}
+        </div>
+        <div class="section-footer-cta text-center" style="margin-top:2.5rem;"><a href="booking.html" class="btn btn--gold">${ICONS.shield}<span>Book Free Inspection</span></a></div>
+      </div>
+    </section>
+`;
+writeFile('products.html', page('', 'products.html', {
+  title: 'Products We Use | GVR Pest Control Hyderabad',
+  description: 'The categories of pest control products and equipment GVR Pest Control uses for cockroach, termite, rodent, mosquito, bed bug, ant, wood borer, lizard, fly and general pest treatments in Hyderabad.',
+  canonical: 'products.html', body: productsBody
+}));
+
 // ---------------- PRIVACY POLICY (real page) ----------------
 const privacyBody = `
     <section class="section" style="padding-top:3rem;">
@@ -1346,7 +1406,7 @@ writeFile('admin-leads.html', adminLeadsBody);
 // ---------------- SITEMAP (auto-generated from real pages + SERVICES) ----------------
 const SITE_ORIGIN = 'https://gvrpestcontrol.in';
 const STATIC_PAGES = [
-  '', 'about.html', 'services.html', 'gallery.html', 'sectors.html', 'pricing.html',
+  '', 'about.html', 'services.html', 'products.html', 'gallery.html', 'sectors.html', 'pricing.html',
   'booking.html', 'branches.html', 'areas-we-serve.html', 'faq.html', 'contact.html',
   'privacy.html', 'terms.html'
 ];
