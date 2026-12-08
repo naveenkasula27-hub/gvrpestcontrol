@@ -451,6 +451,15 @@ function footerAndChrome(rel) {
         </div>
       </div>
 
+      <div class="footer__area-strip">
+        <span class="footer__area-strip__label">Pest Control Across Hyderabad</span>
+        <p class="footer__area-strip__list">${LOCALITIES.join(' &bull; ')}</p>
+      </div>
+      <div class="footer__area-strip">
+        <span class="footer__area-strip__label">Serving Every District in Telangana</span>
+        <p class="footer__area-strip__list">${TELANGANA_TOWNS.join(' &bull; ')}</p>
+      </div>
+
       <div class="footer__bottom">
         <p class="footer__copyright">&copy; 2026 GVR Pest Control. All Rights Reserved.</p>
         <div class="footer__legal">
@@ -1070,6 +1079,7 @@ const areasBody = `
         </div>
         <div class="localities__chips localities__chips--center">${TELANGANA_TOWNS.map(t => `<span class="chip">${t}</span>`).join('')}</div>
         <p class="localities__note text-center">Outside Hyderabad, service depends on property size and distance — call or WhatsApp us to confirm availability and scheduling before booking.</p>
+        <div class="section-footer-cta text-center" style="margin-top:1.5rem;"><a href="tel:${PHONE_TEL}" class="btn btn--gold">${ICONS.phone}<span>Call to Confirm Service in Your District</span></a></div>
       </div>
     </section>
 `;
