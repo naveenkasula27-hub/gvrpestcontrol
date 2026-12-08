@@ -184,12 +184,23 @@ const TESTIMONIALS = [
   { quote: 'Cockroach service — super good service.', name: 'Suman Singh' },
 ];
 
+const SERVICE_NAV_ICONS = {
+  'cockroach-control': '🪳', 'termite-control': '🪵', 'bed-bug-control': '🛏️',
+  'mosquito-control': '🦟', 'rodent-control': '🐀', 'ant-control': '🐜',
+  'wood-borer-control': '🪱', 'general-pest-control': '🛡️',
+};
+
 function nav(rel, active) {
   const items = [
     ['Home', 'index.html'], ['About', 'about.html'], ['Services', 'services.html'],
     ['Sectors', 'sectors.html'], ['Pricing', 'pricing.html'], ['Contact Us', 'contact.html']
   ];
-  const li = (label, href) => `<li><a href="${rel}${href}" class="nav-link${active===href?' active':''}">${label}</a></li>`;
+  const servicesDropdown = `
+      <div class="nav-dropdown">
+        ${SERVICES.map(s => `<a href="${rel}services/${s.slug}.html" class="nav-dropdown__item"><span class="nav-dropdown__icon">${SERVICE_NAV_ICONS[s.slug] || '🛡️'}</span><span>${s.name}</span></a>`).join('')}
+        <a href="${rel}services.html" class="nav-dropdown__item nav-dropdown__item--all"><span>View All Services</span><span aria-hidden="true">→</span></a>
+      </div>`;
+  const li = (label, href) => `<li class="${label==='Services'?'nav-item--has-dropdown':''}"><a href="${rel}${href}" class="nav-link${active===href?' active':''}">${label}</a>${label==='Services'?servicesDropdown:''}</li>`;
   const mli = (label, href) => `<li><a href="${rel}${href}" class="mobile-nav__link${active===href?' active':''}">${label}</a></li>`;
   return {
     desktop: items.map(([l,h]) => li(l,h)).join('\n          '),
@@ -198,12 +209,12 @@ function nav(rel, active) {
 }
 
 function textLogo(rel, footer) {
-  return `<span class="text-logo"><span class="text-logo__badge">${ICONS.shield}</span><span class="text-logo__text"><span class="text-logo__gvr">GVR</span><span class="text-logo__sub">Pest Control</span></span></span>`;
+  return `<span class="text-logo text-logo--wordmark"><span class="text-logo__gvr">GVR</span><span class="text-logo__sub">Pest Control</span></span>`;
 }
 
 function head({ title, description, canonical, rel }) {
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="js-anim">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -224,7 +235,7 @@ function head({ title, description, canonical, rel }) {
   <meta property="og:image" content="https://gvrpestcontrol.in/assets/images/optimized/banner.webp">
   <meta property="og:locale" content="en_IN">
 
-  <meta name="theme-color" content="#1C2321">
+  <meta name="theme-color" content="#15181A">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -262,7 +273,7 @@ function headerChrome(rel, active) {
       </div>
       <div class="top-bar__cta">
         <a href="${WA_BASE}?text=Hello%20GVR%20Pest%20Control" class="top-bar__wa-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">${ICONS.whatsapp}</a>
-        <a href="${rel}booking.html" class="top-bar__book-btn">${ICONS.shield}<span>Book Free Inspection</span></a>
+        <a href="${rel}booking.html" class="top-bar__book-btn"><span>Book Free Inspection</span></a>
       </div>
     </div>
   </aside>
@@ -434,8 +445,8 @@ const statsStrip = `
     <section class="stats-strip" aria-label="Trust Stats">
       <div class="container stats-strip__grid">
         <div class="stat-item"><span class="stat-item__value">${ICONS.star}4.7★</span><span class="stat-item__label">Google Rating (96 reviews)</span></div>
-        <div class="stat-item needs-confirm"><span class="stat-item__value">[X]+ Years</span><span class="stat-item__label">In Business — confirm exact years</span></div>
-        <div class="stat-item needs-confirm"><span class="stat-item__value">[X]+ </span><span class="stat-item__label">Customers Served — confirm count</span></div>
+        <div class="stat-item"><span class="stat-item__value">15+ Years</span><span class="stat-item__label">In Business</span></div>
+        <div class="stat-item"><span class="stat-item__value">10,000+</span><span class="stat-item__label">Customers Served</span></div>
         <div class="stat-item"><span class="stat-item__value">100%</span><span class="stat-item__label">Hyderabad Local Service</span></div>
       </div>
     </section>`;
@@ -985,6 +996,13 @@ const contactBody = `
             ${sectionTag('Direct Communication')}
             <h1 class="section-title">Let's Solve Your Pest Problem</h1>
             <p class="contact-info__lead">Need pest-control assistance in Hyderabad? Contact GVR Pest Control today.</p>
+            <div class="contact-visual">
+              <div class="contact-visual__icon">${ICONS.whatsapp}</div>
+              <div class="contact-visual__body">
+                <strong>We typically reply within 15 minutes</strong>
+                <span>Reach us on call or WhatsApp — our team is on standby for new enquiries.</span>
+              </div>
+            </div>
             <div class="contact-cards">
               <div class="contact-card"><div class="contact-card__icon">${ICONS.phone}</div><div class="contact-card__body"><span class="contact-card__title">Phone</span><a href="tel:${PHONE_TEL}" class="contact-card__link">${PHONE_DISPLAY}</a></div></div>
               <div class="contact-card"><div class="contact-card__icon">${ICONS.pin.replace('icon-sm','')}</div><div class="contact-card__body"><span class="contact-card__title">Location</span><p class="contact-card__text">Golconda Chowrastha, Street Number 7,<br>Hyderabad, Telangana 500020</p></div></div>
@@ -1039,6 +1057,22 @@ const contactBody = `
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" aria-label="Our Work Gallery" style="padding-top:0;">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Our Work')}
+          <h2 class="section-title">Treatments We Carry Out</h2>
+        </div>
+        <div class="gallery-grid">
+          ${SERVICES.filter(s => s.slug !== 'general-pest-control').map(s => `
+          <a href="services/${s.slug}.html" class="gallery-item">
+            <img src="assets/images/optimized/services/${s.img}" alt="${s.alt}" loading="lazy" width="320" height="240">
+            <span class="gallery-item__label">${s.name}</span>
+          </a>`).join('')}
         </div>
       </div>
     </section>

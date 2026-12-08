@@ -425,3 +425,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
   setTimeout(showPromo, 8000);
 })();
+
+// Scroll-reveal animations — progressively tags common content blocks with
+// .anim-ready (CSS starts them faded/offset) and reveals them via
+// IntersectionObserver as they enter the viewport. Falls back to revealing
+// everything immediately if IntersectionObserver is unavailable, so content
+// never gets stuck hidden.
+(function () {
+  var SELECTORS = [
+    '.feature-card', '.service-card', '.testimonial-card', '.stat-item',
+    '.sign-card', '.comparison-table-wrap', '.guarantee__grid > li',
+    '.branch-card', '.pricing-card', '.founder-card', '.faq-item',
+    '.sector-card', '.gallery-item', '.section-header', '.contact-visual'
+  ];
+  var els = document.querySelectorAll(SELECTORS.join(','));
+  if (!els.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in-view'); });
+    return;
+  }
+
+  els.forEach(function (el, i) {
+    el.classList.add('anim-ready');
+    el.style.transitionDelay = Math.min(i % 4, 3) * 80 + 'ms';
+  });
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  els.forEach(function (el) { observer.observe(el); });
+
+  // Safety net: if something goes wrong, nothing stays invisible for long.
+  setTimeout(function () {
+    els.forEach(function (el) { el.classList.add('in-view'); });
+  }, 4000);
+})();
