@@ -84,7 +84,47 @@ const SERVICES = [
     detail: 'Our Annual Maintenance Contract bundles cockroach, ant and general pest treatment into scheduled visits, so you never have to call in a one-off emergency. Good fit for routine upkeep or before moving into a new home or office.',
     points: ['Scheduled quarterly visits', 'Covers cockroach, ant and general pests', 'Priority emergency call-outs for AMC customers', 'Single annual invoice'],
     priceFrom: 3999, priceUnit: 'per year (1–2 BHK)' },
+  { n: '09', slug: 'lizard-control', name: 'Lizard Control', icon: '🦎',
+    short: 'Entry-point sealing and repellent treatment to keep geckos and lizards out of living spaces.',
+    alt: 'Lizard Control Service in Hyderabad',
+    detail: 'Lizards enter through gaps around windows, pipes and ventilation, usually drawn in by the insects they feed on. We combine insect control (removing their food source) with repellent application and entry-point sealing to reduce lizard activity indoors.',
+    points: ['Entry-point and gap sealing', 'Repellent spray for walls and corners', 'Paired with insect control for lasting results', 'Safe for homes with kids and pets'],
+    priceFrom: 999, priceUnit: 'per visit' },
+  { n: '10', slug: 'spider-control', name: 'Spider Control', icon: '🕷️',
+    short: 'Web removal and residual treatment for spiders in garages, storerooms and ceiling corners.',
+    alt: 'Spider Control Service in Hyderabad',
+    detail: 'Spiders build webs in undisturbed corners, garages, storerooms and false ceilings. We clear existing webs and egg sacs, then apply a residual treatment to commonly webbed areas to prevent regrowth.',
+    points: ['Complete web and egg-sac removal', 'Residual treatment for ceilings and corners', 'Covers garages, storerooms and balconies', 'Follow-up visit for heavy infestations'],
+    priceFrom: 1199, priceUnit: 'per visit' },
+  { n: '11', slug: 'silverfish-control', name: 'Silverfish Control', icon: '🐛',
+    short: 'Targeted treatment for silverfish damaging books, wallpaper and stored documents.',
+    alt: 'Silverfish Control Service in Hyderabad',
+    detail: 'Silverfish thrive in damp, dark areas and feed on paper, book bindings, wallpaper paste and fabric. We treat storage areas, bookshelves and damp corners with a residual spray, and advise on moisture control to prevent recurrence.',
+    points: ['Treats bookshelves, storage and damp corners', 'Protects documents, books and wallpaper', 'Moisture-control guidance included', 'Safe, low-odour application'],
+    priceFrom: 1099, priceUnit: 'per visit' },
+  { n: '12', slug: 'fly-control', name: 'Fly Control', icon: '🪰',
+    short: 'Fogging, UV trap placement and sanitation-based treatment for persistent fly problems.',
+    alt: 'Fly Control Service in Hyderabad',
+    detail: 'Flies breed quickly around kitchens, garbage areas and drains. We combine fogging, UV light trap placement and sanitation recommendations to bring down fly activity indoors and in outdoor dining or kitchen areas.',
+    points: ['Fogging and residual treatment', 'UV light trap placement', 'Covers kitchens, drains and garbage areas', 'Suited for homes, restaurants and offices'],
+    priceFrom: 1399, priceUnit: 'per visit' },
+  { n: '13', slug: 'snake-control', name: 'Snake Repellent Treatment', icon: '🐍',
+    short: 'Perimeter repellent treatment and entry-point sealing to deter snakes — not capture or removal.',
+    alt: 'Snake Repellent Treatment in Hyderabad',
+    detail: 'We are not licensed wildlife handlers and do not capture or remove snakes. What we offer is preventive perimeter repellent treatment, rodent control (removing a key food source) and entry-point sealing around compounds and gardens to reduce the chance of snakes entering the property. For an active snake sighting, contact your local forest department or a licensed snake-rescue service immediately.',
+    points: ['Perimeter repellent treatment', 'Rodent control to remove food source', 'Entry-point and gap sealing', 'Does not include snake capture or removal'],
+    priceFrom: 1999, priceUnit: 'per visit' },
 ];
+
+// Renders a service's photo, or — for services without a licensed photo yet
+// (icon-based placeholders until real photos are provided) — a branded icon
+// tile in its place, matching the original image's box so layout never shifts.
+function serviceMedia(s, rel, cls, w, h) {
+  if (s.img) {
+    return `<img src="${rel}assets/images/optimized/services/${s.img}" alt="${s.alt}" class="${cls}" loading="lazy" width="${w}" height="${h}">`;
+  }
+  return `<div class="${cls} icon-placeholder" role="img" aria-label="${s.alt}"><span class="icon-placeholder__emoji">${s.icon}</span></div>`;
+}
 
 const SECTORS = [
   { icon: '🏠', name: 'Residential Homes & Villas' },
@@ -131,7 +171,11 @@ const BRANCHES = [
   { name: 'Golconda Chowrastha (Main Office)', address: 'Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020', mapQuery: 'Golconda Chowrastha, Hyderabad' },
 ];
 
-const LOCALITIES = ['Golconda Chowrastha','Banjara Hills','Jubilee Hills','Gachibowli','Hitec City','Madhapur','Kukatpally','Secunderabad','Ameerpet','Begumpet','Dilsukhnagar','Mehdipatnam','Tolichowki','Manikonda','Kondapur','Charminar Area'];
+const LOCALITIES = ['Golconda Chowrastha','Banjara Hills','Jubilee Hills','Gachibowli','Hitec City','Madhapur','Kukatpally','Secunderabad','Ameerpet','Begumpet','Dilsukhnagar','Mehdipatnam','Tolichowki','Manikonda','Kondapur','Charminar Area','Uppal','LB Nagar','Miyapur','Chandanagar','Bachupally','Alwal','Malkajgiri','Attapur','Nizampet','Shamshabad','Patancheru','Vanasthalipuram','Nagole','Kompally'];
+
+// Nearby Telangana towns served on request, outside the core Hyderabad
+// coverage area above — confirm availability before promising a visit.
+const TELANGANA_TOWNS = ['Warangal','Nizamabad','Karimnagar','Khammam','Siddipet','Nalgonda','Mahbubnagar','Sangareddy','Medak','Rangareddy'];
 
 const FAQS = [
   ['What pest control services does GVR Pest Control provide?', 'We provide cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control (AMC) services for homes and businesses across Hyderabad.'],
@@ -140,7 +184,7 @@ const FAQS = [
   ['Do you provide commercial pest control?', 'Yes — offices, restaurants, hospitals, schools, warehouses and other commercial sites, with scheduled or AMC-based plans.'],
   ['Do you offer Annual Maintenance Contracts (AMC)?', 'Yes, our General Pest Control AMC covers scheduled quarterly visits under one annual plan.'],
   [`How can I contact GVR Pest Control?`, `Call <a href="tel:${PHONE_TEL}" class="text-link">${PHONE_DISPLAY}</a> or use the booking form to request a free inspection.`],
-  ['Do you serve areas across Hyderabad?', 'Yes, we serve customers across Hyderabad. Contact our team to confirm availability for your exact location.'],
+  ['Do you serve areas across Hyderabad and Telangana?', 'Yes, we serve customers across Hyderabad, and travel to nearby Telangana towns on request for larger bookings. Contact our team to confirm availability for your exact location.'],
 ];
 
 // Early-warning signs, shown per pest so visitors can self-identify a problem
@@ -197,7 +241,7 @@ function nav(rel, active) {
   ];
   const servicesDropdown = `
       <div class="nav-dropdown">
-        ${SERVICES.map(s => `<a href="${rel}services/${s.slug}.html" class="nav-dropdown__item"><span class="nav-dropdown__icon">${SERVICE_NAV_ICONS[s.slug] || '🛡️'}</span><span>${s.name}</span></a>`).join('')}
+        ${SERVICES.map(s => `<a href="${rel}services/${s.slug}.html" class="nav-dropdown__item"><span class="nav-dropdown__icon">${s.icon || SERVICE_NAV_ICONS[s.slug] || '🛡️'}</span><span>${s.name}</span></a>`).join('')}
         <a href="${rel}services.html" class="nav-dropdown__item nav-dropdown__item--all"><span>View All Services</span><span aria-hidden="true">→</span></a>
       </div>`;
   const li = (label, href) => `<li class="${label==='Services'?'nav-item--has-dropdown':''}"><a href="${rel}${href}" class="nav-link${active===href?' active':''}">${label}</a>${label==='Services'?servicesDropdown:''}</li>`;
@@ -208,8 +252,17 @@ function nav(rel, active) {
   };
 }
 
+const LOGO_BADGE_SVG = `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M24 3L6 10v12c0 12 7.5 19.5 18 23 10.5-3.5 18-11 18-23V10L24 3z" fill="url(#logoShieldGrad)"/>
+  <path d="M24 3L6 10v12c0 12 7.5 19.5 18 23 10.5-3.5 18-11 18-23V10L24 3z" stroke="var(--color-accent-lime)" stroke-width="1.5"/>
+  <text x="24" y="30" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="19" fill="#fff">G</text>
+  <defs><linearGradient id="logoShieldGrad" x1="6" y1="3" x2="42" y2="45" gradientUnits="userSpaceOnUse">
+    <stop stop-color="var(--color-primary-light)"/><stop offset="1" stop-color="var(--color-primary-dark)"/>
+  </linearGradient></defs>
+</svg>`;
+
 function textLogo(rel, footer) {
-  return `<span class="text-logo text-logo--wordmark"><span class="text-logo__gvr">GVR</span><span class="text-logo__sub">Pest Control</span></span>`;
+  return `<span class="text-logo text-logo--wordmark"><span class="text-logo__badge">${LOGO_BADGE_SVG}</span><span class="text-logo__text"><span class="text-logo__gvr">GVR</span><span class="text-logo__sub">Pest Control</span></span></span>`;
 }
 
 function head({ title, description, canonical, rel }) {
@@ -349,6 +402,7 @@ function footerAndChrome(rel) {
             <li><a href="${rel}pricing.html">Pricing</a></li>
             <li><a href="${rel}branches.html">Branches</a></li>
             <li><a href="${rel}areas-we-serve.html">Areas We Serve</a></li>
+            <li><a href="${rel}gallery.html">Gallery</a></li>
             <li><a href="${rel}faq.html">FAQs</a></li>
             <li><a href="${rel}booking.html">Book Free Inspection</a></li>
           </ul>
@@ -492,10 +546,10 @@ const homeBody = `
           <p class="section-subtitle">Practical, warranty-backed pest-control solutions for homes, workplaces and commercial properties.</p>
         </div>
         <div class="services-grid">
-          ${SERVICES.map(s => `
+          ${SERVICES.slice(0, 8).map(s => `
           <article class="service-card" data-service="${s.name}">
             <div class="service-card__media">
-              <img src="assets/images/optimized/services/${s.img}" alt="${s.alt}" class="service-card__img" loading="lazy" width="400" height="220">
+              ${serviceMedia(s, '', 'service-card__img', 400, 220)}
               <span class="service-card__number">${s.n}</span>
             </div>
             <div class="service-card__body">
@@ -505,7 +559,7 @@ const homeBody = `
             </div>
           </article>`).join('')}
         </div>
-        <div class="section-footer-cta text-center" style="margin-top:2.5rem;"><a href="services.html" class="btn btn--primary"><span>View All Services</span>${ICONS.arrow}</a></div>
+        <div class="section-footer-cta text-center" style="margin-top:2.5rem;"><a href="services.html" class="btn btn--primary"><span>View All ${SERVICES.length} Services</span>${ICONS.arrow}</a></div>
       </div>
     </section>
 
@@ -537,6 +591,23 @@ const homeBody = `
           <p class="cta-banner__text">Book a free inspection and get a clear treatment plan today.</p>
         </div>
         <div class="cta-banner__actions"><a href="booking.html" class="btn btn--gold btn--lg"><span>Book Free Inspection</span></a></div>
+      </div>
+    </section>
+
+    <section class="section pest-showcase" id="pest-showcase" aria-label="Pests We Protect You From">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('13 Pests, One Call')}
+          <h2 class="section-title">Pests We Protect You From</h2>
+          <p class="section-subtitle">Every treatment GVR Pest Control carries out across Hyderabad and Telangana, at a glance.</p>
+        </div>
+        <div class="pest-showcase__grid">
+          ${SERVICES.map((s, i) => `
+          <a href="services/${s.slug}.html" class="pest-showcase__item" style="--float-delay:${(i % 6) * 0.35}s">
+            <span class="pest-showcase__icon">${s.icon || SERVICE_NAV_ICONS[s.slug] || '🛡️'}</span>
+            <span class="pest-showcase__name">${s.name}</span>
+          </a>`).join('')}
+        </div>
       </div>
     </section>
 
@@ -677,12 +748,17 @@ const aboutBody = `
           ${sectionTag('Meet the Team')}
           <h2 class="section-title">Led By Someone Who Knows Hyderabad's Pest Problems</h2>
         </div>
-        <div class="founder-card needs-confirm">
-          <div class="founder-card__avatar">GVR</div>
+        <div class="founder-card">
+          <div class="founder-card__avatar">GR</div>
           <div>
-            <div class="founder-card__name">[Add Founder's Name]</div>
+            <div class="founder-card__name">Ganta Raju</div>
             <div class="founder-card__title">Founder, GVR Pest Control</div>
-            <p class="founder-card__text">[Add a short founder bio here — background, years in the pest control industry, and why GVR Pest Control was started. Send the real name and a photo and we'll swap this placeholder.]</p>
+            <p class="founder-card__text">With over 15 years in the pest control industry, Ganta Raju founded GVR Pest Control to bring honest, warranty-backed treatment to Hyderabad homes and businesses — built on a simple rule: diagnose the real problem first, then treat it properly, with no shortcuts.</p>
+            <div class="founder-card__stats">
+              <div class="founder-card__stat"><span class="founder-card__stat-icon">${ICONS.star}</span><span>15+ Years Experience</span></div>
+              <div class="founder-card__stat"><span class="founder-card__stat-icon">${ICONS.shield}</span><span>10,000+ Customers Served</span></div>
+              <div class="founder-card__stat"><span class="founder-card__stat-icon">✓</span><span>Hands-On, Licensed Operator</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -735,7 +811,7 @@ const servicesBody = `
         <div class="services-grid">
           ${SERVICES.map(s => `
           <article class="service-card" data-service="${s.name}">
-            <div class="service-card__media"><img src="assets/images/optimized/services/${s.img}" alt="${s.alt}" class="service-card__img" loading="lazy" width="400" height="220"><span class="service-card__number">${s.n}</span></div>
+            <div class="service-card__media">${serviceMedia(s, '', 'service-card__img', 400, 220)}<span class="service-card__number">${s.n}</span></div>
             <div class="service-card__body">
               <h3 class="service-card__title">${s.name}</h3>
               <p class="service-card__desc">${s.short}</p>
@@ -761,9 +837,9 @@ SERVICES.forEach((s, idx) => {
     <section class="section" style="padding-top:3rem;">
       <div class="container">
         <div class="about__grid">
-          <div class="about__visual"><div class="about__image-card"><img src="../assets/images/optimized/services/${s.img}" alt="${s.alt}" class="about__img" loading="lazy" width="600" height="420"></div></div>
+          <div class="about__visual"><div class="about__image-card">${serviceMedia(s, '../', 'about__img', 600, 420)}</div></div>
           <div class="about__content">
-            ${sectionTag('Service ' + s.n + ' of 08')}
+            ${sectionTag('Service ' + s.n + ' of ' + String(SERVICES.length).padStart(2, '0'))}
             <h1 class="section-title">${s.name}</h1>
             <p class="section-desc about__lead">${s.short}</p>
             <p class="about__paragraph">${s.detail}</p>
@@ -958,6 +1034,18 @@ const areasBody = `
         </div>
       </div>
     </section>
+
+    <section class="section telangana-section">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Beyond Hyderabad')}
+          <h2 class="section-title">We Also Serve Across Telangana</h2>
+          <p class="section-subtitle">On request, our team travels to nearby Telangana towns for larger residential and commercial bookings.</p>
+        </div>
+        <div class="localities__chips localities__chips--center">${TELANGANA_TOWNS.map(t => `<span class="chip">${t}</span>`).join('')}</div>
+        <p class="localities__note text-center">Outside Hyderabad, service depends on property size and distance — call or WhatsApp us to confirm availability and scheduling before booking.</p>
+      </div>
+    </section>
 `;
 writeFile('areas-we-serve.html', page('', 'areas-we-serve.html', {
   title: 'Areas We Serve in Hyderabad | GVR Pest Control',
@@ -1068,12 +1156,13 @@ const contactBody = `
           <h2 class="section-title">Treatments We Carry Out</h2>
         </div>
         <div class="gallery-grid">
-          ${SERVICES.filter(s => s.slug !== 'general-pest-control').map(s => `
+          ${SERVICES.filter(s => s.img).slice(0, 8).map(s => `
           <a href="services/${s.slug}.html" class="gallery-item">
             <img src="assets/images/optimized/services/${s.img}" alt="${s.alt}" loading="lazy" width="320" height="240">
             <span class="gallery-item__label">${s.name}</span>
           </a>`).join('')}
         </div>
+        <div class="section-footer-cta text-center" style="margin-top:2rem;"><a href="gallery.html" class="btn btn--secondary-outline"><span>View Full Gallery</span>${ICONS.arrow}</a></div>
       </div>
     </section>
 `;
@@ -1081,6 +1170,32 @@ writeFile('contact.html', page('', 'contact.html', {
   title: 'Contact Us | GVR Pest Control Hyderabad',
   description: 'Call, WhatsApp or send an enquiry to GVR Pest Control for pest control services across Hyderabad. Phone: 91545 66701.',
   canonical: 'contact.html', body: contactBody
+}));
+
+// ---------------- GALLERY (full photo grid of every service) ----------------
+const galleryBody = `
+    <section class="section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Our Work')}
+          <h1 class="section-title">Treatment Gallery</h1>
+          <p class="section-subtitle">A look at the pest problems GVR Pest Control treats across Hyderabad. Tap any photo to see full service details.</p>
+        </div>
+        <div class="gallery-grid">
+          ${SERVICES.map(s => `
+          <a href="services/${s.slug}.html" class="gallery-item">
+            ${serviceMedia(s, '', 'gallery-item__media', 320, 240)}
+            <span class="gallery-item__label">${s.name}</span>
+          </a>`).join('')}
+        </div>
+        <div class="section-footer-cta text-center" style="margin-top:2.5rem;"><a href="booking.html" class="btn btn--gold">${ICONS.shield}<span>Book Free Inspection</span></a></div>
+      </div>
+    </section>
+`;
+writeFile('gallery.html', page('', 'gallery.html', {
+  title: 'Treatment Gallery | GVR Pest Control Hyderabad',
+  description: 'Photos of cockroach, termite, bed bug, mosquito, rodent, ant, wood borer, lizard, spider, silverfish, fly and snake-repellent treatments carried out by GVR Pest Control across Hyderabad.',
+  canonical: 'gallery.html', body: galleryBody
 }));
 
 // ---------------- PRIVACY POLICY (real page) ----------------
@@ -1227,5 +1342,23 @@ const adminLeadsBody = `<!DOCTYPE html>
 </body>
 </html>`;
 writeFile('admin-leads.html', adminLeadsBody);
+
+// ---------------- SITEMAP (auto-generated from real pages + SERVICES) ----------------
+const SITE_ORIGIN = 'https://gvrpestcontrol.in';
+const STATIC_PAGES = [
+  '', 'about.html', 'services.html', 'gallery.html', 'sectors.html', 'pricing.html',
+  'booking.html', 'branches.html', 'areas-we-serve.html', 'faq.html', 'contact.html',
+  'privacy.html', 'terms.html'
+];
+const sitemapUrls = [
+  ...STATIC_PAGES.map(p => `${SITE_ORIGIN}/${p}`),
+  ...SERVICES.map(s => `${SITE_ORIGIN}/services/${s.slug}.html`)
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
+</urlset>
+`;
+writeFile('sitemap.xml', sitemapXml);
 
 console.log('\nDone. Pages written to', OUT);

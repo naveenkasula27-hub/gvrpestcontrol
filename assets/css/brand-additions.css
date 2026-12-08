@@ -3,8 +3,11 @@
    New component styles layered on top of the rebranded base stylesheet.
    ========================================================================== */
 
-/* ---- Text Wordmark Logo (no icon badge — pure typography) ---- */
-.text-logo--wordmark { display: flex; flex-direction: column; line-height: 1; gap: 2px; }
+/* ---- Icon Badge + Wordmark Logo ---- */
+.text-logo--wordmark { display: flex; align-items: center; gap: 10px; }
+.text-logo__badge { width: 38px; height: 38px; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+.text-logo__badge svg { width: 100%; height: 100%; }
+.text-logo__text { display: flex; flex-direction: column; line-height: 1; gap: 2px; }
 .text-logo__gvr {
   font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem;
   color: var(--color-primary); letter-spacing: -0.02em;
@@ -71,7 +74,19 @@
 .founder-card__avatar { width: 92px; height: 92px; border-radius: 50%; background: var(--color-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-family: var(--font-heading); font-weight: 800; font-size: 1.8rem; }
 .founder-card__name { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; color: var(--color-primary); }
 .founder-card__title { color: var(--color-secondary); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.4rem; }
-.founder-card__text { color: var(--color-muted-text); font-size: 0.9rem; }
+.founder-card__text { color: var(--color-muted-text); font-size: 0.9rem; margin-bottom: 1rem; }
+.founder-card__stats { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.founder-card__stat {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.82rem; font-weight: 700; color: var(--color-primary);
+}
+.founder-card__stat-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--color-accent-lime-light); color: var(--color-accent-lime-dark);
+  font-size: 0.75rem;
+}
+.founder-card__stat-icon svg { width: 13px; height: 13px; }
 
 /* ---- Branch Cards ---- */
 .branch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
@@ -433,14 +448,14 @@
   top: calc(100% + 14px);
   left: 50%;
   transform: translateX(-50%) translateY(8px);
-  width: 460px;
+  width: 640px;
   background: var(--color-white);
   border-radius: var(--radius-card);
   box-shadow: 0 18px 40px rgba(0,0,0,0.18);
   border: 1px solid var(--color-border);
   padding: 14px;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   opacity: 0;
   visibility: hidden;
@@ -537,11 +552,11 @@ html.js-anim .anim-ready.in-view {
   aspect-ratio: 4 / 3;
   box-shadow: var(--shadow-card);
 }
-.gallery-item img {
+.gallery-item img, .gallery-item__media {
   width: 100%; height: 100%; object-fit: cover;
   transition: transform .4s ease;
 }
-.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item:hover img, .gallery-item:hover .gallery-item__media { transform: scale(1.08); }
 .gallery-item__label {
   position: absolute; left: 0; right: 0; bottom: 0;
   padding: 10px 14px;
@@ -550,3 +565,85 @@ html.js-anim .anim-ready.in-view {
   font-size: 0.85rem;
   font-weight: 700;
 }
+
+/* ==========================================================================
+   ICON-PLACEHOLDER MEDIA (services without a licensed photo yet)
+   ========================================================================== */
+.icon-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+}
+.icon-placeholder__emoji {
+  font-size: 3.2rem;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.25));
+}
+.about__img.icon-placeholder .icon-placeholder__emoji { font-size: 5rem; }
+
+/* ==========================================================================
+   TELANGANA COVERAGE SECTION (light background — chips need their own look)
+   ========================================================================== */
+.localities__chips--center { justify-content: center; margin: 1.5rem 0; }
+.telangana-section .chip {
+  background: var(--color-offwhite);
+  color: var(--color-dark-text);
+  border: 1px solid var(--color-border);
+}
+.telangana-section .chip:hover {
+  background: var(--color-secondary);
+  color: #fff;
+  border-color: var(--color-secondary);
+}
+.telangana-section .localities__note { max-width: 640px; margin-left: auto; margin-right: auto; color: var(--color-muted-text); }
+
+/* ==========================================================================
+   PEST SHOWCASE — animated icon grid (motion-graphics style, no video assets)
+   ========================================================================== */
+.pest-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+  margin-top: 1.5rem;
+}
+.pest-showcase__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 12px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  text-align: center;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.pest-showcase__item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--color-secondary);
+}
+.pest-showcase__icon {
+  font-size: 2.1rem;
+  display: inline-block;
+  animation: pest-float 2.6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+.pest-showcase__name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-dark-text);
+}
+@keyframes pest-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pest-showcase__icon { animation: none; }
+}
+
+/* ==========================================================================
+   ICON SIZE SAFETY NET — some ICONS.shield usages inside buttons were
+   missing the .icon sizing class, rendering oversized on narrow viewports.
+   ========================================================================== */
+.btn > svg:not(.icon) { width: 20px; height: 20px; flex-shrink: 0; }
