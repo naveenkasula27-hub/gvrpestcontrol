@@ -11,11 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Constants & Config ---
   const PHONE_NUMBER = '91545 66701';
   const WHATSAPP_BASE = 'https://wa.me/919154566701';
-  // Base URL of the server/ API (see server/README.md). Change this to the
-  // deployed API's URL once it's hosted (Render, Railway, Hostinger Node
-  // hosting, etc). Leads still reach WhatsApp even if this API is
-  // unreachable — the save is best-effort and never blocks the form.
-  const LEADS_API_BASE = 'http://localhost:4000';
+  // Same-origin API path — works as-is both for the web/ Next.js app
+  // (pages/api/leads.js lives on the same domain as the site) and for
+  // local testing via `next dev`. Leads still reach WhatsApp even if
+  // this call fails — the save is best-effort and never blocks the form.
+  const LEADS_API_BASE = '';
 
   // --- Elements ---
   const header = document.getElementById('header');

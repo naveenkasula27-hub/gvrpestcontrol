@@ -35,7 +35,7 @@
 <div class="wrap">
   <p class="muted">Lists bookings/contact-form enquiries stored in MongoDB via the <code>server/</code> API. Enter the API URL and admin key (see <code>server/.env</code> → <code>ADMIN_API_KEY</code>).</p>
   <div class="key-bar">
-    <input type="text" id="apiBase" placeholder="API base URL, e.g. http://localhost:4000" value="http://localhost:4000">
+    <input type="text" id="apiBase" placeholder="API base URL — leave blank for same-origin (the web/ Next.js app)" value="">
     <input type="password" id="adminKey" placeholder="Admin key (x-admin-key)">
     <button id="loadBtn">Load Enquiries</button>
   </div>

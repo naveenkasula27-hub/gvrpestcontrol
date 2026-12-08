@@ -1,8 +1,26 @@
 // Static multi-page site generator for GVR Pest Control v2 — new brand kit, expanded sections.
+// Writes directly into web/public/ — the Next.js app that's actually deployed
+// (static pages + the /api/leads MongoDB route live together there).
 const fs = require('fs');
 const path = require('path');
 
-const OUT = path.join(__dirname, 'site');
+const OUT = path.join(__dirname, 'web', 'public');
+
+// Copies assets/ (css, js, images) into web/public/assets/ so a plain
+// `node build.js` is the only step needed — no separate manual copy.
+function copyDirSync(src, dest) {
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const srcPath = path.join(src, entry.name);
+    const destPath = path.join(dest, entry.name);
+    if (entry.isDirectory()) {
+      copyDirSync(srcPath, destPath);
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
+  }
+}
+copyDirSync(path.join(__dirname, 'assets'), path.join(OUT, 'assets'));
 const PHONE_DISPLAY = '91545 66701';
 const PHONE_TEL = '+919154566701';
 const WA_BASE = 'https://wa.me/919154566701';
@@ -1113,7 +1131,7 @@ const adminLeadsBody = `<!DOCTYPE html>
 <div class="wrap">
   <p class="muted">Lists bookings/contact-form enquiries stored in MongoDB via the <code>server/</code> API. Enter the API URL and admin key (see <code>server/.env</code> → <code>ADMIN_API_KEY</code>).</p>
   <div class="key-bar">
-    <input type="text" id="apiBase" placeholder="API base URL, e.g. http://localhost:4000" value="http://localhost:4000">
+    <input type="text" id="apiBase" placeholder="API base URL — leave blank for same-origin (the web/ Next.js app)" value="">
     <input type="password" id="adminKey" placeholder="Admin key (x-admin-key)">
     <button id="loadBtn">Load Enquiries</button>
   </div>

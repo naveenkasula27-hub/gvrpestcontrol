@@ -1,19 +1,30 @@
-const express = require('express');
-const Lead = require('../models/Lead');
-
-const router = express.Router();
+import { connectDB } from '../../lib/db.js';
+import Lead from '../../models/Lead.js';
 
 const PHONE_PATTERN = /^[6-9]\d{9}$/;
 const VALID_SOURCES = new Set(['booking', 'contact', 'other']);
 
 /**
- * POST /api/leads
- * Public endpoint the website's booking/contact forms call. Mirrors the
- * same validation the front-end already does, so a bad request never
- * reaches MongoDB.
+ * /api/leads
+ *  POST  — public: the booking/contact forms call this on submit.
+ *  GET   — admin-only: lists saved leads. Requires header
+ *          x-admin-key: <ADMIN_API_KEY>  (see admin-leads.html)
  */
-router.post('/', async (req, res) => {
+export default async function handler(req, res) {
+  if (req.method === 'POST') {
+    return handleCreate(req, res);
+  }
+  if (req.method === 'GET') {
+    return handleList(req, res);
+  }
+  res.setHeader('Allow', 'GET, POST');
+  return res.status(405).json({ ok: false, error: 'Method not allowed.' });
+};
+
+async function handleCreate(req, res) {
   try {
+    await connectDB();
+
     const body = req.body || {};
     const fullName = String(body.fullName || '').trim();
     const phoneNumber = String(body.phoneNumber || '').trim();
@@ -38,7 +49,7 @@ router.post('/', async (req, res) => {
       message,
       source,
       pageUrl,
-      userAgent: String(req.get('user-agent') || '').slice(0, 300),
+      userAgent: String(req.headers['user-agent'] || '').slice(0, 300),
     });
 
     return res.status(201).json({ ok: true, id: lead._id });
@@ -46,16 +57,10 @@ router.post('/', async (req, res) => {
     console.error('POST /api/leads failed:', err.message);
     return res.status(500).json({ ok: false, error: 'Could not save the enquiry. Please try again or contact us directly.' });
   }
-});
+}
 
-/**
- * GET /api/leads
- * Admin-only listing, guarded by a shared-secret header so the sales/ops
- * team can see submitted enquiries without exposing them publicly.
- * Usage: GET /api/leads?page=1&limit=50  with header  x-admin-key: <ADMIN_API_KEY>
- */
-router.get('/', async (req, res) => {
-  const key = req.get('x-admin-key');
+async function handleList(req, res) {
+  const key = req.headers['x-admin-key'];
   if (!process.env.ADMIN_API_KEY || key !== process.env.ADMIN_API_KEY) {
     return res.status(401).json({ ok: false, error: 'Unauthorized.' });
   }
@@ -64,6 +69,7 @@ router.get('/', async (req, res) => {
   const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 50));
 
   try {
+    await connectDB();
     const [items, total] = await Promise.all([
       Lead.find().sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
       Lead.countDocuments(),
@@ -73,6 +79,4 @@ router.get('/', async (req, res) => {
     console.error('GET /api/leads failed:', err.message);
     return res.status(500).json({ ok: false, error: 'Could not load enquiries.' });
   }
-});
-
-module.exports = router;
+}
