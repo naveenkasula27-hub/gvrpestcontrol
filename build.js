@@ -172,6 +172,18 @@ const GUARANTEE_POINTS = [
   'Service report shared after every visit, so there is a record of what was treated',
 ];
 
+// Real 5-star Google reviews for GVR Pest Control (4.7★, 96 reviews),
+// lightly cleaned up for spelling/punctuation only — wording and meaning
+// are the reviewer's own. Pulled from the business's own Google listing.
+const TESTIMONIALS = [
+  { quote: 'The work of GVR Pest Control was stunning and they worked well. My friend suggested this pest control company, and I too suggest it.', name: 'Sai Rohit' },
+  { quote: 'Very good service at a very affordable price.', name: 'Kareem M.' },
+  { quote: 'Very good and prompt service.', name: 'Uttam Singh' },
+  { quote: 'Very professional team and good response. 5 stars for the team.', name: 'K. Ramakrishna' },
+  { quote: 'Very nice service.', name: 'Nani Swamy' },
+  { quote: 'Cockroach service — super good service.', name: 'Suman Singh' },
+];
+
 function nav(rel, active) {
   const items = [
     ['Home', 'index.html'], ['About', 'about.html'], ['Services', 'services.html'],
@@ -597,14 +609,16 @@ const homeBody = `
         <div class="section-header text-center">
           ${sectionTag('Customer Reviews')}
           <h2 class="section-title">What Hyderabad Customers Say</h2>
-          <p class="section-subtitle needs-confirm" style="display:inline-block;padding:.4rem .9rem;border-radius:var(--radius-pill);">Placeholder quotes below — swap in 3 real Google/WhatsApp reviews (with the customer's permission) before this goes live.</p>
+          <p class="section-subtitle">4.7★ on Google — real reviews from real customers</p>
         </div>
-        <div class="testimonials-grid">
-          ${[1,2,3].map(() => `
-          <article class="testimonial-card needs-confirm">
+      </div>
+      <div class="testimonials-marquee" aria-label="Scrolling customer reviews">
+        <div class="testimonials-track">
+          ${TESTIMONIALS.concat(TESTIMONIALS).map(t => `
+          <article class="testimonial-card">
             <div class="testimonial-card__stars">★★★★★</div>
-            <p class="testimonial-card__quote">&ldquo;[Add a real customer quote here — what pest problem they had and how quickly it was resolved.]&rdquo;</p>
-            <div class="testimonial-card__author">[Customer Name], [Area, Hyderabad]</div>
+            <p class="testimonial-card__quote">&ldquo;${t.quote}&rdquo;</p>
+            <div class="testimonial-card__author">${t.name} <span class="testimonial-card__source">— Google Review</span></div>
           </article>`).join('')}
         </div>
       </div>
