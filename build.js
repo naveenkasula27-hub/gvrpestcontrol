@@ -784,7 +784,7 @@ const aboutBody = `
           <h2 class="section-title">Led By Someone Who Knows Hyderabad's Pest Problems</h2>
         </div>
         <div class="founder-card">
-          <div class="founder-card__avatar">GR</div>
+          <img src="assets/images/optimized/team/ganta-raju.webp" alt="Ganta Raju, Founder of GVR Pest Control" class="founder-card__avatar" loading="lazy" width="92" height="92">
           <div>
             <div class="founder-card__name">Ganta Raju</div>
             <div class="founder-card__title">Founder, GVR Pest Control</div>
