@@ -348,3 +348,56 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+
+/* ==========================================================================
+   PRIORITY-SLOT PROMO POPUP
+   Shows once per browser session, after a short delay, with a 10-minute
+   countdown. Dismissing it (X, backdrop click, or Escape) keeps it closed
+   for the rest of the session so it never nags the visitor.
+   ========================================================================== */
+(function () {
+  var overlay = document.getElementById('promoOverlay');
+  if (!overlay) return;
+
+  var closeBtn = document.getElementById('promoClose');
+  var timerEl = document.getElementById('promoTimer');
+  var countdownInterval = null;
+  var STORAGE_KEY = 'gvrPromoDismissed';
+
+  function startCountdown(seconds) {
+    clearInterval(countdownInterval);
+    function render() {
+      var m = Math.floor(seconds / 60);
+      var s = seconds % 60;
+      timerEl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    render();
+    countdownInterval = setInterval(function () {
+      seconds -= 1;
+      if (seconds < 0) { clearInterval(countdownInterval); return; }
+      render();
+    }, 1000);
+  }
+
+  function showPromo() {
+    if (sessionStorage.getItem(STORAGE_KEY)) return;
+    overlay.classList.add('is-visible');
+    startCountdown(599);
+  }
+
+  function hidePromo() {
+    overlay.classList.remove('is-visible');
+    clearInterval(countdownInterval);
+    try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+  }
+
+  closeBtn.addEventListener('click', hidePromo);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) hidePromo();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay.classList.contains('is-visible')) hidePromo();
+  });
+
+  setTimeout(showPromo, 8000);
+})();

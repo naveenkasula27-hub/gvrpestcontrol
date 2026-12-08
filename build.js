@@ -334,6 +334,27 @@ function footerAndChrome(rel) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
+  <div class="promo-overlay" id="promoOverlay">
+    <div class="promo-card">
+      <span class="promo-corner promo-corner--tl"></span>
+      <span class="promo-corner promo-corner--br"></span>
+      <button class="promo-close" id="promoClose" aria-label="Close">&#10005;</button>
+      <div class="promo-icon">${ICONS.shield}</div>
+      <span class="promo-badge">Limited Slots &mdash; Today</span>
+      <h3>Same-Day Visit.<br><span>Priority Slot</span> Reserved.</h3>
+      <p>Book your same-day visit right now and we&rsquo;ll prioritize your slot ahead of walk-in bookings.</p>
+      <div class="promo-timer">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        Priority slot held for <b id="promoTimer">09:59</b>
+      </div>
+      <div class="promo-actions">
+        <a class="promo-btn promo-btn--call" href="tel:${PHONE_TEL}">${ICONS.phone}Call Now</a>
+        <a class="promo-btn promo-btn--wa" href="${WA_BASE}?text=Hi%2C%20I%27d%20like%20to%20book%20a%20same-day%20pest%20control%20visit" target="_blank" rel="noopener">${ICONS.whatsapp}WhatsApp</a>
+      </div>
+      <div class="promo-fine">No spam. One tap connects you directly to our booking line.</div>
+    </div>
+  </div>
+
   <script src="${rel}assets/js/script.js"></script>
 </body>
 </html>`;
