@@ -287,3 +287,122 @@
   .promo-card { padding: 32px 22px 24px; }
   .promo-card h3 { font-size: 22px; }
 }
+
+/* ==========================================================================
+   SIGNS OF INFESTATION GRID
+   ========================================================================== */
+.signs-section { background: var(--color-light-green-subtle); }
+.signs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 18px;
+  margin-top: 1rem;
+}
+.sign-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 22px 16px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+}
+.sign-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.sign-card__icon { font-size: 34px; line-height: 1; margin-bottom: 8px; }
+.sign-card__code {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-secondary);
+  background: var(--color-secondary-light);
+  border-radius: var(--radius-pill);
+  padding: 2px 10px;
+  margin-bottom: 8px;
+}
+.sign-card__name { font-size: 16px; margin: 0 0 6px; }
+.sign-card__desc { font-size: 13px; color: var(--color-muted-text); line-height: 1.5; margin: 0; }
+
+/* ==========================================================================
+   DIY VS PROFESSIONAL COMPARISON TABLE
+   ========================================================================== */
+.comparison-table-wrap { overflow-x: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
+.comparison-table { width: 100%; border-collapse: collapse; background: var(--color-white); min-width: 480px; }
+.comparison-table th, .comparison-table td {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+.comparison-table thead th {
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.comparison-table tbody tr:last-child td { border-bottom: none; }
+.comparison-table tbody tr:nth-child(even) { background: var(--color-offwhite); }
+.comparison-table__gvr-col { background: var(--color-light-green); font-weight: 600; }
+.comparison-table thead .comparison-table__gvr-col { background: var(--color-secondary); }
+.comparison-check { color: var(--color-success); font-weight: 700; font-size: 16px; }
+.comparison-cross { color: var(--color-muted-text); font-weight: 700; font-size: 16px; opacity: 0.6; }
+
+/* ==========================================================================
+   GUARANTEE / WARRANTY SECTION
+   ========================================================================== */
+.guarantee-section {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-radius: var(--radius-card);
+  margin: 0 auto;
+  max-width: var(--container-max-width);
+  padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 48px);
+}
+.guarantee__grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+.guarantee__visual {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: rgba(244, 185, 66, 0.12);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.guarantee__visual svg { width: 56px; height: 56px; color: var(--color-secondary); }
+.guarantee__content .section-title { color: var(--color-white); }
+.guarantee__content .section-desc { color: rgba(255,255,255,0.75); margin-bottom: 18px; }
+.guarantee__list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+.guarantee__list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: rgba(255,255,255,0.92); line-height: 1.5; }
+.guarantee__tick { color: var(--color-secondary); font-weight: 700; flex-shrink: 0; }
+
+@media (max-width: 720px) {
+  .guarantee__grid { grid-template-columns: 1fr; text-align: center; }
+  .guarantee__visual { margin: 0 auto; }
+  .guarantee__list li { text-align: left; }
+}
+
+/* ==========================================================================
+   TESTIMONIALS
+   ========================================================================== */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 1.25rem;
+}
+.testimonial-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-card);
+}
+.testimonial-card__stars { color: var(--color-secondary); font-size: 15px; letter-spacing: 2px; margin-bottom: 10px; }
+.testimonial-card__quote { font-size: 14.5px; line-height: 1.6; color: var(--color-dark-text); margin: 0 0 14px; font-style: italic; }
+.testimonial-card__author { font-size: 13px; font-weight: 700; color: var(--color-muted-text); }

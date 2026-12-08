@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>GVR Pest Control — Enquiries (Internal)</title>
+<style>
+  :root { --ink:#1C2321; --muted:#6B6F6D; --border:#E4E4E0; --accent:#E8483A; --wa:#25D366; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background:#F7F8F5; color:var(--ink); }
+  header { background:#1C2321; color:#fff; padding:18px 24px; }
+  header h1 { margin:0; font-size:18px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:24px; }
+  .key-bar { display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
+  .key-bar input { flex:1; min-width:220px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; }
+  .key-bar button { padding:10px 18px; border:none; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  .key-bar button:hover { opacity:.9; }
+  table { width:100%; border-collapse: collapse; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+  th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); font-size:13.5px; vertical-align: top; }
+  th { background:#EAF4F0; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  tr:last-child td { border-bottom:none; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; }
+  .badge--booking { background:#FDEBE9; color:var(--accent); }
+  .badge--contact { background:rgba(37,211,102,.12); color:#1a9448; }
+  .badge--other { background:#EEE; color:#666; }
+  .muted { color:var(--muted); font-size:12px; }
+  .status { padding:30px; text-align:center; color:var(--muted); }
+  .error { color:var(--accent); }
+  a.wa-link { color:#1a9448; text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+<header><h1>GVR Pest Control — Enquiries (Internal Tool, not public)</h1></header>
+<div class="wrap">
+  <p class="muted">Lists bookings/contact-form enquiries stored in MongoDB via the <code>server/</code> API. Enter the API URL and admin key (see <code>server/.env</code> → <code>ADMIN_API_KEY</code>).</p>
+  <div class="key-bar">
+    <input type="text" id="apiBase" placeholder="API base URL, e.g. http://localhost:4000" value="http://localhost:4000">
+    <input type="password" id="adminKey" placeholder="Admin key (x-admin-key)">
+    <button id="loadBtn">Load Enquiries</button>
+  </div>
+  <div id="output"><div class="status">Enter the API URL and admin key, then click Load Enquiries.</div></div>
+</div>
+<script>
+  const out = document.getElementById('output');
+  const loadBtn = document.getElementById('loadBtn');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  async function loadLeads() {
+    const base = document.getElementById('apiBase').value.trim().replace(/\/$/, '');
+    const key = document.getElementById('adminKey').value.trim();
+    if (!base || !key) { out.innerHTML = '<div class="status error">Enter both the API base URL and the admin key.</div>'; return; }
+    out.innerHTML = '<div class="status">Loading…</div>';
+    try {
+      const res = await fetch(base + '/api/leads?limit=100', { headers: { 'x-admin-key': key } });
+      const data = await res.json();
+      if (!res.ok || !data.ok) { out.innerHTML = '<div class="status error">' + esc(data.error || ('HTTP ' + res.status)) + '</div>'; return; }
+      if (!data.items.length) { out.innerHTML = '<div class="status">No enquiries yet.</div>'; return; }
+      const rows = data.items.map(l => {
+        const when = new Date(l.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+        const waHref = 'https://wa.me/91' + l.phoneNumber;
+        return '<tr>' +
+          '<td>' + esc(when) + '</td>' +
+          '<td>' + esc(l.fullName) + '</td>' +
+          '<td><a class="wa-link" target="_blank" rel="noopener" href="' + waHref + '">+91 ' + esc(l.phoneNumber) + '</a></td>' +
+          '<td>' + esc(l.serviceRequired) + '</td>' +
+          '<td>' + esc(l.message) + '</td>' +
+          '<td><span class="badge badge--' + esc(l.source) + '">' + esc(l.source) + '</span></td>' +
+          '</tr>';
+      }).join('');
+      out.innerHTML = '<table><thead><tr><th>Received</th><th>Name</th><th>Phone</th><th>Service</th><th>Notes</th><th>Source</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<p class="muted" style="margin-top:10px;">' + data.total + ' total enquir' + (data.total === 1 ? 'y' : 'ies') + '.</p>';
+    } catch (e) {
+      out.innerHTML = '<div class="status error">Could not reach the API: ' + esc(e.message) + '</div>';
+    }
+  }
+
+  loadBtn.addEventListener('click', loadLeads);
+</script>
+</body>
+</html>

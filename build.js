@@ -125,6 +125,35 @@ const FAQS = [
   ['Do you serve areas across Hyderabad?', 'Yes, we serve customers across Hyderabad. Contact our team to confirm availability for your exact location.'],
 ];
 
+// Early-warning signs, shown per pest so visitors can self-identify a problem
+// before it's visible to the naked eye (general pest-biology facts, not
+// GVR-specific claims).
+const SIGNS = [
+  { code: 'ROACH', name: 'Cockroach', icon: '🪳', sign: 'Grease trails near skirting boards, most active after dark.' },
+  { code: 'TRMT', name: 'Termite', icon: '🪵', sign: 'Mud tubes on walls, or wood that sounds hollow when tapped.' },
+  { code: 'ROD', name: 'Rodent', icon: '🐀', sign: 'Droppings in corners, chewed wiring, packaging or skirting.' },
+  { code: 'BED', name: 'Bed Bug', icon: '🛏️', sign: 'Rust-coloured spotting along mattress seams and bed frames.' },
+  { code: 'MOSQ', name: 'Mosquito', icon: '🦟', sign: 'Standing water nearby, bites worsening indoors around dusk.' },
+  { code: 'ANT', name: 'Ant', icon: '🐜', sign: 'Visible trails to food, usually starting from the kitchen.' },
+];
+
+// Simple, honest comparison — not disparaging any specific brand, just
+// explaining why a shop-bought spray alone often doesn't solve the problem.
+const COMPARISON = [
+  { label: 'Reaches the nest, not just visible pests', gvr: true, diy: false, diyNote: 'Rarely' },
+  { label: 'Safer, low-odour application for homes with kids & pets', gvr: true, diy: null, diyNote: 'Depends on product' },
+  { label: 'Follow-up visit if pests return', gvr: true, diy: false, diyNote: 'None' },
+  { label: 'Identifies entry points & root cause', gvr: true, diy: false, diyNote: 'No' },
+  { label: 'Clear quote before any work starts', gvr: true, diy: false, diyNote: 'N/A' },
+];
+
+const GUARANTEE_POINTS = [
+  'Free re-inspection if the same pest problem reappears during the warranty window on covered treatments',
+  'Low-odour, approved products — treated areas are safe to re-enter the same day as advised by the technician',
+  'Clear written quote before any work starts — no surprise charges after the visit',
+  'Service report shared after every visit, so there is a record of what was treated',
+];
+
 function nav(rel, active) {
   const items = [
     ['Home', 'index.html'], ['About', 'about.html'], ['Services', 'services.html'],
@@ -439,6 +468,25 @@ const homeBody = `
       </div>
     </section>
 
+    <section class="section signs-section" id="signs" aria-label="Signs of a Pest Problem">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Spot It Early')}
+          <h2 class="section-title">Six Signs Worth Checking For</h2>
+          <p class="section-subtitle">Catch these early and treatment is quicker — before the problem spreads through the property.</p>
+        </div>
+        <div class="signs-grid">
+          ${SIGNS.map(s => `
+          <article class="sign-card">
+            <div class="sign-card__icon">${s.icon}</div>
+            <div class="sign-card__code">${s.code}</div>
+            <h3 class="sign-card__name">${s.name}</h3>
+            <p class="sign-card__desc">${s.sign}</p>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>
+
     <section class="cta-banner" aria-label="Quick Phone Consultation">
       <div class="cta-banner__pattern" aria-hidden="true"></div>
       <div class="container cta-banner__inner">
@@ -463,6 +511,47 @@ const homeBody = `
       </div>
     </section>
 
+    <section class="section comparison-section" id="comparison" aria-label="Professional Treatment vs DIY Spray">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('The Honest Comparison')}
+          <h2 class="section-title">Professional Treatment vs. a Shop-Bought Spray</h2>
+          <p class="section-subtitle">A spray kills what you can see. It rarely reaches the nest — which is where the problem actually lives.</p>
+        </div>
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr><th>What Matters</th><th class="comparison-table__gvr-col">GVR Pest Control</th><th>DIY Spray</th></tr>
+            </thead>
+            <tbody>
+              ${COMPARISON.map(c => `
+              <tr>
+                <td>${c.label}</td>
+                <td class="comparison-table__gvr-col">${c.gvr === true ? '<span class="comparison-check">✓</span>' : c.gvr === false ? '<span class="comparison-cross">✕</span>' : '—'}</td>
+                <td>${c.diy === true ? '<span class="comparison-check">✓</span>' : c.diy === false ? '<span class="comparison-cross">✕</span>' : c.diyNote}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="section-footer-cta text-center" style="margin-top:2rem;"><a href="tel:${PHONE_TEL}" class="btn btn--primary">${ICONS.phone}<span>Skip the Guesswork — Call ${PHONE_DISPLAY}</span></a></div>
+      </div>
+    </section>
+
+    <section class="section guarantee-section" id="guarantee" aria-label="Our Guarantee">
+      <div class="container guarantee__grid">
+        <div class="guarantee__visual" aria-hidden="true">${ICONS.shield}</div>
+        <div class="guarantee__content">
+          ${sectionTag('Our Promise', true)}
+          <h2 class="section-title">If It Doesn't Work, We Come Back.</h2>
+          <p class="section-desc">Every treatment comes with a clear, written commitment — not just a verbal assurance.</p>
+          <ul class="guarantee__list">
+            ${GUARANTEE_POINTS.map(g => `<li><span class="guarantee__tick">✓</span><span>${g}</span></li>`).join('')}
+          </ul>
+          <div class="guarantee__cta"><a href="booking.html" class="btn btn--gold">${ICONS.shield}<span>Book Free Inspection</span></a></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="pricing-teaser">
       <div class="container">
         <div class="section-header text-center">
@@ -482,6 +571,24 @@ const homeBody = `
           </div>`).join('')}
         </div>
         <p class="pricing-note">Prices shown are indicative starting rates and vary by property size and infestation level — confirmed in writing after the free inspection.</p>
+      </div>
+    </section>
+
+    <section class="section testimonials-section" id="testimonials" aria-label="Customer Reviews">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Customer Reviews')}
+          <h2 class="section-title">What Hyderabad Customers Say</h2>
+          <p class="section-subtitle needs-confirm" style="display:inline-block;padding:.4rem .9rem;border-radius:var(--radius-pill);">Placeholder quotes below — swap in 3 real Google/WhatsApp reviews (with the customer's permission) before this goes live.</p>
+        </div>
+        <div class="testimonials-grid">
+          ${[1,2,3].map(() => `
+          <article class="testimonial-card needs-confirm">
+            <div class="testimonial-card__stars">★★★★★</div>
+            <p class="testimonial-card__quote">&ldquo;[Add a real customer quote here — what pest problem they had and how quickly it was resolved.]&rdquo;</p>
+            <div class="testimonial-card__author">[Customer Name], [Area, Hyderabad]</div>
+          </article>`).join('')}
+        </div>
       </div>
     </section>
 
@@ -710,7 +817,7 @@ const bookingBody = `
             <div class="form-card">
               <h3 class="form-card__title">Request a Free Inspection</h3>
               <p class="form-card__subtitle">Fill in your details below and our team will confirm a visit slot.</p>
-              <form id="leadForm" class="lead-form" novalidate>
+              <form id="leadForm" class="lead-form" novalidate data-source="booking">
                 <div class="form-group">
                   <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
                   <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Ramesh Kumar" required>
@@ -864,7 +971,7 @@ const contactBody = `
             <div class="form-card">
               <h3 class="form-card__title">Request a Quick Callback</h3>
               <p class="form-card__subtitle">Fill in your details below and our team will get back to you promptly.</p>
-              <form id="leadForm" class="lead-form" novalidate>
+              <form id="leadForm" class="lead-form" novalidate data-source="contact">
                 <div class="form-group">
                   <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
                   <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Ramesh Kumar" required>
@@ -964,5 +1071,95 @@ writeFile('terms.html', page('', 'terms.html', {
   description: 'Terms and conditions for GVR Pest Control services, Hyderabad.',
   canonical: 'terms.html', body: termsBody
 }));
+
+// ---------------- INTERNAL: ADMIN LEADS VIEWER (not linked from public nav) ----------------
+// Standalone page, not wrapped in the public page() chrome. Talks to the
+// server/ API (see server/README.md) to list enquiries saved from the
+// booking/contact forms. Protected by an admin key entered on the page.
+const adminLeadsBody = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>GVR Pest Control — Enquiries (Internal)</title>
+<style>
+  :root { --ink:#1C2321; --muted:#6B6F6D; --border:#E4E4E0; --accent:#E8483A; --wa:#25D366; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background:#F7F8F5; color:var(--ink); }
+  header { background:#1C2321; color:#fff; padding:18px 24px; }
+  header h1 { margin:0; font-size:18px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:24px; }
+  .key-bar { display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
+  .key-bar input { flex:1; min-width:220px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; }
+  .key-bar button { padding:10px 18px; border:none; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+  .key-bar button:hover { opacity:.9; }
+  table { width:100%; border-collapse: collapse; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+  th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); font-size:13.5px; vertical-align: top; }
+  th { background:#EAF4F0; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  tr:last-child td { border-bottom:none; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; }
+  .badge--booking { background:#FDEBE9; color:var(--accent); }
+  .badge--contact { background:rgba(37,211,102,.12); color:#1a9448; }
+  .badge--other { background:#EEE; color:#666; }
+  .muted { color:var(--muted); font-size:12px; }
+  .status { padding:30px; text-align:center; color:var(--muted); }
+  .error { color:var(--accent); }
+  a.wa-link { color:#1a9448; text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+<header><h1>GVR Pest Control — Enquiries (Internal Tool, not public)</h1></header>
+<div class="wrap">
+  <p class="muted">Lists bookings/contact-form enquiries stored in MongoDB via the <code>server/</code> API. Enter the API URL and admin key (see <code>server/.env</code> → <code>ADMIN_API_KEY</code>).</p>
+  <div class="key-bar">
+    <input type="text" id="apiBase" placeholder="API base URL, e.g. http://localhost:4000" value="http://localhost:4000">
+    <input type="password" id="adminKey" placeholder="Admin key (x-admin-key)">
+    <button id="loadBtn">Load Enquiries</button>
+  </div>
+  <div id="output"><div class="status">Enter the API URL and admin key, then click Load Enquiries.</div></div>
+</div>
+<script>
+  const out = document.getElementById('output');
+  const loadBtn = document.getElementById('loadBtn');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  async function loadLeads() {
+    const base = document.getElementById('apiBase').value.trim().replace(/\\/$/, '');
+    const key = document.getElementById('adminKey').value.trim();
+    if (!base || !key) { out.innerHTML = '<div class="status error">Enter both the API base URL and the admin key.</div>'; return; }
+    out.innerHTML = '<div class="status">Loading…</div>';
+    try {
+      const res = await fetch(base + '/api/leads?limit=100', { headers: { 'x-admin-key': key } });
+      const data = await res.json();
+      if (!res.ok || !data.ok) { out.innerHTML = '<div class="status error">' + esc(data.error || ('HTTP ' + res.status)) + '</div>'; return; }
+      if (!data.items.length) { out.innerHTML = '<div class="status">No enquiries yet.</div>'; return; }
+      const rows = data.items.map(l => {
+        const when = new Date(l.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+        const waHref = 'https://wa.me/91' + l.phoneNumber;
+        return '<tr>' +
+          '<td>' + esc(when) + '</td>' +
+          '<td>' + esc(l.fullName) + '</td>' +
+          '<td><a class="wa-link" target="_blank" rel="noopener" href="' + waHref + '">+91 ' + esc(l.phoneNumber) + '</a></td>' +
+          '<td>' + esc(l.serviceRequired) + '</td>' +
+          '<td>' + esc(l.message) + '</td>' +
+          '<td><span class="badge badge--' + esc(l.source) + '">' + esc(l.source) + '</span></td>' +
+          '</tr>';
+      }).join('');
+      out.innerHTML = '<table><thead><tr><th>Received</th><th>Name</th><th>Phone</th><th>Service</th><th>Notes</th><th>Source</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<p class="muted" style="margin-top:10px;">' + data.total + ' total enquir' + (data.total === 1 ? 'y' : 'ies') + '.</p>';
+    } catch (e) {
+      out.innerHTML = '<div class="status error">Could not reach the API: ' + esc(e.message) + '</div>';
+    }
+  }
+
+  loadBtn.addEventListener('click', loadLeads);
+</script>
+</body>
+</html>`;
+writeFile('admin-leads.html', adminLeadsBody);
 
 console.log('\nDone. Pages written to', OUT);

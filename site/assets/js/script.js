@@ -11,6 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Constants & Config ---
   const PHONE_NUMBER = '91545 66701';
   const WHATSAPP_BASE = 'https://wa.me/919154566701';
+  // Base URL of the server/ API (see server/README.md). Change this to the
+  // deployed API's URL once it's hosted (Render, Railway, Hostinger Node
+  // hosting, etc). Leads still reach WhatsApp even if this API is
+  // unreachable — the save is best-effort and never blocks the form.
+  const LEADS_API_BASE = 'http://localhost:4000';
 
   // --- Elements ---
   const header = document.getElementById('header');
@@ -277,6 +282,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 `_Sent via GVR Pest Control Website (gvrpestcontrol.in)_`;
 
       const encodedUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(waText)}`;
+
+      // Best-effort save to MongoDB via the server/ API. Never blocks or
+      // delays the WhatsApp handoff below — if the API is unreachable
+      // (not deployed yet, offline, etc.) the enquiry still goes out on
+      // WhatsApp exactly as before.
+      try {
+        fetch(`${LEADS_API_BASE}/api/leads`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullName: nameVal,
+            phoneNumber: phoneVal,
+            serviceRequired: serviceVal,
+            message: messageVal,
+            source: leadForm.dataset.source || 'other',
+            pageUrl: window.location.href,
+          }),
+        }).catch(() => { /* offline/unreachable — WhatsApp still works */ });
+      } catch (e) { /* fetch unsupported — ignore, WhatsApp still works */ }
 
       // Show confirmation box & update link
       leadForm.style.display = 'none';
