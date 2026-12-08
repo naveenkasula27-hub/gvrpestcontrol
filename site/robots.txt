@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gvrpestcontrol.in/sitemap.xml

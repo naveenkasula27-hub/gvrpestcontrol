@@ -1,0 +1,947 @@
+// Static multi-page site generator for GVR Pest Control v2 — new brand kit, expanded sections.
+const fs = require('fs');
+const path = require('path');
+
+const OUT = path.join(__dirname, 'site');
+const PHONE_DISPLAY = '91545 66701';
+const PHONE_TEL = '+919154566701';
+const WA_BASE = 'https://wa.me/919154566701';
+
+const ICONS = {
+  phone: `<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>`,
+  whatsapp: `<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 17.5c-1.49 0-2.96-.4-4.24-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.214 8.214 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c.01 4.54-3.69 8.24-8.38 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.14.17-.29.19-.54.07-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.06 0 1.21.89 2.39 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.28z"/></svg>`,
+  pin: `<svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  arrow: `<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  star: `<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>`
+};
+
+// ---------------- Services (expanded to 8; images sourced fresh, none reused from the old site) ----------------
+const SERVICES = [
+  { n: '01', slug: 'cockroach-control', name: 'Cockroach Control', img: 'cockroach.webp',
+    short: 'Gel-bait and residual spray treatment for kitchens, cafeterias and storage areas.',
+    alt: 'Cockroach Control Service in Hyderabad',
+    detail: 'Cockroaches spread fast in kitchens, drains and storage areas once they find a food or water source. Our technicians inspect the affected areas, identify entry points and nesting zones, and apply a targeted gel-bait and spray treatment that is safe for use around homes, restaurants and offices.',
+    points: ['Odourless gel-bait treatment', 'Safe for kitchens and food-prep zones', 'Crack-and-crevice residual spray', 'Follow-up visit on request'],
+    priceFrom: 1299, priceUnit: 'per visit (1–2 BHK)' },
+  { n: '02', slug: 'termite-control', name: 'Termite Control', img: 'termite.webp',
+    short: 'Pre- and post-construction anti-termite treatment with warranty.',
+    alt: 'Termite Control Service in Hyderabad',
+    detail: 'Termites cause structural damage long before it becomes visible, attacking wooden furniture, door frames, false ceilings and foundations. We run a soil and wood-structure inspection, then apply anti-termite treatment around the property perimeter and affected structures.',
+    points: ['Pre- and post-construction treatment', 'Soil and wood-structure inspection', 'Perimeter barrier treatment', 'Written warranty with free re-treatment'],
+    priceFrom: 2499, priceUnit: 'per treatment (up to 1000 sq ft)' },
+  { n: '03', slug: 'bed-bug-control', name: 'Bed Bug Control', img: 'bedbug.webp',
+    short: 'Targeted treatment for mattresses, furniture and bedroom fittings.',
+    alt: 'Bed Bug Control Service in Hyderabad',
+    detail: 'Bed bugs hide in mattress seams, bed frames, sofas and cracks in furniture. We treat mattresses, furniture joints and skirting areas with a targeted residual spray, and advise on simple prep steps that make the treatment more effective.',
+    points: ['Mattress, bed frame and sofa treatment', 'Residual spray for hiding spots', 'Child- and pet-safe formulations', 'Follow-up visit for severe cases'],
+    priceFrom: 1999, priceUnit: 'per room' },
+  { n: '04', slug: 'mosquito-control', name: 'Mosquito Control', img: 'mosquito.webp',
+    short: 'Fogging and larvicide treatment for homes, offices and open compound areas.',
+    alt: 'Mosquito Control Service in Hyderabad',
+    detail: 'Mosquito activity usually comes from nearby stagnant water, drains or overgrown garden areas. We combine fogging and residual spraying around breeding and resting spots to bring down mosquito density indoors and in open compound areas.',
+    points: ['Fogging and residual spray combination', 'Covers gardens, drains and compound walls', 'Suited for homes, offices and events', 'Recommended monthly for societies'],
+    priceFrom: 1499, priceUnit: 'per visit' },
+  { n: '05', slug: 'rodent-control', name: 'Rodent Control', img: 'rodent.webp',
+    short: 'Bait stations, trapping and entry-point sealing for homes and warehouses.',
+    alt: 'Rodent Control Service in Hyderabad',
+    detail: 'Rats and mice contaminate stored food, chew through wiring and spread quickly through kitchens and warehouses if left unchecked. We identify entry points and active runways, then place bait stations and traps suited to the property type.',
+    points: ['Entry-point and runway identification', 'Tamper-proof bait stations', 'Safe placement for homes with kids/pets', 'Suited for kitchens, warehouses, offices'],
+    priceFrom: 1799, priceUnit: 'per visit' },
+  { n: '06', slug: 'ant-control', name: 'Ant Control', img: 'ant.webp',
+    short: 'Colony-targeted bait treatment for kitchen, garden and perimeter ant trails.',
+    alt: 'Ant Control Service in Hyderabad',
+    detail: 'Surface spraying alone rarely solves an ant problem since it does not reach the colony. We use bait-based treatment that worker ants carry back to the nest, clearing the colony at the root instead of just the visible trail.',
+    points: ['Colony-elimination bait treatment', 'Indoor and garden perimeter coverage', 'Safe around food-prep areas', 'Effective on common black and red ants'],
+    priceFrom: 999, priceUnit: 'per visit' },
+  { n: '07', slug: 'wood-borer-control', name: 'Wood Borer Control', img: 'woodborer.webp',
+    short: 'Bore-hole injection treatment for furniture, doors and wooden structures.',
+    alt: 'Wood Borer Control Service in Hyderabad',
+    detail: 'Wood-boring beetles tunnel through furniture and structural wood, leaving fine powder trails behind. We inject treatment directly into bore holes to kill larvae inside the wood and apply a surface coating to prevent re-infestation.',
+    points: ['Direct bore-hole injection', 'Furniture and door-frame treatment', 'Preventive surface coating', 'Warranty on treated furniture'],
+    priceFrom: 1799, priceUnit: 'per room' },
+  { n: '08', slug: 'general-pest-control', name: 'General Pest Control (AMC)', img: 'general.webp', contain: false,
+    short: 'Year-round protection against common pests on a scheduled annual plan.',
+    alt: 'General Pest Control AMC in Hyderabad',
+    detail: 'Our Annual Maintenance Contract bundles cockroach, ant and general pest treatment into scheduled visits, so you never have to call in a one-off emergency. Good fit for routine upkeep or before moving into a new home or office.',
+    points: ['Scheduled quarterly visits', 'Covers cockroach, ant and general pests', 'Priority emergency call-outs for AMC customers', 'Single annual invoice'],
+    priceFrom: 3999, priceUnit: 'per year (1–2 BHK)' },
+];
+
+const SECTORS = [
+  { icon: '🏠', name: 'Residential Homes & Villas' },
+  { icon: '🏢', name: 'Apartments & Gated Communities' },
+  { icon: '💼', name: 'Offices & Corporate Buildings' },
+  { icon: '🍽️', name: 'Restaurants, Hotels & Cafes' },
+  { icon: '🏥', name: 'Hospitals & Healthcare Centers' },
+  { icon: '🎓', name: 'Schools & Educational Institutions' },
+  { icon: '📦', name: 'Warehouses & Godowns' },
+  { icon: '🏭', name: 'Factories & Manufacturing Units' },
+  { icon: '🛍️', name: 'Shopping Malls & Retail Outlets' },
+  { icon: '🚧', name: 'Pre & Post Construction Sites' },
+];
+
+const WHY_US = [
+  { t: 'Free Property Inspection', d: 'No-cost inspection and clear quote before any treatment begins.' },
+  { t: 'Low-Odour, Safer Formulations', d: 'Treatments chosen to be mindful of homes with kids and pets wherever possible.' },
+  { t: 'Fast Local Response', d: 'Based in Golconda Chowrastha — quick turnaround across Hyderabad.' },
+  { t: 'Written Service Warranty', d: 'Termite and major treatments backed by a warranty with free re-visits.' },
+  { t: 'Trained In-House Technicians', d: 'Our own trained team handles every job, not outsourced contractors.' },
+  { t: 'Residential & Commercial', d: 'From single homes to offices, restaurants and warehouses.' },
+];
+
+const PROCESS = [
+  { n: '01', t: 'Book a Visit', d: 'Call, WhatsApp or fill the booking form with your pest issue and area.' },
+  { n: '02', t: 'Free Inspection', d: 'Our technician inspects the property and identifies the extent of the problem.' },
+  { n: '03', t: 'Clear Treatment Plan', d: 'You get a clear quote and treatment plan before any work starts.' },
+  { n: '04', t: 'Safe Treatment', d: 'Treatment is carried out using approved, low-odour products.' },
+  { n: '05', t: 'Follow-Up & Warranty', d: 'Scheduled follow-up visits as per the service warranty.' },
+];
+
+const PRICING = [
+  { name: 'Basic Visit', price: 999, unit: 'per visit', desc: 'Single-pest treatment for a specific issue (ants, cockroaches, etc).',
+    features: ['1 technician visit', '1 pest type covered', 'Follow-up on request', 'Up to 2 BHK'], highlight: false },
+  { name: 'Complete Home Shield', price: 3999, unit: 'per year', desc: 'Our most popular AMC — year-round protection, quarterly visits.',
+    features: ['4 quarterly visits', 'Cockroach, ant & general pests', 'Priority emergency call-out', 'Free re-visit between scheduled visits'], highlight: true, badge: 'Most Popular' },
+  { name: 'Termite Shield', price: 2499, unit: 'starting', desc: 'Full anti-termite treatment with written warranty.',
+    features: ['Chemical soil / drilling treatment', 'Written warranty', 'Free annual inspection', 'Bait-station option available'], highlight: false },
+  { name: 'Commercial / Custom', price: null, unit: 'custom quote', desc: 'For offices, restaurants, warehouses and multi-site contracts.',
+    features: ['Site-specific treatment plan', 'Flexible visit frequency', 'GST invoicing on request', 'Dedicated point of contact'], highlight: false },
+];
+
+const BRANCHES = [
+  { name: 'Golconda Chowrastha (Main Office)', address: 'Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020', mapQuery: 'Golconda Chowrastha, Hyderabad' },
+];
+
+const LOCALITIES = ['Golconda Chowrastha','Banjara Hills','Jubilee Hills','Gachibowli','Hitec City','Madhapur','Kukatpally','Secunderabad','Ameerpet','Begumpet','Dilsukhnagar','Mehdipatnam','Tolichowki','Manikonda','Kondapur','Charminar Area'];
+
+const FAQS = [
+  ['What pest control services does GVR Pest Control provide?', 'We provide cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control (AMC) services for homes and businesses across Hyderabad.'],
+  ['Do you offer a free inspection before treatment?', 'Yes. We inspect the property and share a clear treatment plan and quote before any work begins — there is no charge for the inspection visit.'],
+  ['How soon can you send a technician?', 'For most areas inside Hyderabad we aim to schedule a visit within 24–48 hours. Mention if it is urgent when you call or WhatsApp us.'],
+  ['Do you provide commercial pest control?', 'Yes — offices, restaurants, hospitals, schools, warehouses and other commercial sites, with scheduled or AMC-based plans.'],
+  ['Do you offer Annual Maintenance Contracts (AMC)?', 'Yes, our General Pest Control AMC covers scheduled quarterly visits under one annual plan.'],
+  [`How can I contact GVR Pest Control?`, `Call <a href="tel:${PHONE_TEL}" class="text-link">${PHONE_DISPLAY}</a> or use the booking form to request a free inspection.`],
+  ['Do you serve areas across Hyderabad?', 'Yes, we serve customers across Hyderabad. Contact our team to confirm availability for your exact location.'],
+];
+
+function nav(rel, active) {
+  const items = [
+    ['Home', 'index.html'], ['About', 'about.html'], ['Services', 'services.html'],
+    ['Sectors', 'sectors.html'], ['Pricing', 'pricing.html'], ['Contact Us', 'contact.html']
+  ];
+  const li = (label, href) => `<li><a href="${rel}${href}" class="nav-link${active===href?' active':''}">${label}</a></li>`;
+  const mli = (label, href) => `<li><a href="${rel}${href}" class="mobile-nav__link${active===href?' active':''}">${label}</a></li>`;
+  return {
+    desktop: items.map(([l,h]) => li(l,h)).join('\n          '),
+    mobile: items.map(([l,h]) => mli(l,h)).join('\n          ')
+  };
+}
+
+function textLogo(rel, footer) {
+  return `<span class="text-logo"><span class="text-logo__badge">${ICONS.shield}</span><span class="text-logo__text"><span class="text-logo__gvr">GVR</span><span class="text-logo__sub">Pest Control</span></span></span>`;
+}
+
+function head({ title, description, canonical, rel }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>${title}</title>
+  <meta name="description" content="${description}">
+  <meta name="author" content="GVR Pest Control">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gvrpestcontrol.in/${canonical}">
+
+  <link rel="icon" type="image/png" href="${rel}assets/images/optimized/logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gvrpestcontrol.in/${canonical}">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="https://gvrpestcontrol.in/assets/images/optimized/banner.webp">
+  <meta property="og:locale" content="en_IN">
+
+  <meta name="theme-color" content="#1C2321">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="${rel}assets/css/style.css">
+  <link rel="stylesheet" href="${rel}assets/css/brand-additions.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "GVR Pest Control",
+    "image": "https://gvrpestcontrol.in/assets/images/optimized/banner.webp",
+    "url": "https://gvrpestcontrol.in/",
+    "telephone": "${PHONE_TEL}",
+    "address": { "@type": "PostalAddress", "streetAddress": "Golconda Chowrastha, Street Number 7", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "postalCode": "500020", "addressCountry": "IN" },
+    "areaServed": { "@type": "City", "name": "Hyderabad" },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "96" },
+    "priceRange": "$$",
+    "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "08:00", "closes": "20:00" }
+  }
+  </script>
+</head>`;
+}
+
+function headerChrome(rel, active) {
+  const n = nav(rel, active);
+  return `<body>
+
+  <aside class="top-bar" aria-label="Announcement Bar">
+    <div class="container top-bar__inner">
+      <div class="top-bar__location">
+        <a href="tel:${PHONE_TEL}" class="top-bar__phone">${ICONS.phone} ${PHONE_DISPLAY}</a>
+      </div>
+      <div class="top-bar__cta">
+        <a href="${WA_BASE}?text=Hello%20GVR%20Pest%20Control" class="top-bar__wa-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">${ICONS.whatsapp}</a>
+        <a href="${rel}booking.html" class="top-bar__book-btn">${ICONS.shield}<span>Book Free Inspection</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="${rel}index.html" class="logo" aria-label="GVR Pest Control Homepage">${textLogo(rel)}</a>
+
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <ul class="nav-desktop__list">
+          ${n.desktop}
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:${PHONE_TEL}" class="btn btn--header-call">
+          <span class="btn__icon-wrapper">${ICONS.phone}</span>
+          <span class="btn__call-info"><span class="btn__call-label">Call Now</span><span class="btn__call-number">${PHONE_DISPLAY}</span></span>
+        </a>
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobileNav">
+          <span class="hamburger-btn__bar"></span><span class="hamburger-btn__bar"></span><span class="hamburger-btn__bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <div class="mobile-nav__backdrop" id="mobileNavBackdrop"></div>
+      <div class="mobile-nav__panel">
+        <div class="mobile-nav__header">
+          <a href="${rel}index.html" class="logo mobile-nav__logo" aria-label="GVR Pest Control Homepage">${textLogo(rel)}</a>
+          <button class="mobile-nav__close" id="mobileNavClose" aria-label="Close Navigation Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <ul class="mobile-nav__list">
+          ${n.mobile}
+          <li><a href="${rel}booking.html" class="mobile-nav__link">Book Free Inspection</a></li>
+        </ul>
+        <div class="mobile-nav__cta">
+          <a href="tel:${PHONE_TEL}" class="btn btn--gold btn--full">${ICONS.phone}<span>Call: ${PHONE_DISPLAY}</span></a>
+          <a href="${WA_BASE}?text=Hello%20GVR%20Pest%20Control" class="btn btn--whatsapp btn--full" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>WhatsApp Enquiry</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>`;
+}
+
+function sectionTag(label, light) {
+  return `<div class="section-tag${light ? ' section-tag--light' : ''}">${label}</div>`;
+}
+
+function footerAndChrome(rel) {
+  return `
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--brand">
+          <a href="${rel}index.html" class="logo logo--footer" aria-label="GVR Pest Control Homepage">${textLogo(rel, true)}</a>
+          <p class="footer__text">Professional pest-control services for residential and commercial properties in Hyderabad.</p>
+          <div class="footer__highlight-badge"><span class="badge-dot"></span><span>Serving All Hyderabad Locations</span></div>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Quick Links</h4>
+          <ul class="footer__links">
+            <li><a href="${rel}about.html">About</a></li>
+            <li><a href="${rel}services.html">Services</a></li>
+            <li><a href="${rel}sectors.html">Sectors We Serve</a></li>
+            <li><a href="${rel}pricing.html">Pricing</a></li>
+            <li><a href="${rel}branches.html">Branches</a></li>
+            <li><a href="${rel}areas-we-serve.html">Areas We Serve</a></li>
+            <li><a href="${rel}faq.html">FAQs</a></li>
+            <li><a href="${rel}booking.html">Book Free Inspection</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Services</h4>
+          <ul class="footer__links">
+            ${SERVICES.slice(0,6).map(s => `<li><a href="${rel}services/${s.slug}.html">${s.name}</a></li>`).join('\n            ')}
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Contact</h4>
+          <ul class="footer__contact-list">
+            <li><div class="footer__contact-item">${ICONS.phone.replace('icon','icon icon-gold')}<a href="tel:${PHONE_TEL}" class="footer__phone-link">${PHONE_DISPLAY}</a></div></li>
+            <li><div class="footer__contact-item"><svg class="icon icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020</span></div></li>
+            <li><div class="footer__contact-item"><svg class="icon icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Monday &ndash; Sunday: 8:00 AM &ndash; 8:00 PM</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 GVR Pest Control. All Rights Reserved.</p>
+        <div class="footer__legal">
+          <a href="${rel}privacy.html">Privacy Policy</a>
+          <span class="divider">|</span>
+          <a href="${rel}terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="mobile-floating-bar" aria-label="Quick Action Buttons">
+    <div class="mobile-floating-bar__grid">
+      <a href="tel:${PHONE_TEL}" class="floating-btn floating-btn--call" aria-label="Call GVR Pest Control">
+        <span class="floating-btn__icon-wrap floating-btn__icon-wrap--call">${ICONS.phone}</span>
+        <span class="floating-btn__text"><span class="floating-btn__label">CALL NOW</span><span class="floating-btn__sub">${PHONE_DISPLAY}</span></span>
+      </a>
+      <a href="${WA_BASE}?text=Hello%20GVR%20Pest%20Control" class="floating-btn floating-btn--whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with GVR Pest Control">
+        <span class="floating-btn__icon-wrap floating-btn__icon-wrap--wa">${ICONS.whatsapp}</span>
+        <span class="floating-btn__text"><span class="floating-btn__label">WHATSAPP</span><span class="floating-btn__sub">Instant Chat</span></span>
+      </a>
+    </div>
+  </aside>
+
+  <a href="${WA_BASE}?text=Hello%20GVR%20Pest%20Control" class="desktop-whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with GVR Pest Control on WhatsApp">
+    <span class="desktop-whatsapp-float__icon"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" width="28" height="28" aria-hidden="true">${ICONS.whatsapp.match(/<path[^>]*>/)[0]}</svg></span>
+    <span class="desktop-whatsapp-float__tooltip">Chat on WhatsApp</span>
+  </a>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top of page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="${rel}assets/js/script.js"></script>
+</body>
+</html>`;
+}
+
+function page(rel, activeHref, { title, description, canonical, body }) {
+  return head({ title, description, canonical, rel }) + headerChrome(rel, activeHref) + body + footerAndChrome(rel);
+}
+
+function writeFile(rel, content) {
+  const full = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, content, 'utf8');
+  console.log('wrote', rel);
+}
+
+const statsStrip = `
+    <section class="stats-strip" aria-label="Trust Stats">
+      <div class="container stats-strip__grid">
+        <div class="stat-item"><span class="stat-item__value">${ICONS.star}4.7★</span><span class="stat-item__label">Google Rating (96 reviews)</span></div>
+        <div class="stat-item needs-confirm"><span class="stat-item__value">[X]+ Years</span><span class="stat-item__label">In Business — confirm exact years</span></div>
+        <div class="stat-item needs-confirm"><span class="stat-item__value">[X]+ </span><span class="stat-item__label">Customers Served — confirm count</span></div>
+        <div class="stat-item"><span class="stat-item__value">100%</span><span class="stat-item__label">Hyderabad Local Service</span></div>
+      </div>
+    </section>`;
+
+const sectorsStripSection = `
+    <section class="sectors-strip" aria-label="Sectors We Serve">
+      <div class="sectors-strip__track">
+        ${[...SECTORS, ...SECTORS].map(s => `<span class="sector-chip"><span class="sector-chip__icon">${s.icon}</span>${s.name}</span>`).join('')}
+      </div>
+    </section>`;
+
+// ---------------- HOME ----------------
+const homeBody = `
+    <section class="hero hero--bg-banner" id="home">
+      <div class="hero__bg-overlay" aria-hidden="true"></div>
+      <div class="hero__pattern" aria-hidden="true"></div>
+      <div class="container hero__inner hero__inner--centered">
+        <div class="hero__content hero__content--centered text-center">
+          <div class="hero__badge hero__badge--dark"><span class="hero__badge-dot"></span><span>TRUSTED PEST CONTROL SERVICES IN HYDERABAD</span></div>
+          <h1 class="hero__headline hero__headline--light">Professional Pest Control Services in <span class="highlight-gold">Hyderabad</span></h1>
+          <p class="hero__copy hero__copy--light">Protect your home, office and business from unwanted pests — book a free inspection and get a clear treatment plan before any work starts.</p>
+          <div class="hero__actions hero__actions--centered">
+            <a href="booking.html" class="btn btn--gold btn--lg">${ICONS.shield}<span>Book Free Inspection</span></a>
+            <a href="tel:${PHONE_TEL}" class="btn btn--secondary-outline btn--lg">${ICONS.phone}<span>Call Now</span></a>
+          </div>
+          <div class="hero__trust-badges hero__trust-badges--centered">
+            <div class="trust-badge trust-badge--light"><span class="trust-badge__icon trust-badge__icon--gold">✓</span><span>Free Inspection</span></div>
+            <div class="trust-badge trust-badge--light"><span class="trust-badge__icon trust-badge__icon--gold">✓</span><span>Residential &amp; Commercial</span></div>
+            <div class="trust-badge trust-badge--light"><span class="trust-badge__icon trust-badge__icon--gold">✓</span><span>4.7★ Rated on Google</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    ${statsStrip}
+    ${sectorsStripSection}
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Complete Pest Control Services')}
+          <h2 class="section-title">Our Pest Control Services</h2>
+          <p class="section-subtitle">Practical, warranty-backed pest-control solutions for homes, workplaces and commercial properties.</p>
+        </div>
+        <div class="services-grid">
+          ${SERVICES.map(s => `
+          <article class="service-card" data-service="${s.name}">
+            <div class="service-card__media">
+              <img src="assets/images/optimized/services/${s.img}" alt="${s.alt}" class="service-card__img" loading="lazy" width="400" height="220">
+              <span class="service-card__number">${s.n}</span>
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">${s.name}</h3>
+              <p class="service-card__desc">${s.short}</p>
+              <div class="service-card__action"><a href="services/${s.slug}.html" class="service-card__link"><span>Learn More</span>${ICONS.arrow}</a></div>
+            </div>
+          </article>`).join('')}
+        </div>
+        <div class="section-footer-cta text-center" style="margin-top:2.5rem;"><a href="services.html" class="btn btn--primary"><span>View All Services</span>${ICONS.arrow}</a></div>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-label="Quick Phone Consultation">
+      <div class="cta-banner__pattern" aria-hidden="true"></div>
+      <div class="container cta-banner__inner">
+        <div class="cta-banner__content">
+          <div class="cta-banner__tag">Fast Response • Hyderabad Local</div>
+          <h2 class="cta-banner__title">Pests Taking Over Your Space?</h2>
+          <p class="cta-banner__text">Book a free inspection and get a clear treatment plan today.</p>
+        </div>
+        <div class="cta-banner__actions"><a href="booking.html" class="btn btn--gold btn--lg"><span>Book Free Inspection</span></a></div>
+      </div>
+    </section>
+
+    <section class="section why-section" id="why-us-teaser">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('The GVR Pest Control Advantage')}
+          <h2 class="section-title">Why Hyderabad Customers Choose GVR Pest Control</h2>
+        </div>
+        <div class="why-grid">
+          ${WHY_US.slice(0,3).map(w => `<article class="feature-card"><div class="feature-card__icon-box">${ICONS.shield}</div><h3 class="feature-card__title">${w.t}</h3><p class="feature-card__desc">${w.d}</p></article>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing-teaser">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Transparent Pricing')}
+          <h2 class="section-title">Simple, Upfront Pricing</h2>
+          <p class="section-subtitle">Indicative starting prices — final quote confirmed after free inspection.</p>
+        </div>
+        <div class="pricing-grid">
+          ${PRICING.map(p => `
+          <div class="pricing-card${p.highlight?' pricing-card--highlight':''}">
+            ${p.badge?`<span class="pricing-card__badge">${p.badge}</span>`:''}
+            <div class="pricing-card__name">${p.name}</div>
+            <div class="pricing-card__price">${p.price?`₹${p.price}`:'Custom'}<span> / ${p.unit}</span></div>
+            <p class="pricing-card__desc">${p.desc}</p>
+            <ul class="pricing-card__features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+            <a href="${p.price?`${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to book the '+p.name+' plan.')}`:'contact.html'}" class="btn ${p.highlight?'btn--gold':'btn--secondary-outline'} btn--full" target="${p.price?'_blank':'_self'}" rel="noopener noreferrer"><span>${p.price?'Enquire on WhatsApp':'Get Custom Quote'}</span></a>
+          </div>`).join('')}
+        </div>
+        <p class="pricing-note">Prices shown are indicative starting rates and vary by property size and infestation level — confirmed in writing after the free inspection.</p>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-label="Final Conversion Banner">
+      <div class="container final-cta__inner">
+        <div class="final-cta__content text-center">
+          <h2 class="final-cta__title">Don't Let Pest Problems Grow</h2>
+          <p class="final-cta__text">Book a free inspection with GVR Pest Control today.</p>
+          <div class="final-cta__buttons">
+            <a href="booking.html" class="btn btn--gold btn--lg"><span>Book Free Inspection</span></a>
+            <a href="tel:${PHONE_TEL}" class="btn btn--secondary-outline btn--lg">${ICONS.phone}<span>Call Now — ${PHONE_DISPLAY}</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+`;
+writeFile('index.html', page('', 'index.html', {
+  title: 'GVR Pest Control | Professional Pest Control Services in Hyderabad',
+  description: 'GVR Pest Control provides professional pest control services in Hyderabad for homes, offices and commercial properties. Book a free inspection today.',
+  canonical: '', body: homeBody
+}));
+
+// ---------------- ABOUT (with founder section) ----------------
+const aboutBody = `
+    <section class="section about-section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__visual"><div class="about__image-card"><img src="assets/images/optimized/about.webp" alt="GVR Pest Control technician inspecting a property in Hyderabad" class="about__img" loading="lazy" width="600" height="480"></div></div>
+          <div class="about__content">
+            ${sectionTag('About GVR Pest Control')}
+            <h1 class="section-title">About GVR Pest Control</h1>
+            <p class="section-desc about__lead">GVR Pest Control provides professional pest-control services for homes, offices, shops and commercial properties across Hyderabad.</p>
+            <p class="about__paragraph">Our focus is simple — understand the pest problem, provide the right treatment approach and help customers maintain a cleaner, healthier, pest-free environment, backed by a free inspection and a clear quote before any work begins.</p>
+            <div class="about__cta-wrap"><a href="booking.html" class="btn btn--primary">${ICONS.shield}<span>Book a Free Inspection</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="founder" style="padding-top:0;">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Meet the Team')}
+          <h2 class="section-title">Led By Someone Who Knows Hyderabad's Pest Problems</h2>
+        </div>
+        <div class="founder-card needs-confirm">
+          <div class="founder-card__avatar">GVR</div>
+          <div>
+            <div class="founder-card__name">[Add Founder's Name]</div>
+            <div class="founder-card__title">Founder, GVR Pest Control</div>
+            <p class="founder-card__text">[Add a short founder bio here — background, years in the pest control industry, and why GVR Pest Control was started. Send the real name and a photo and we'll swap this placeholder.]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why-section" id="why-us">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('The GVR Pest Control Advantage')}
+          <h2 class="section-title">Why Hyderabad Customers Choose GVR Pest Control</h2>
+          <p class="section-subtitle">Reliable, responsive and practical pest solutions tailored to your requirements.</p>
+        </div>
+        <div class="why-grid">
+          ${WHY_US.map(w => `<article class="feature-card"><div class="feature-card__icon-box">${ICONS.shield}</div><h3 class="feature-card__title">${w.t}</h3><p class="feature-card__desc">${w.d}</p></article>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="process">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('How It Works')}
+          <h2 class="section-title">Our Simple Pest Control Process</h2>
+        </div>
+        <div class="process-steps">
+          ${PROCESS.map((p,i) => `
+          <article class="process-step">
+            <div class="process-step__node"><span class="process-step__number">${p.n}</span>${i<PROCESS.length-1?'<div class="process-step__line" aria-hidden="true"></div>':''}</div>
+            <div class="process-step__body"><span class="process-step__label">Step ${p.n}</span><h3 class="process-step__title">${p.t}</h3><p class="process-step__desc">${p.d}</p></div>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>
+`;
+writeFile('about.html', page('', 'about.html', {
+  title: 'About Us | GVR Pest Control Hyderabad',
+  description: 'Learn about GVR Pest Control, our founder, why Hyderabad customers choose us, and our simple pest control process.',
+  canonical: 'about.html', body: aboutBody
+}));
+
+// ---------------- SERVICES HUB ----------------
+const servicesBody = `
+    <section class="section services-section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Comprehensive Protection')}
+          <h1 class="section-title">Our Pest Control Services</h1>
+          <p class="section-subtitle">Practical pest-control solutions for homes, workplaces and commercial properties across Hyderabad.</p>
+        </div>
+        <div class="services-grid">
+          ${SERVICES.map(s => `
+          <article class="service-card" data-service="${s.name}">
+            <div class="service-card__media"><img src="assets/images/optimized/services/${s.img}" alt="${s.alt}" class="service-card__img" loading="lazy" width="400" height="220"><span class="service-card__number">${s.n}</span></div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">${s.name}</h3>
+              <p class="service-card__desc">${s.short}</p>
+              <p style="font-weight:700;color:var(--color-secondary);margin-bottom:.6rem;">Starting ₹${s.priceFrom} <span style="font-weight:500;color:var(--color-muted-text);font-size:.8rem;">${s.priceUnit}</span></p>
+              <div class="service-card__action"><a href="services/${s.slug}.html" class="service-card__link"><span>View Details</span>${ICONS.arrow}</a></div>
+            </div>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>
+`;
+writeFile('services.html', page('', 'services.html', {
+  title: 'Pest Control Services in Hyderabad | GVR Pest Control',
+  description: 'Cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control (AMC) services for homes and businesses in Hyderabad.',
+  canonical: 'services.html', body: servicesBody
+}));
+
+// ---------------- SERVICE DETAIL PAGES ----------------
+SERVICES.forEach((s, idx) => {
+  const prev = SERVICES[(idx - 1 + SERVICES.length) % SERVICES.length];
+  const next = SERVICES[(idx + 1) % SERVICES.length];
+  const body = `
+    <section class="section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__visual"><div class="about__image-card"><img src="../assets/images/optimized/services/${s.img}" alt="${s.alt}" class="about__img" loading="lazy" width="600" height="420"></div></div>
+          <div class="about__content">
+            ${sectionTag('Service ' + s.n + ' of 08')}
+            <h1 class="section-title">${s.name}</h1>
+            <p class="section-desc about__lead">${s.short}</p>
+            <p class="about__paragraph">${s.detail}</p>
+            <p style="font-family:var(--font-heading);font-weight:700;color:var(--color-secondary);font-size:1.2rem;">Starting ₹${s.priceFrom} <span style="font-weight:500;color:var(--color-muted-text);font-size:.85rem;">${s.priceUnit}</span></p>
+            <div class="about__benefits"><ul class="benefit-list">${s.points.map(p => `<li class="benefit-item"><span class="benefit-item__check">✓</span><span>${p}</span></li>`).join('')}</ul></div>
+            <div class="about__cta-wrap">
+              <a href="../booking.html" class="btn btn--primary">${ICONS.shield}<span>Book Free Inspection</span></a>
+              <a href="${WA_BASE}?text=${encodeURIComponent(`Hi GVR Pest Control, I'd like to enquire about ${s.name} in Hyderabad.`)}" class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>WhatsApp Enquiry</span></a>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:3rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+          <a href="${prev.slug}.html" class="btn btn--secondary-outline">&larr; <span>${prev.name}</span></a>
+          <a href="../services.html" class="btn btn--secondary-outline"><span>All Services</span></a>
+          <a href="${next.slug}.html" class="btn btn--secondary-outline"><span>${next.name}</span> &rarr;</a>
+        </div>
+      </div>
+    </section>`;
+  writeFile(`services/${s.slug}.html`, page('../', `services/${s.slug}.html`, {
+    title: `${s.name} in Hyderabad | GVR Pest Control`,
+    description: `${s.short} Starting ₹${s.priceFrom} ${s.priceUnit}. Call ${PHONE_DISPLAY} for ${s.name.toLowerCase()} in Hyderabad.`,
+    canonical: `services/${s.slug}.html`, body
+  }));
+});
+
+// ---------------- SECTORS ----------------
+const sectorsBody = `
+    <section class="section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Sectors We Serve')}
+          <h1 class="section-title">Pest Control Across Every Property Type</h1>
+          <p class="section-subtitle">From single homes to large commercial sites — GVR Pest Control services residential and commercial sectors across Hyderabad.</p>
+        </div>
+        <div class="sectors-grid">
+          ${SECTORS.map(s => `<div class="sector-card"><span class="sector-card__icon">${s.icon}</span><div class="sector-card__title">${s.name}</div></div>`).join('')}
+        </div>
+      </div>
+    </section>
+    <section class="cta-banner" aria-label="Quick Phone Consultation">
+      <div class="cta-banner__pattern" aria-hidden="true"></div>
+      <div class="container cta-banner__inner">
+        <div class="cta-banner__content"><h2 class="cta-banner__title">Not Sure Which Category You Fall Under?</h2><p class="cta-banner__text">Call us — we'll help identify the right treatment plan for your property type.</p></div>
+        <div class="cta-banner__actions"><a href="tel:${PHONE_TEL}" class="btn btn--gold btn--lg">${ICONS.phone}<span>Call ${PHONE_DISPLAY}</span></a></div>
+      </div>
+    </section>
+`;
+writeFile('sectors.html', page('', 'sectors.html', {
+  title: 'Sectors We Serve | GVR Pest Control Hyderabad',
+  description: 'GVR Pest Control serves residential homes, apartments, offices, restaurants, hospitals, schools, warehouses, factories and more across Hyderabad.',
+  canonical: 'sectors.html', body: sectorsBody
+}));
+
+// ---------------- PRICING ----------------
+const pricingBody = `
+    <section class="section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Transparent Pricing')}
+          <h1 class="section-title">Simple, Upfront Pricing</h1>
+          <p class="section-subtitle">Indicative starting prices — the final quote is confirmed in writing after a free property inspection.</p>
+        </div>
+        <div class="pricing-grid">
+          ${PRICING.map(p => `
+          <div class="pricing-card${p.highlight?' pricing-card--highlight':''}">
+            ${p.badge?`<span class="pricing-card__badge">${p.badge}</span>`:''}
+            <div class="pricing-card__name">${p.name}</div>
+            <div class="pricing-card__price">${p.price?`₹${p.price}`:'Custom'}<span> / ${p.unit}</span></div>
+            <p class="pricing-card__desc">${p.desc}</p>
+            <ul class="pricing-card__features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+            <a href="${p.price?`${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to book the '+p.name+' plan.')}`:'contact.html'}" class="btn ${p.highlight?'btn--gold':'btn--secondary-outline'} btn--full" target="${p.price?'_blank':'_self'}" rel="noopener noreferrer"><span>${p.price?'Enquire on WhatsApp':'Get Custom Quote'}</span></a>
+          </div>`).join('')}
+        </div>
+        <p class="pricing-note needs-confirm">These are placeholder starting prices adapted for the demo — confirm GVR's real pricing before this goes live.</p>
+      </div>
+    </section>
+`;
+writeFile('pricing.html', page('', 'pricing.html', {
+  title: 'Pricing | GVR Pest Control Hyderabad',
+  description: 'Transparent starting prices for cockroach, termite, bed bug, mosquito, rodent control and annual maintenance contracts in Hyderabad.',
+  canonical: 'pricing.html', body: pricingBody
+}));
+
+// ---------------- BOOKING ----------------
+const bookingBody = `
+    <section class="booking-hero">
+      <div class="container"><h1>Book a Free Inspection</h1><p>Tell us about the pest issue and we'll confirm a visit slot, or message us directly on WhatsApp.</p></div>
+    </section>
+    <section class="section" style="padding-top:2.5rem;">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__visual"><div class="about__image-card"><img src="assets/images/optimized/booking.webp" alt="GVR Pest Control technician preparing for an inspection" class="about__img" loading="lazy" width="600" height="420"></div></div>
+          <div class="contact-form-wrapper">
+            <div class="form-card">
+              <h3 class="form-card__title">Request a Free Inspection</h3>
+              <p class="form-card__subtitle">Fill in your details below and our team will confirm a visit slot.</p>
+              <form id="leadForm" class="lead-form" novalidate>
+                <div class="form-group">
+                  <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
+                  <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Ramesh Kumar" required>
+                  <span class="form-error" id="fullNameError">Please enter your full name.</span>
+                </div>
+                <div class="form-group">
+                  <label for="phoneNumber" class="form-label">Phone Number <span class="required">*</span></label>
+                  <div class="phone-input-wrapper"><span class="phone-prefix">+91</span><input type="tel" id="phoneNumber" name="phoneNumber" class="form-input form-input--phone" placeholder="91545 66701" maxlength="10" required></div>
+                  <span class="form-error" id="phoneNumberError">Please enter a valid 10-digit mobile number.</span>
+                </div>
+                <div class="form-group">
+                  <label for="serviceRequired" class="form-label">Service Required <span class="required">*</span></label>
+                  <select id="serviceRequired" name="serviceRequired" class="form-select" required>
+                    <option value="" disabled selected>Select a Service</option>
+                    ${SERVICES.map(s => `<option value="${s.name}">${s.name}</option>`).join('')}
+                  </select>
+                  <span class="form-error" id="serviceRequiredError">Please select a service.</span>
+                </div>
+                <div class="form-group">
+                  <label for="message" class="form-label">Property Type / Address Details</label>
+                  <textarea id="message" name="message" class="form-textarea" rows="3" placeholder="e.g. 2BHK apartment in Kukatpally, or office in Madhapur..."></textarea>
+                </div>
+                <button type="submit" class="btn btn--gold btn--full btn--submit" id="leadFormSubmitBtn">${ICONS.whatsapp}<span class="btn__text">Send Booking via WhatsApp</span></button>
+                <p class="form-privacy-note">🔒 Your information is confidential and used only for your pest control enquiry.</p>
+              </form>
+              <div id="formSuccessMessage" class="form-success-box" style="display: none;">
+                <div class="form-success-box__icon">✓</div><h4>Booking Request Sent!</h4>
+                <p>We are opening WhatsApp with your details so our team can confirm a visit slot.</p>
+                <div class="form-success-box__actions">
+                  <a id="successWhatsAppBtn" href="#" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Send on WhatsApp</span></a>
+                  <button type="button" id="resetFormBtn" class="btn btn--secondary-outline btn--sm">Edit / New Form</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+`;
+writeFile('booking.html', page('', 'booking.html', {
+  title: 'Book a Free Inspection | GVR Pest Control Hyderabad',
+  description: 'Book a free pest control inspection with GVR Pest Control in Hyderabad. Call, WhatsApp or fill the booking form.',
+  canonical: 'booking.html', body: bookingBody
+}));
+
+// ---------------- BRANCHES ----------------
+const branchesBody = `
+    <section class="section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Our Branches')}
+          <h1 class="section-title">GVR Pest Control Locations</h1>
+        </div>
+        <div class="branch-grid">
+          ${BRANCHES.map(b => `
+          <div class="branch-card">
+            <div class="branch-card__name">${b.name}</div>
+            <p class="branch-card__address">${b.address}</p>
+            <a href="https://maps.google.com/?q=${encodeURIComponent(b.mapQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn--secondary-outline btn--sm">${ICONS.pin}<span>View on Map</span></a>
+          </div>`).join('')}
+          <div class="branch-card needs-confirm">
+            <div class="branch-card__name">[Add Another Branch]</div>
+            <p class="branch-card__address">Only one confirmed office address was available — send any additional branch addresses and we'll add them here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+`;
+writeFile('branches.html', page('', 'branches.html', {
+  title: 'Our Branches | GVR Pest Control Hyderabad',
+  description: 'GVR Pest Control branch locations in Hyderabad, Telangana.',
+  canonical: 'branches.html', body: branchesBody
+}));
+
+// ---------------- AREAS WE SERVE ----------------
+const areasBody = `
+    <section class="section service-area-section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="service-area__card">
+          <div class="service-area__inner">
+            <div class="service-area__content">
+              ${sectionTag('Service Coverage', true)}
+              <h1 class="section-title text-white">Pest Control Services Across Hyderabad</h1>
+              <p class="service-area__lead text-offwhite">GVR Pest Control serves residential and commercial customers across Hyderabad, Telangana.</p>
+              <div class="service-area__location-pill">${ICONS.pin.replace('icon-sm','icon-gold')}<span>Golconda Chowrastha &bull; Hyderabad &bull; Telangana</span></div>
+              <div class="service-area__address-box"><span class="address-box__label">Main Operating Office:</span><p class="address-box__value">Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020</p></div>
+              <div class="service-area__action"><a href="booking.html" class="btn btn--gold">${ICONS.shield}<span>Book Free Inspection</span></a></div>
+            </div>
+            <div class="service-area__localities">
+              <h3 class="localities__heading">Serving Major Localities in Hyderabad:</h3>
+              <div class="localities__chips">${LOCALITIES.map(l => `<span class="chip">${l}</span>`).join('')}</div>
+              <p class="localities__note">Need service in another location in Hyderabad? Contact our team directly to verify immediate slot availability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+`;
+writeFile('areas-we-serve.html', page('', 'areas-we-serve.html', {
+  title: 'Areas We Serve in Hyderabad | GVR Pest Control',
+  description: 'GVR Pest Control serves Golconda, Banjara Hills, Jubilee Hills, Gachibowli, Hitec City, Kukatpally, Secunderabad and more across Hyderabad.',
+  canonical: 'areas-we-serve.html', body: areasBody
+}));
+
+// ---------------- FAQ ----------------
+const faqBody = `
+    <section class="section faq-section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="section-header text-center">${sectionTag('Got Questions?')}<h1 class="section-title">Frequently Asked Questions</h1></div>
+        <div class="faq-accordion" id="faqAccordion">
+          ${FAQS.map(([q,a]) => `
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span class="faq-question__text">${q}</span><span class="faq-question__icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer"><div class="faq-answer__inner"><p>${a}</p></div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </section>
+`;
+writeFile('faq.html', page('', 'faq.html', {
+  title: 'FAQs | GVR Pest Control Hyderabad',
+  description: 'Frequently asked questions about GVR Pest Control services, free inspections, booking and Hyderabad coverage areas.',
+  canonical: 'faq.html', body: faqBody
+}));
+
+// ---------------- CONTACT (with map embed) ----------------
+const mapQuery = encodeURIComponent('GVR Pest Control, Golconda, Hyderabad');
+const contactBody = `
+    <section class="section contact-section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            ${sectionTag('Direct Communication')}
+            <h1 class="section-title">Let's Solve Your Pest Problem</h1>
+            <p class="contact-info__lead">Need pest-control assistance in Hyderabad? Contact GVR Pest Control today.</p>
+            <div class="contact-cards">
+              <div class="contact-card"><div class="contact-card__icon">${ICONS.phone}</div><div class="contact-card__body"><span class="contact-card__title">Phone</span><a href="tel:${PHONE_TEL}" class="contact-card__link">${PHONE_DISPLAY}</a></div></div>
+              <div class="contact-card"><div class="contact-card__icon">${ICONS.pin.replace('icon-sm','')}</div><div class="contact-card__body"><span class="contact-card__title">Location</span><p class="contact-card__text">Golconda Chowrastha, Street Number 7,<br>Hyderabad, Telangana 500020</p></div></div>
+              <div class="contact-card"><div class="contact-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="contact-card__body"><span class="contact-card__title">Hours</span><p class="contact-card__text">Monday – Sunday: 8:00 AM – 8:00 PM</p></div></div>
+            </div>
+            <div class="contact-direct-actions">
+              <a href="tel:${PHONE_TEL}" class="btn btn--primary">${ICONS.phone}<span>Call Directly</span></a>
+              <a href="${WA_BASE}?text=Hi%20GVR%20Pest%20Control,%20I%20would%20like%20to%20enquire%20about%20pest%20control%20services%20in%20Hyderabad." class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>WhatsApp Us</span></a>
+            </div>
+            <div class="map-embed">
+              <iframe src="https://maps.google.com/maps?q=${mapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="GVR Pest Control location map"></iframe>
+            </div>
+          </div>
+
+          <div class="contact-form-wrapper">
+            <div class="form-card">
+              <h3 class="form-card__title">Request a Quick Callback</h3>
+              <p class="form-card__subtitle">Fill in your details below and our team will get back to you promptly.</p>
+              <form id="leadForm" class="lead-form" novalidate>
+                <div class="form-group">
+                  <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
+                  <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Ramesh Kumar" required>
+                  <span class="form-error" id="fullNameError">Please enter your full name.</span>
+                </div>
+                <div class="form-group">
+                  <label for="phoneNumber" class="form-label">Phone Number <span class="required">*</span></label>
+                  <div class="phone-input-wrapper"><span class="phone-prefix">+91</span><input type="tel" id="phoneNumber" name="phoneNumber" class="form-input form-input--phone" placeholder="91545 66701" maxlength="10" required></div>
+                  <span class="form-error" id="phoneNumberError">Please enter a valid 10-digit mobile number.</span>
+                </div>
+                <div class="form-group">
+                  <label for="serviceRequired" class="form-label">Service Required <span class="required">*</span></label>
+                  <select id="serviceRequired" name="serviceRequired" class="form-select" required>
+                    <option value="" disabled selected>Select a Service</option>
+                    ${SERVICES.map(s => `<option value="${s.name}">${s.name}</option>`).join('')}
+                  </select>
+                  <span class="form-error" id="serviceRequiredError">Please select a service.</span>
+                </div>
+                <div class="form-group">
+                  <label for="message" class="form-label">Message / Details (Optional)</label>
+                  <textarea id="message" name="message" class="form-textarea" rows="3" placeholder="Describe the affected area, property type (2BHK, Villa, Office), or specific concerns..."></textarea>
+                </div>
+                <button type="submit" class="btn btn--gold btn--full btn--submit" id="leadFormSubmitBtn">${ICONS.whatsapp}<span class="btn__text">Send Details via WhatsApp</span></button>
+                <p class="form-privacy-note">🔒 Your information is confidential and used exclusively for your pest control enquiry in Hyderabad.</p>
+              </form>
+              <div id="formSuccessMessage" class="form-success-box" style="display: none;">
+                <div class="form-success-box__icon">✓</div><h4>Enquiry Form Submitted!</h4>
+                <p>We are opening WhatsApp with all your filled details so our team can assist you immediately.</p>
+                <div class="form-success-box__actions">
+                  <a id="successWhatsAppBtn" href="#" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Send on WhatsApp</span></a>
+                  <button type="button" id="resetFormBtn" class="btn btn--secondary-outline btn--sm">Edit / New Form</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+`;
+writeFile('contact.html', page('', 'contact.html', {
+  title: 'Contact Us | GVR Pest Control Hyderabad',
+  description: 'Call, WhatsApp or send an enquiry to GVR Pest Control for pest control services across Hyderabad. Phone: 91545 66701.',
+  canonical: 'contact.html', body: contactBody
+}));
+
+// ---------------- PRIVACY POLICY (real page) ----------------
+const privacyBody = `
+    <section class="section" style="padding-top:3rem;">
+      <div class="container legal-content">
+        ${sectionTag('Legal')}
+        <h1 class="section-title">Privacy Policy</h1>
+        <p><strong>Effective Date:</strong> January 2026</p>
+        <p>At GVR Pest Control (gvrpestcontrol.in), accessible from Hyderabad, Telangana, one of our main priorities is the privacy of our visitors and customers.</p>
+        <h2>Information We Collect</h2>
+        <p>When you contact us via phone, enquiry form, booking form or WhatsApp, we collect only the necessary details such as your name, phone number, required pest control service, property type and location in Hyderabad to coordinate your service request.</p>
+        <h2>How We Use Your Information</h2>
+        <ul>
+          <li>Provide pest control consultations, inspections and schedule treatments.</li>
+          <li>Communicate with you regarding service availability and inspection times.</li>
+          <li>Answer your queries and provide customer support.</li>
+        </ul>
+        <h2>Data Protection</h2>
+        <p>We do not sell, rent, or trade your personal information to third parties. All enquiries are handled confidentially.</p>
+        <h2>Contact Us</h2>
+        <p>For any questions regarding our privacy practices, call us directly at <strong>${PHONE_DISPLAY}</strong> or visit our office at Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020.</p>
+      </div>
+    </section>
+`;
+writeFile('privacy.html', page('', 'privacy.html', {
+  title: 'Privacy Policy | GVR Pest Control',
+  description: 'Privacy policy for GVR Pest Control, Hyderabad.',
+  canonical: 'privacy.html', body: privacyBody
+}));
+
+// ---------------- TERMS & CONDITIONS (real page) ----------------
+const termsBody = `
+    <section class="section" style="padding-top:3rem;">
+      <div class="container legal-content">
+        ${sectionTag('Legal')}
+        <h1 class="section-title">Terms &amp; Conditions</h1>
+        <p><strong>Effective Date:</strong> January 2026</p>
+        <h2>1. Services Overview</h2>
+        <p>GVR Pest Control provides professional pest-control services for residential and commercial premises across Hyderabad, Telangana, including treatment for cockroaches, termites, bed bugs, mosquitoes, rodents, ants, wood borers and general pest issues.</p>
+        <h2>2. Free Inspection &amp; Treatment</h2>
+        <p>Service appointments and treatment recommendations are determined after a free property inspection and client consultation. We advise clients to follow pre- and post-treatment guidelines provided by our technicians.</p>
+        <h2>3. Pricing &amp; Enquiries</h2>
+        <p>Pricing shown on this site is indicative and depends on the size of the premises, pest type and severity of infestation. A final quote is confirmed in writing after inspection. Enquiries can be made via phone (${PHONE_DISPLAY}), WhatsApp or the booking form.</p>
+        <h2>4. Warranty</h2>
+        <p>Termite and select major treatments carry a written warranty period with free re-treatment if the issue reappears within that window, as specified at the time of booking.</p>
+        <h2>5. Jurisdiction</h2>
+        <p>All service engagements are governed by the local laws applicable in Hyderabad, Telangana, India.</p>
+      </div>
+    </section>
+`;
+writeFile('terms.html', page('', 'terms.html', {
+  title: 'Terms & Conditions | GVR Pest Control',
+  description: 'Terms and conditions for GVR Pest Control services, Hyderabad.',
+  canonical: 'terms.html', body: termsBody
+}));
+
+console.log('\nDone. Pages written to', OUT);
