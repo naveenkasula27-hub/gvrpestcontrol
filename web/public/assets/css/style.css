@@ -526,6 +526,9 @@ ul, ol {
 .logo-img--drawer {
   height: 52px;
   max-width: 210px;
+  background: var(--color-white);
+  border-radius: 10px;
+  padding: 4px 8px;
 }
 
 .logo-img--footer {
@@ -534,6 +537,9 @@ ul, ol {
   max-width: 240px;
   object-fit: contain;
   display: block;
+  background: var(--color-white);
+  border-radius: 10px;
+  padding: 4px 8px;
 }
 
 .footer__logo-card {

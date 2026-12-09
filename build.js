@@ -277,17 +277,9 @@ function nav(rel, active) {
   };
 }
 
-const LOGO_BADGE_SVG = `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M24 3L6 10v12c0 12 7.5 19.5 18 23 10.5-3.5 18-11 18-23V10L24 3z" fill="url(#logoShieldGrad)"/>
-  <path d="M24 3L6 10v12c0 12 7.5 19.5 18 23 10.5-3.5 18-11 18-23V10L24 3z" stroke="var(--color-accent-lime)" stroke-width="1.5"/>
-  <text x="24" y="30" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="19" fill="#fff">G</text>
-  <defs><linearGradient id="logoShieldGrad" x1="6" y1="3" x2="42" y2="45" gradientUnits="userSpaceOnUse">
-    <stop stop-color="var(--color-primary-light)"/><stop offset="1" stop-color="var(--color-primary-dark)"/>
-  </linearGradient></defs>
-</svg>`;
-
-function textLogo(rel, footer) {
-  return `<span class="text-logo text-logo--wordmark"><span class="text-logo__badge">${LOGO_BADGE_SVG}</span><span class="text-logo__text"><span class="text-logo__gvr">GVR</span><span class="text-logo__sub">Pest Control</span></span></span>`;
+function textLogo(rel, variant) {
+  const cls = variant === 'footer' ? 'logo-img logo-img--footer' : variant === 'drawer' ? 'logo-img logo-img--drawer' : 'logo-img';
+  return `<img src="${rel}assets/images/optimized/logo-lockup.webp" alt="GVR Pest Control" class="${cls}" loading="eager" width="320" height="343">`;
 }
 
 function head({ title, description, canonical, rel }) {
@@ -381,7 +373,7 @@ function headerChrome(rel, active) {
       <div class="mobile-nav__backdrop" id="mobileNavBackdrop"></div>
       <div class="mobile-nav__panel">
         <div class="mobile-nav__header">
-          <a href="${rel}index.html" class="logo mobile-nav__logo" aria-label="GVR Pest Control Homepage">${textLogo(rel)}</a>
+          <a href="${rel}index.html" class="logo mobile-nav__logo" aria-label="GVR Pest Control Homepage">${textLogo(rel, 'drawer')}</a>
           <button class="mobile-nav__close" id="mobileNavClose" aria-label="Close Navigation Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
@@ -413,7 +405,7 @@ function footerAndChrome(rel) {
     <div class="container">
       <div class="footer__grid">
         <div class="footer__col footer__col--brand">
-          <a href="${rel}index.html" class="logo logo--footer" aria-label="GVR Pest Control Homepage">${textLogo(rel, true)}</a>
+          <a href="${rel}index.html" class="logo logo--footer" aria-label="GVR Pest Control Homepage">${textLogo(rel, 'footer')}</a>
           <p class="footer__text">Professional pest-control services for residential and commercial properties in Hyderabad.</p>
           <div class="footer__highlight-badge"><span class="badge-dot"></span><span>Serving All Hyderabad Locations</span></div>
         </div>
