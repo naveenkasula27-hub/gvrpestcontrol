@@ -266,9 +266,13 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Format Rich WhatsApp Message
+      // Format Rich WhatsApp Message — title/wording reflects which form
+      // this came from (Booking page vs. general Contact enquiry).
+      const isBookingSource = leadForm.dataset.source === 'booking';
       const messageVal = messageInput ? messageInput.value.trim() : '';
-      let waText = `🌟 *NEW PEST CONTROL ENQUIRY*\n` +
+      let waText = (isBookingSource
+                     ? `🌟 *NEW BOOKING REQUEST*\n`
+                     : `🌟 *NEW PEST CONTROL ENQUIRY*\n`) +
                    `━━━━━━━━━━━━━━━━━━━\n` +
                    `👤 *Customer Name:* ${nameVal}\n` +
                    `📞 *Contact Number:* +91 ${phoneVal}\n` +
