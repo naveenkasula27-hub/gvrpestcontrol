@@ -130,7 +130,7 @@ function serviceMedia(s, rel, cls, w, h) {
   if (s.img) {
     return `<img src="${rel}assets/images/optimized/services/${s.img}" alt="${s.alt}" class="${cls}" loading="lazy" width="${w}" height="${h}">`;
   }
-  return `<div class="${cls} icon-placeholder" role="img" aria-label="${s.alt}"><span class="icon-placeholder__emoji">${s.icon}</span></div>`;
+  return `<div class="${cls} icon-placeholder" role="img" aria-label="${s.alt}"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">${s.icon}</span></span></div>`;
 }
 
 // Informational showcase only — not a store. No prices, no cart, no fake
@@ -720,7 +720,7 @@ const homeBody = `
           ${CLEANING_SERVICES.slice(0, 8).map(s => `
           <article class="service-card" data-service="${s.name}">
             <div class="service-card__media">
-              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__emoji">${s.icon}</span></div>
+              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">${s.icon}</span></span></div>
               <span class="service-card__number">${s.category === 'Commercial' ? 'OFC' : 'RES'}</span>
             </div>
             <div class="service-card__body">
@@ -1005,7 +1005,7 @@ const cleaningBody = `
           ${CLEANING_SERVICES.filter(s => s.category === 'Residential').map(s => `
           <article class="service-card" id="${s.slug}" data-service="${s.name}">
             <div class="service-card__media">
-              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__emoji">${s.icon}</span></div>
+              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">${s.icon}</span></span></div>
               <span class="service-card__number">RES</span>
             </div>
             <div class="service-card__body">
@@ -1021,7 +1021,7 @@ const cleaningBody = `
           ${CLEANING_SERVICES.filter(s => s.category === 'Commercial').map(s => `
           <article class="service-card" id="${s.slug}" data-service="${s.name}">
             <div class="service-card__media">
-              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__emoji">${s.icon}</span></div>
+              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">${s.icon}</span></span></div>
               <span class="service-card__number">OFC</span>
             </div>
             <div class="service-card__body">
