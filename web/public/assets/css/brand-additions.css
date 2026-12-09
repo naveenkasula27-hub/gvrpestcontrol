@@ -34,10 +34,40 @@
 .top-bar__wa-icon svg { width: 18px; height: 18px; }
 
 /* ---- Stats / Trust Strip ---- */
-.stats-strip { background: var(--color-primary-band); padding: 2.2rem 0; }
-.stats-strip__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
-.stat-item__value { font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--color-white); display: block; }
+.stats-strip {
+  position: relative;
+  background: linear-gradient(135deg, #8F7656 0%, var(--color-primary-band) 50%, #6B5640 100%);
+  padding: 2.4rem 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+.stats-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+.stats-strip__grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
+.stat-item {
+  transition: transform 0.25s ease;
+}
+.stat-item:hover {
+  transform: translateY(-3px);
+}
+.stat-item__value { font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--color-white); display: flex; align-items: center; justify-content: center; gap: 4px; }
+.stat-item__value svg { color: var(--color-secondary); }
 .stat-item__label { color: rgba(255,255,255,0.9); font-size: 0.85rem; margin-top: 4px; display: block; }
+.stats-strip__grid .stat-item:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+@media (max-width: 768px) {
+  .stats-strip__grid .stat-item:nth-child(2n) {
+    border-right: none;
+  }
+}
 @media (max-width: 768px) { .stats-strip__grid { grid-template-columns: repeat(2, 1fr); } }
 
 /* ---- Sectors Strip (scrolling marquee of property types) ---- */
@@ -71,7 +101,7 @@
 
 /* ---- Founder Card ---- */
 .founder-card { display: flex; gap: 1.5rem; align-items: center; background: var(--color-offwhite); border-radius: var(--radius-card); padding: 1.8rem; border: 1px solid var(--color-border); }
-.founder-card__avatar { width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0; object-fit: cover; border: 3px solid var(--color-white); box-shadow: var(--shadow-sm); }
+.founder-card__avatar { width: 92px; height: 92px; border-radius: 50%; flex-shrink: 0; object-fit: cover; object-position: center 12%; border: 3px solid var(--color-white); box-shadow: var(--shadow-sm); }
 .founder-card__name { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; color: var(--color-primary); }
 .founder-card__title { color: var(--color-secondary); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.4rem; }
 .founder-card__text { color: var(--color-muted-text); font-size: 0.9rem; margin-bottom: 1rem; }
