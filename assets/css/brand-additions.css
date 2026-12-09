@@ -663,6 +663,7 @@ html.js-anim .anim-ready.in-view {
   gap: 8px;
   background: var(--color-white);
   border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-border);
   border-radius: var(--radius-card);
   padding: 1.6rem;
   box-shadow: var(--shadow-sm);
@@ -671,7 +672,6 @@ html.js-anim .anim-ready.in-view {
 .product-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-card);
-  border-color: var(--color-secondary);
 }
 .product-card__icon {
   font-size: 2.4rem;
@@ -679,8 +679,6 @@ html.js-anim .anim-ready.in-view {
 }
 .product-card__category {
   display: inline-block;
-  background: var(--color-accent-lime-light);
-  color: var(--color-accent-lime-dark);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -688,6 +686,20 @@ html.js-anim .anim-ready.in-view {
   padding: 3px 10px;
   border-radius: 999px;
 }
+
+/* Brand-colored category variants — amber (secondary), charcoal (primary),
+   lime (accent) — cycled across categories instead of one flat tint. */
+.product-card--amber { border-top-color: var(--color-secondary); }
+.product-card--amber:hover { border-color: var(--color-secondary); }
+.product-card__category--amber { background: var(--color-secondary-light); color: var(--color-secondary-dark); }
+
+.product-card--charcoal { border-top-color: var(--color-primary); }
+.product-card--charcoal:hover { border-color: var(--color-primary); }
+.product-card__category--charcoal { background: var(--color-offwhite); color: var(--color-primary); border: 1px solid var(--color-border); }
+
+.product-card--lime { border-top-color: var(--color-accent-lime); }
+.product-card--lime:hover { border-color: var(--color-accent-lime); }
+.product-card__category--lime { background: var(--color-accent-lime-light); color: var(--color-accent-lime-dark); }
 .product-card__name {
   font-family: var(--font-heading);
   font-weight: 700;

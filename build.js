@@ -1236,6 +1236,10 @@ writeFile('gallery.html', page('', 'gallery.html', {
 
 // ---------------- PRODUCTS (informational showcase, not a store) ----------------
 const PRODUCT_CATEGORIES = [...new Set(PRODUCTS.map(p => p.category))];
+// Cycle each category through the brand's own 3 colors (amber, charcoal, lime)
+// instead of one flat tint, so the grid reads as organized, branded groups.
+const PRODUCT_COLOR_VARIANTS = ['amber', 'charcoal', 'lime'];
+const productCategoryVariant = c => PRODUCT_COLOR_VARIANTS[PRODUCT_CATEGORIES.indexOf(c) % PRODUCT_COLOR_VARIANTS.length];
 const productsBody = `
     <section class="section" style="padding-top:3rem;">
       <div class="container">
@@ -1247,9 +1251,9 @@ const productsBody = `
         <div class="localities__chips localities__chips--center" style="margin-bottom:2.5rem;">${PRODUCT_CATEGORIES.map(c => `<span class="chip">${c}</span>`).join('')}</div>
         <div class="product-grid">
           ${PRODUCTS.map(p => `
-          <div class="product-card">
+          <div class="product-card product-card--${productCategoryVariant(p.category)}">
             <div class="product-card__icon">${p.icon}</div>
-            <span class="product-card__category">${p.category}</span>
+            <span class="product-card__category product-card__category--${productCategoryVariant(p.category)}">${p.category}</span>
             <h3 class="product-card__name">${p.name}</h3>
             <p class="product-card__desc">${p.desc}</p>
             <div class="product-card__actions">
