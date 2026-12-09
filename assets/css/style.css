@@ -1,7 +1,7 @@
 /* ==========================================================================
    GVR PEST CONTROL — PREMIUM LANDING PAGE STYLESHEET
    Brand v4: Earth-tone palette — Brown (#927554), Lime (#B5CE64),
-   Tan (#E0D488), Light Gray (#F2F2F2), Cyan (#00B8E6)
+   Tan (#E0D488), Light Gray (#F2F2F2), Lime (#B5CE64)
    Production-ready, Responsive, Accessible, Conversion-Optimized
    ========================================================================== */
 
@@ -15,11 +15,11 @@
   --color-primary-light: #B99A7D;
   --color-primary-hover: #7C6344;
 
-  /* Accent & Highlight Palette — cyan (CTAs, links) */
-  --color-secondary: #00B8E6;
-  --color-secondary-hover: #0096BD;
-  --color-secondary-light: #D6F4FC;
-  --color-secondary-dark: #006B87;
+  /* Accent & Highlight Palette — lime (CTAs, links) */
+  --color-secondary: #B5CE64;
+  --color-secondary-hover: #8AA83D;
+  --color-secondary-light: #EFF5DC;
+  --color-secondary-dark: #5F7A2C;
 
   /* Lime accent — icon highlights, checkmarks, small badges */
   --color-accent-lime: #B5CE64;
@@ -2598,7 +2598,7 @@ body.menu-open .back-to-top {
 .floating-btn--call {
   background-color: var(--color-secondary);
   color: #0E1211;
-  box-shadow: 0 4px 14px rgba(0, 184, 230, 0.35);
+  box-shadow: 0 4px 14px rgba(181, 206, 100, 0.35);
 }
 
 .floating-btn--whatsapp {

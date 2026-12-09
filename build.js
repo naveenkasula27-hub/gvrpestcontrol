@@ -1236,9 +1236,9 @@ writeFile('gallery.html', page('', 'gallery.html', {
 
 // ---------------- PRODUCTS (informational showcase, not a store) ----------------
 const PRODUCT_CATEGORIES = [...new Set(PRODUCTS.map(p => p.category))];
-// Cycle each category through the 5-color palette supplied for this page
+// Cycle each category through the brand's 4-color palette (blue removed)
 // instead of one flat tint, so the grid reads as organized, branded groups.
-const PRODUCT_COLOR_VARIANTS = ['c1', 'c2', 'c3', 'c4', 'c5'];
+const PRODUCT_COLOR_VARIANTS = ['c1', 'c2', 'c3', 'c4'];
 const productCategoryVariant = c => PRODUCT_COLOR_VARIANTS[PRODUCT_CATEGORIES.indexOf(c) % PRODUCT_COLOR_VARIANTS.length];
 const productsBody = `
     <section class="section" style="padding-top:3rem;">

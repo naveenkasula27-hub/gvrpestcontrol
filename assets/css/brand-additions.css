@@ -385,7 +385,7 @@
 .guarantee__visual {
   width: 110px; height: 110px;
   border-radius: 50%;
-  background: rgba(0, 184, 230, 0.12);
+  background: rgba(181, 206, 100, 0.12);
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
@@ -687,15 +687,14 @@ html.js-anim .anim-ready.in-view {
   border-radius: 999px;
 }
 
-/* Supplied 5-color palette — cycled across categories instead of one flat tint.
-   References the site-wide brand variables so this stays in sync with the
-   global palette defined in style.css. */
+/* Brand's 4-color palette (blue removed) — cycled across categories instead
+   of one flat tint. References the site-wide brand variables so this stays
+   in sync with the global palette defined in style.css. */
 :root {
   --product-c1: var(--color-primary);
-  --product-c2: var(--color-accent-lime);
+  --product-c2: var(--color-secondary);
   --product-c3: var(--color-tan);
   --product-c4: var(--color-offwhite);
-  --product-c5: var(--color-secondary);
 }
 .product-card--c1 { border-top-color: var(--product-c1); }
 .product-card--c1:hover { border-color: var(--product-c1); }
@@ -712,10 +711,6 @@ html.js-anim .anim-ready.in-view {
 .product-card--c4 { border-top-color: var(--color-border); }
 .product-card--c4:hover { border-color: var(--color-border); }
 .product-card__category--c4 { background: var(--product-c4); color: var(--color-dark-text); border: 1px solid var(--color-border); }
-
-.product-card--c5 { border-top-color: var(--product-c5); }
-.product-card--c5:hover { border-color: var(--product-c5); }
-.product-card__category--c5 { background: color-mix(in srgb, var(--product-c5) 14%, white); color: color-mix(in srgb, var(--product-c5) 80%, black); }
 .product-card__name {
   font-family: var(--font-heading);
   font-weight: 700;
