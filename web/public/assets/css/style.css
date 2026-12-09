@@ -296,7 +296,7 @@ ul, ol {
 
 /* Primary Button (Forest Green Background) */
 .btn--primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-band);
   color: var(--color-white);
   box-shadow: 0 6px 18px rgba(18, 60, 50, 0.25);
   border: 1px solid transparent;
@@ -2638,7 +2638,7 @@ body.menu-open .back-to-top {
 
 .floating-btn--whatsapp {
   background-color: var(--color-whatsapp);
-  color: #FFFFFF;
+  color: var(--color-dark-text);
   box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
 }
 
