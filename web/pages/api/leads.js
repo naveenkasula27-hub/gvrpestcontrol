@@ -22,25 +22,28 @@ export default async function handler(req, res) {
 };
 
 async function handleCreate(req, res) {
+  // Validate input first, independent of database health — a malformed
+  // request should always get a 400 with field errors, even if the DB is
+  // temporarily unreachable, instead of being swallowed into a generic 500.
+  const body = req.body || {};
+  const fullName = String(body.fullName || '').trim();
+  const phoneNumber = String(body.phoneNumber || '').trim();
+  const serviceRequired = String(body.serviceRequired || '').trim();
+  const message = String(body.message || '').trim();
+  const source = VALID_SOURCES.has(body.source) ? body.source : 'other';
+  const pageUrl = String(body.pageUrl || '').slice(0, 300);
+
+  const errors = {};
+  if (fullName.length < 2) errors.fullName = 'Full name is required.';
+  if (!PHONE_PATTERN.test(phoneNumber)) errors.phoneNumber = 'A valid 10-digit Indian mobile number is required.';
+  if (!serviceRequired) errors.serviceRequired = 'Service is required.';
+
+  if (Object.keys(errors).length > 0) {
+    return res.status(400).json({ ok: false, errors });
+  }
+
   try {
     await connectDB();
-
-    const body = req.body || {};
-    const fullName = String(body.fullName || '').trim();
-    const phoneNumber = String(body.phoneNumber || '').trim();
-    const serviceRequired = String(body.serviceRequired || '').trim();
-    const message = String(body.message || '').trim();
-    const source = VALID_SOURCES.has(body.source) ? body.source : 'other';
-    const pageUrl = String(body.pageUrl || '').slice(0, 300);
-
-    const errors = {};
-    if (fullName.length < 2) errors.fullName = 'Full name is required.';
-    if (!PHONE_PATTERN.test(phoneNumber)) errors.phoneNumber = 'A valid 10-digit Indian mobile number is required.';
-    if (!serviceRequired) errors.serviceRequired = 'Service is required.';
-
-    if (Object.keys(errors).length > 0) {
-      return res.status(400).json({ ok: false, errors });
-    }
 
     const lead = await Lead.create({
       fullName,

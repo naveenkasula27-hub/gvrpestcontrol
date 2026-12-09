@@ -359,7 +359,7 @@ function headerChrome(rel, active) {
       </nav>
 
       <div class="header__actions">
-        <a href="tel:${PHONE_TEL}" class="btn btn--header-call">
+        <a href="tel:${PHONE_TEL}" class="btn btn--header-call" aria-label="Call Now">
           <span class="btn__icon-wrapper">${ICONS.phone}</span>
           <span class="btn__call-info"><span class="btn__call-label">Call Now</span><span class="btn__call-number">${PHONE_DISPLAY}</span></span>
         </a>
@@ -411,7 +411,7 @@ function footerAndChrome(rel) {
         </div>
 
         <div class="footer__col">
-          <h4 class="footer__title">Quick Links</h4>
+          <h3 class="footer__title">Quick Links</h3>
           <ul class="footer__links">
             <li><a href="${rel}about.html">About</a></li>
             <li><a href="${rel}services.html">Services</a></li>
@@ -427,14 +427,14 @@ function footerAndChrome(rel) {
         </div>
 
         <div class="footer__col">
-          <h4 class="footer__title">Services</h4>
+          <h3 class="footer__title">Services</h3>
           <ul class="footer__links">
             ${SERVICES.slice(0,6).map(s => `<li><a href="${rel}services/${s.slug}.html">${s.name}</a></li>`).join('\n            ')}
           </ul>
         </div>
 
         <div class="footer__col">
-          <h4 class="footer__title">Contact</h4>
+          <h3 class="footer__title">Contact</h3>
           <ul class="footer__contact-list">
             <li><div class="footer__contact-item">${ICONS.phone.replace('icon','icon icon-gold')}<a href="tel:${PHONE_TEL}" class="footer__phone-link">${PHONE_DISPLAY}</a></div></li>
             <li><div class="footer__contact-item"><svg class="icon icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020</span></div></li>
@@ -465,11 +465,11 @@ function footerAndChrome(rel) {
 
   <aside class="mobile-floating-bar" aria-label="Quick Action Buttons">
     <div class="mobile-floating-bar__grid">
-      <a href="tel:${PHONE_TEL}" class="floating-btn floating-btn--call" aria-label="Call GVR Pest Control">
+      <a href="tel:${PHONE_TEL}" class="floating-btn floating-btn--call">
         <span class="floating-btn__icon-wrap floating-btn__icon-wrap--call">${ICONS.phone}</span>
         <span class="floating-btn__text"><span class="floating-btn__label">CALL NOW</span><span class="floating-btn__sub">${PHONE_DISPLAY}</span></span>
       </a>
-      <a href="${WA_BASE}?text=Hello%20GVR%20Pest%20Control" class="floating-btn floating-btn--whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with GVR Pest Control">
+      <a href="${WA_BASE}?text=Hello%20GVR%20Pest%20Control" class="floating-btn floating-btn--whatsapp" target="_blank" rel="noopener noreferrer">
         <span class="floating-btn__icon-wrap floating-btn__icon-wrap--wa">${ICONS.whatsapp}</span>
         <span class="floating-btn__text"><span class="floating-btn__label">WHATSAPP</span><span class="floating-btn__sub">Instant Chat</span></span>
       </a>
