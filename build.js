@@ -622,7 +622,7 @@ const homeBody = `
           <p class="hero__copy hero__copy--light">Protect and clean your home, office or business under one roof — book a free inspection or a deep cleaning visit and get a clear plan before any work starts.</p>
           <div class="hero__actions hero__actions--centered">
             <a href="booking.html" class="btn btn--gold btn--lg">${ICONS.shield}<span>Book Pest Inspection</span></a>
-            <a href="cleaning-services.html" class="btn btn--secondary-outline btn--lg">${ICONS.sparkle}<span>Book Deep Cleaning</span></a>
+            <a href="cleaning-services.html#book" class="btn btn--secondary-outline btn--lg">${ICONS.sparkle}<span>Book Deep Cleaning</span></a>
           </div>
           <div class="hero__trust-badges hero__trust-badges--centered">
             <div class="trust-badge trust-badge--light"><span class="trust-badge__icon trust-badge__icon--gold">✓</span><span>Free Inspection</span></div>
@@ -874,7 +874,7 @@ const homeBody = `
           <p class="final-cta__text">Book a free pest inspection or a deep cleaning visit with GVR today.</p>
           <div class="final-cta__buttons">
             <a href="booking.html" class="btn btn--gold btn--lg"><span>Book Pest Inspection</span></a>
-            <a href="cleaning-services.html" class="btn btn--secondary-outline btn--lg">${ICONS.sparkle}<span>Book Deep Cleaning</span></a>
+            <a href="cleaning-services.html#book" class="btn btn--secondary-outline btn--lg">${ICONS.sparkle}<span>Book Deep Cleaning</span></a>
           </div>
         </div>
       </div>
@@ -1030,6 +1030,54 @@ const cleaningBody = `
               <div class="service-card__action"><a href="${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to enquire about ' + s.name + '.')}" class="service-card__link" target="_blank" rel="noopener noreferrer"><span>Enquire</span>${ICONS.arrow}</a></div>
             </div>
           </article>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="book" style="padding-top:1rem;">
+      <div class="container">
+        <div style="max-width:640px;margin:0 auto;">
+          <div class="contact-form-wrapper">
+            <div class="form-card">
+              <h3 class="form-card__title">Book a Deep Cleaning Visit</h3>
+              <p class="form-card__subtitle">Fill in your details below and our team will confirm a slot and a clear quote.</p>
+              <form id="leadForm" class="lead-form" novalidate data-source="booking">
+                <div class="form-group">
+                  <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
+                  <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Ramesh Kumar" required>
+                  <span class="form-error" id="fullNameError">Please enter your full name.</span>
+                </div>
+                <div class="form-group">
+                  <label for="phoneNumber" class="form-label">Phone Number <span class="required">*</span></label>
+                  <div class="phone-input-wrapper"><span class="phone-prefix">+91</span><input type="tel" id="phoneNumber" name="phoneNumber" class="form-input form-input--phone" placeholder="91545 66701" maxlength="10" required></div>
+                  <span class="form-error" id="phoneNumberError">Please enter a valid 10-digit mobile number.</span>
+                </div>
+                <div class="form-group">
+                  <label for="serviceRequired" class="form-label">Cleaning Service Required <span class="required">*</span></label>
+                  <select id="serviceRequired" name="serviceRequired" class="form-select" required>
+                    <option value="" disabled selected>Select a Service</option>
+                    ${CLEANING_SERVICES.map(s => `<option value="${s.name}">${s.name}</option>`).join('')}
+                  </select>
+                  <span class="form-error" id="serviceRequiredError">Please select a service.</span>
+                </div>
+                <div class="form-group">
+                  <label for="message" class="form-label">Property Type / Address Details</label>
+                  <textarea id="message" name="message" class="form-textarea" rows="3" placeholder="e.g. 3BHK apartment in Kondapur, or office in Gachibowli..."></textarea>
+                </div>
+                <button type="submit" class="btn btn--gold btn--full btn--submit" id="leadFormSubmitBtn">${ICONS.sparkle}<span class="btn__text">Submit Booking Request</span></button>
+                <p class="form-privacy-note">🔒 Your information is confidential and used only for your cleaning enquiry.</p>
+              </form>
+              <div id="formSuccessMessage" class="form-success-box" style="display: none;">
+                <div class="form-success-box__icon">✓</div><h4>Booking Request Received!</h4>
+                <p class="form-success-box__default-msg">Your booking is saved and our team has been notified — we'll call or WhatsApp you shortly to confirm the slot.</p>
+                <p class="form-success-box__fallback-msg">We couldn't reach our booking system just now, so we're opening WhatsApp with your details instead — our team will confirm from there.</p>
+                <div class="form-success-box__actions">
+                  <a id="successWhatsAppBtn" href="#" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Message Us on WhatsApp</span></a>
+                  <button type="button" id="resetFormBtn" class="btn btn--secondary-outline btn--sm">Edit / New Form</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

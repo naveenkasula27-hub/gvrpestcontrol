@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
         waText += `📝 *Customer Notes:* ${messageVal}\n`;
       }
       waText += `━━━━━━━━━━━━━━━━━━━\n` +
-                `_Sent via GVR Pest Control Website (gvrpestcontrol.com)_`;
+                `_Sent via GVR Pest Control Website (gvrpestcontrol.in)_`;
 
       const encodedUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(waText)}`;
       if (successWhatsAppBtn) {
@@ -301,14 +301,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const showSuccess = () => {
         leadForm.style.display = 'none';
         formSuccessBox.style.display = 'block';
-        // Google Ads conversion: Booking Form Submission
-        if (typeof gtag === 'function') {
-          gtag('event', 'conversion', {
-            'send_to': 'AW-17058381185/kzyeCIT8_MgdEIH7iMY_',
-            'value': 1.0,
-            'currency': 'INR',
-          });
-        }
       };
 
       fetch(`${LEADS_API_BASE}/api/leads`, {
@@ -399,55 +391,6 @@ document.addEventListener('DOMContentLoaded', () => {
       el.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
       revealObserver.observe(el);
     });
-  }
-
-  /* ==========================================================================
-     10. STATS COUNT-UP ANIMATION (rating, years, customers, % served)
-     Runs once per number when it first enters the viewport — including
-     right away on page load if it's already visible above the fold.
-     ========================================================================== */
-  const countEls = document.querySelectorAll('.stat-item__number[data-count-to]');
-  if (countEls.length) {
-    const animateCount = (el) => {
-      const target = parseFloat(el.dataset.countTo);
-      const decimals = parseInt(el.dataset.decimals || '0', 10);
-      const duration = 1400;
-      const startTime = performance.now();
-
-      const formatNumber = (n) => {
-        const fixed = n.toFixed(decimals);
-        const parts = fixed.split('.');
-        parts[0] = parseInt(parts[0], 10).toLocaleString('en-IN');
-        return parts.join('.');
-      };
-
-      const step = (now) => {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-        el.textContent = formatNumber(target * eased);
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          el.textContent = formatNumber(target);
-        }
-      };
-      requestAnimationFrame(step);
-    };
-
-    if ('IntersectionObserver' in window) {
-      const countObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            animateCount(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.4 });
-
-      countEls.forEach(el => countObserver.observe(el));
-    } else {
-      countEls.forEach(animateCount);
-    }
   }
 
 });
