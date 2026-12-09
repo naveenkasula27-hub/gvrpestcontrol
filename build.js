@@ -114,7 +114,7 @@ const SERVICES = [
     detail: 'We are not licensed wildlife handlers and do not capture or remove snakes. What we offer is preventive perimeter repellent treatment, rodent control (removing a key food source) and entry-point sealing around compounds and gardens to reduce the chance of snakes entering the property. For an active snake sighting, contact your local forest department or a licensed snake-rescue service immediately.',
     points: ['Perimeter repellent treatment', 'Rodent control to remove food source', 'Entry-point and gap sealing', 'Does not include snake capture or removal'],
     priceFrom: 1999, priceUnit: 'per visit' },
-  { n: '14', slug: 'anti-termite-piping', name: 'Anti-Termite Piping System', icon: '🧱',
+  { n: '14', slug: 'anti-termite-piping', name: 'Anti-Termite Piping System', icon: '🧱', img: 'anti-termite-piping.webp',
     short: 'Reticulation piping installed during construction for long-term, re-treatable termite protection.',
     alt: 'Anti-Termite Piping System Installation in Hyderabad',
     detail: 'For new builds, a network of perforated pipes is laid into the foundation before flooring, connected to access points around the structure. This lets the soil barrier be topped up or re-treated for years without breaking the floor — a one-time investment that keeps termite protection renewable for the life of the building.',
