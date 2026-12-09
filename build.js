@@ -313,7 +313,7 @@ function head({ title, description, canonical, rel }) {
   <meta property="og:image" content="https://gvrpestcontrol.in/assets/images/optimized/banner.webp">
   <meta property="og:locale" content="en_IN">
 
-  <meta name="theme-color" content="#15181A">
+  <meta name="theme-color" content="#927554">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
