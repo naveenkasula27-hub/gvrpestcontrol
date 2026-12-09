@@ -301,6 +301,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const showSuccess = () => {
         leadForm.style.display = 'none';
         formSuccessBox.style.display = 'block';
+        // Google Ads conversion: Booking Form Submission
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', {
+            'send_to': 'AW-17058381185/kzyeCIT8_MgdEIH7iMY_',
+            'value': 1.0,
+            'currency': 'INR',
+          });
+        }
       };
 
       fetch(`${LEADS_API_BASE}/api/leads`, {
