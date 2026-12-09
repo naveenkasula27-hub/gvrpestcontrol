@@ -1222,8 +1222,7 @@ const bookingBody = `
     </section>
     <section class="section" style="padding-top:2.5rem;">
       <div class="container">
-        <div class="about__grid">
-          <div class="about__visual"><div class="about__image-card"><img src="assets/images/optimized/founder-portrait.webp" alt="Ganta Raju, Founder of GVR Pest Control" class="about__img" loading="lazy" width="640" height="420"></div></div>
+        <div style="max-width:640px;margin:0 auto;">
           <div class="contact-form-wrapper">
             <div class="form-card">
               <h3 class="form-card__title">Request a Free Inspection</h3>
