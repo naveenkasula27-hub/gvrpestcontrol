@@ -166,7 +166,7 @@ const SECTORS = [
 const WHY_US = [
   { t: 'Free Property Inspection', d: 'No-cost inspection and clear quote before any treatment begins.' },
   { t: 'Low-Odour, Safer Formulations', d: 'Treatments chosen to be mindful of homes with kids and pets wherever possible.' },
-  { t: 'Fast Local Response', d: 'Based in Golconda Chowrastha — quick turnaround across Hyderabad.' },
+  { t: 'Fast Local Response', d: 'Based in Golconda Fort — quick turnaround across Hyderabad.' },
   { t: 'Written Service Warranty', d: 'Termite and major treatments backed by a warranty with free re-visits.' },
   { t: 'Trained In-House Technicians', d: 'Our own trained team handles every job, not outsourced contractors.' },
   { t: 'Residential & Commercial', d: 'From single homes to offices, restaurants and warehouses.' },
@@ -192,7 +192,7 @@ const PRICING = [
 ];
 
 const BRANCHES = [
-  { name: 'Golconda Chowrastha (Main Office)', address: 'Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020', mapQuery: 'Golconda Chowrastha, Hyderabad' },
+  { name: 'Golconda Fort (Main Office)', address: '9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008', mapQuery: '9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008' },
 ];
 
 const LOCALITIES = ['Golconda Chowrastha','Banjara Hills','Jubilee Hills','Gachibowli','Hitec City','Madhapur','Kukatpally','Secunderabad','Ameerpet','Begumpet','Dilsukhnagar','Mehdipatnam','Tolichowki','Manikonda','Kondapur','Charminar Area','Uppal','LB Nagar','Miyapur','Chandanagar','Bachupally','Alwal','Malkajgiri','Attapur','Nizampet','Shamshabad','Patancheru','Vanasthalipuram','Nagole','Kompally','Kothapet','Tarnaka','Habsiguda','Narsingi','Nanakramguda','Kokapet','Tellapur','Serilingampally','Rajendranagar','Falaknuma','Himayat Nagar','Khairatabad','Abids','Punjagutta','Somajiguda','Sainikpuri','Bowenpally','ECIL','Nacharam'];
@@ -322,7 +322,7 @@ function head({ title, description, canonical, rel }) {
     "image": "https://gvrpestcontrol.in/assets/images/optimized/banner.webp",
     "url": "https://gvrpestcontrol.in/",
     "telephone": "${PHONE_TEL}",
-    "address": { "@type": "PostalAddress", "streetAddress": "Golconda Chowrastha, Street Number 7", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "postalCode": "500020", "addressCountry": "IN" },
+    "address": { "@type": "PostalAddress", "streetAddress": "9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "postalCode": "500008", "addressCountry": "IN" },
     "areaServed": { "@type": "City", "name": "Hyderabad" },
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "96" },
     "priceRange": "$$",
@@ -437,7 +437,8 @@ function footerAndChrome(rel) {
           <h3 class="footer__title">Contact</h3>
           <ul class="footer__contact-list">
             <li><div class="footer__contact-item">${ICONS.phone.replace('icon','icon icon-gold')}<a href="tel:${PHONE_TEL}" class="footer__phone-link">${PHONE_DISPLAY}</a></div></li>
-            <li><div class="footer__contact-item"><svg class="icon icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020</span></div></li>
+            <li><div class="footer__contact-item">${ICONS.whatsapp.replace('icon','icon icon-gold')}<a href="${WA_BASE}?text=Hello%20GVR%20Pest%20Control" target="_blank" rel="noopener noreferrer" class="footer__phone-link">Chat on WhatsApp</a></div></li>
+            <li><div class="footer__contact-item"><svg class="icon icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008</span></div></li>
             <li><div class="footer__contact-item"><svg class="icon icon-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Monday &ndash; Sunday: 8:00 AM &ndash; 8:00 PM</span></div></li>
           </ul>
         </div>
@@ -1049,8 +1050,8 @@ const areasBody = `
               ${sectionTag('Service Coverage', true)}
               <h1 class="section-title text-white">Pest Control Services Across Hyderabad</h1>
               <p class="service-area__lead text-offwhite">GVR Pest Control serves residential and commercial customers across Hyderabad, Telangana.</p>
-              <div class="service-area__location-pill">${ICONS.pin.replace('icon-sm','icon-gold')}<span>Golconda Chowrastha &bull; Hyderabad &bull; Telangana</span></div>
-              <div class="service-area__address-box"><span class="address-box__label">Main Operating Office:</span><p class="address-box__value">Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020</p></div>
+              <div class="service-area__location-pill">${ICONS.pin.replace('icon-sm','icon-gold')}<span>Golconda Fort &bull; Hyderabad &bull; Telangana</span></div>
+              <div class="service-area__address-box"><span class="address-box__label">Main Operating Office:</span><p class="address-box__value">9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008</p></div>
               <div class="service-area__action"><a href="booking.html" class="btn btn--gold">${ICONS.shield}<span>Book Free Inspection</span></a></div>
             </div>
             <div class="service-area__localities">
@@ -1104,7 +1105,7 @@ writeFile('faq.html', page('', 'faq.html', {
 }));
 
 // ---------------- CONTACT (with map embed) ----------------
-const mapQuery = encodeURIComponent('GVR Pest Control, Golconda, Hyderabad');
+const mapQuery = encodeURIComponent('9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008');
 const contactBody = `
     <section class="section contact-section" style="padding-top:3rem;">
       <div class="container">
@@ -1122,7 +1123,7 @@ const contactBody = `
             </div>
             <div class="contact-cards">
               <div class="contact-card"><div class="contact-card__icon">${ICONS.phone}</div><div class="contact-card__body"><span class="contact-card__title">Phone</span><a href="tel:${PHONE_TEL}" class="contact-card__link">${PHONE_DISPLAY}</a></div></div>
-              <div class="contact-card"><div class="contact-card__icon">${ICONS.pin.replace('icon-sm','')}</div><div class="contact-card__body"><span class="contact-card__title">Location</span><p class="contact-card__text">Golconda Chowrastha, Street Number 7,<br>Hyderabad, Telangana 500020</p></div></div>
+              <div class="contact-card"><div class="contact-card__icon">${ICONS.pin.replace('icon-sm','')}</div><div class="contact-card__body"><span class="contact-card__title">Location</span><p class="contact-card__text">9-10-14, Golconda Fort, Mohalla Gunj,<br>Bada Bazar Road, Near Hanuman Temple,<br>Hyderabad, Telangana 500008</p></div></div>
               <div class="contact-card"><div class="contact-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="contact-card__body"><span class="contact-card__title">Hours</span><p class="contact-card__text">Monday – Sunday: 8:00 AM – 8:00 PM</p></div></div>
             </div>
             <div class="contact-direct-actions">
@@ -1285,7 +1286,7 @@ const privacyBody = `
         <h2>Data Protection</h2>
         <p>We do not sell, rent, or trade your personal information to third parties. All enquiries are handled confidentially.</p>
         <h2>Contact Us</h2>
-        <p>For any questions regarding our privacy practices, call us directly at <strong>${PHONE_DISPLAY}</strong> or visit our office at Golconda Chowrastha, Street Number 7, Hyderabad, Telangana 500020.</p>
+        <p>For any questions regarding our privacy practices, call us directly at <strong>${PHONE_DISPLAY}</strong> or visit our office at 9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008.</p>
       </div>
     </section>
 `;

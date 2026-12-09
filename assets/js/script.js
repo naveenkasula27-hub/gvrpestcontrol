@@ -489,3 +489,21 @@ document.addEventListener('DOMContentLoaded', () => {
     els.forEach(function (el) { el.classList.add('in-view'); });
   }, 4000);
 })();
+
+// Hide the fixed mobile call/WhatsApp bar once the footer scrolls into view,
+// so it doesn't sit on top of the footer's own content at the bottom of the page.
+(function () {
+  var bar = document.querySelector('.mobile-floating-bar');
+  var footer = document.querySelector('.footer');
+  if (!bar || !footer) return;
+
+  if (!('IntersectionObserver' in window)) return;
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      bar.classList.toggle('mobile-floating-bar--hidden', entry.isIntersecting);
+    });
+  }, { threshold: 0.05 });
+
+  observer.observe(footer);
+})();
