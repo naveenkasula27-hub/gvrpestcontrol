@@ -286,40 +286,58 @@ document.addEventListener('DOMContentLoaded', () => {
                 `_Sent via GVR Pest Control Website (gvrpestcontrol.in)_`;
 
       const encodedUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(waText)}`;
-
-      // Best-effort save to MongoDB via the server/ API. Never blocks or
-      // delays the WhatsApp handoff below — if the API is unreachable
-      // (not deployed yet, offline, etc.) the enquiry still goes out on
-      // WhatsApp exactly as before.
-      try {
-        fetch(`${LEADS_API_BASE}/api/leads`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            fullName: nameVal,
-            phoneNumber: phoneVal,
-            serviceRequired: serviceVal,
-            message: messageVal,
-            source: leadForm.dataset.source || 'other',
-            pageUrl: window.location.href,
-          }),
-        }).catch(() => { /* offline/unreachable — WhatsApp still works */ });
-      } catch (e) { /* fetch unsupported — ignore, WhatsApp still works */ }
-
-      // Show confirmation box & update link
-      leadForm.style.display = 'none';
-      formSuccessBox.style.display = 'block';
       if (successWhatsAppBtn) {
         successWhatsAppBtn.setAttribute('href', encodedUrl);
       }
 
-      // Smooth direct dispatch
-      const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
-      if (isMobile) {
-        window.location.href = encodedUrl;
-      } else {
-        window.open(encodedUrl, '_blank', 'noopener,noreferrer');
-      }
+      // Primary flow: save the booking/enquiry to the database (shows up
+      // on the admin dashboard at admin-leads.html) and confirm on-page.
+      // WhatsApp is no longer auto-opened — it's only offered as an
+      // optional button in the success box, and as a fallback if the
+      // database save itself fails, so a submission is never silently lost.
+      submitBtn.disabled = true;
+      submitBtn.classList.add('is-loading');
+
+      const showSuccess = () => {
+        leadForm.style.display = 'none';
+        formSuccessBox.style.display = 'block';
+      };
+
+      fetch(`${LEADS_API_BASE}/api/leads`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: nameVal,
+          phoneNumber: phoneVal,
+          serviceRequired: serviceVal,
+          message: messageVal,
+          source: leadForm.dataset.source || 'other',
+          pageUrl: window.location.href,
+        }),
+      })
+        .then(res => res.json().then(data => ({ ok: res.ok && data.ok })))
+        .then(({ ok }) => {
+          formSuccessBox.classList.toggle('form-success-box--fallback', !ok);
+          showSuccess();
+          // Only reach for WhatsApp automatically if the database save failed —
+          // a genuine fallback, not the default path.
+          if (!ok) {
+            const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+            if (isMobile) { window.location.href = encodedUrl; }
+            else { window.open(encodedUrl, '_blank', 'noopener,noreferrer'); }
+          }
+        })
+        .catch(() => {
+          formSuccessBox.classList.add('form-success-box--fallback');
+          showSuccess();
+          const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+          if (isMobile) { window.location.href = encodedUrl; }
+          else { window.open(encodedUrl, '_blank', 'noopener,noreferrer'); }
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('is-loading');
+        });
     });
 
     // Reset Form button

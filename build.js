@@ -994,14 +994,15 @@ const bookingBody = `
                   <label for="message" class="form-label">Property Type / Address Details</label>
                   <textarea id="message" name="message" class="form-textarea" rows="3" placeholder="e.g. 2BHK apartment in Kukatpally, or office in Madhapur..."></textarea>
                 </div>
-                <button type="submit" class="btn btn--gold btn--full btn--submit" id="leadFormSubmitBtn">${ICONS.whatsapp}<span class="btn__text">Send Booking via WhatsApp</span></button>
+                <button type="submit" class="btn btn--gold btn--full btn--submit" id="leadFormSubmitBtn">${ICONS.shield}<span class="btn__text">Submit Booking Request</span></button>
                 <p class="form-privacy-note">🔒 Your information is confidential and used only for your pest control enquiry.</p>
               </form>
               <div id="formSuccessMessage" class="form-success-box" style="display: none;">
-                <div class="form-success-box__icon">✓</div><h4>Booking Request Sent!</h4>
-                <p>We are opening WhatsApp with your details so our team can confirm a visit slot.</p>
+                <div class="form-success-box__icon">✓</div><h4>Booking Request Received!</h4>
+                <p class="form-success-box__default-msg">Your booking is saved and our team has been notified — we'll call or WhatsApp you shortly to confirm the visit slot.</p>
+                <p class="form-success-box__fallback-msg">We couldn't reach our booking system just now, so we're opening WhatsApp with your details instead — our team will confirm from there.</p>
                 <div class="form-success-box__actions">
-                  <a id="successWhatsAppBtn" href="#" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Send on WhatsApp</span></a>
+                  <a id="successWhatsAppBtn" href="#" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Message Us on WhatsApp</span></a>
                   <button type="button" id="resetFormBtn" class="btn btn--secondary-outline btn--sm">Edit / New Form</button>
                 </div>
               </div>
@@ -1168,14 +1169,15 @@ const contactBody = `
                   <label for="message" class="form-label">Message / Details (Optional)</label>
                   <textarea id="message" name="message" class="form-textarea" rows="3" placeholder="Describe the affected area, property type (2BHK, Villa, Office), or specific concerns..."></textarea>
                 </div>
-                <button type="submit" class="btn btn--gold btn--full btn--submit" id="leadFormSubmitBtn">${ICONS.whatsapp}<span class="btn__text">Send Details via WhatsApp</span></button>
+                <button type="submit" class="btn btn--gold btn--full btn--submit" id="leadFormSubmitBtn">${ICONS.shield}<span class="btn__text">Submit Enquiry</span></button>
                 <p class="form-privacy-note">🔒 Your information is confidential and used exclusively for your pest control enquiry in Hyderabad.</p>
               </form>
               <div id="formSuccessMessage" class="form-success-box" style="display: none;">
-                <div class="form-success-box__icon">✓</div><h4>Enquiry Form Submitted!</h4>
-                <p>We are opening WhatsApp with all your filled details so our team can assist you immediately.</p>
+                <div class="form-success-box__icon">✓</div><h4>Enquiry Received!</h4>
+                <p class="form-success-box__default-msg">Your enquiry is saved and our team has been notified — we'll call or WhatsApp you shortly.</p>
+                <p class="form-success-box__fallback-msg">We couldn't reach our system just now, so we're opening WhatsApp with your details instead — our team will assist you from there.</p>
                 <div class="form-success-box__actions">
-                  <a id="successWhatsAppBtn" href="#" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Send on WhatsApp</span></a>
+                  <a id="successWhatsAppBtn" href="#" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Message Us on WhatsApp</span></a>
                   <button type="button" id="resetFormBtn" class="btn btn--secondary-outline btn--sm">Edit / New Form</button>
                 </div>
               </div>
