@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
         waText += `📝 *Customer Notes:* ${messageVal}\n`;
       }
       waText += `━━━━━━━━━━━━━━━━━━━\n` +
-                `_Sent via GVR Pest Control Website (gvrpestcontrol.in)_`;
+                `_Sent via GVR Pest Control Website (gvrpestcontrol.com)_`;
 
       const encodedUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(waText)}`;
       if (successWhatsAppBtn) {
