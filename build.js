@@ -31,7 +31,8 @@ const ICONS = {
   pin: `<svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
   arrow: `<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`,
   shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-  star: `<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>`
+  star: `<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg>`,
+  sparkle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.5 6.5l2 2M15.5 15.5l2 2M17.5 6.5l-2 2M8.5 15.5l-2 2"/><circle cx="12" cy="12" r="2.5"/></svg>`
 };
 
 // ---------------- Services (expanded to 8; images sourced fresh, none reused from the old site) ----------------
@@ -191,6 +192,68 @@ const PRICING = [
     features: ['Site-specific treatment plan', 'Flexible visit frequency', 'GST invoicing on request', 'Dedicated point of contact'], highlight: false },
 ];
 
+// ---------------- Deep Cleaning (second service vertical, alongside pest control) ----------------
+const CLEANING_SERVICES = [
+  { slug: 'full-home-deep-cleaning', name: 'Full Home Deep Cleaning', icon: '🏠', category: 'Residential',
+    short: 'Room-by-room deep clean for apartments and independent houses — floors, fittings, switchboards and corners included.' },
+  { slug: 'kitchen-deep-cleaning', name: 'Kitchen Deep Cleaning', icon: '🍳', category: 'Residential',
+    short: 'Degreasing of chimneys, hobs, tiles and cabinets — cuts through built-up kitchen grime that routine wiping misses.' },
+  { slug: 'bathroom-deep-cleaning', name: 'Bathroom Deep Cleaning', icon: '🚿', category: 'Residential',
+    short: 'Descaling, mould and soap-scum removal for tiles, fittings and drains, finished with a sanitising wipe-down.' },
+  { slug: 'sofa-carpet-mattress-cleaning', name: 'Sofa, Carpet & Mattress Cleaning', icon: '🛋️', category: 'Residential',
+    short: 'Vacuum, shampoo and extraction cleaning for upholstery, carpets and mattresses — lifts dust mites, stains and odour.' },
+  { slug: 'water-tank-cleaning', name: 'Water Tank Cleaning', icon: '💧', category: 'Residential',
+    short: 'Draining, scrubbing and sanitising of overhead and underground tanks to clear sediment and keep stored water safer.' },
+  { slug: 'move-in-move-out-cleaning', name: 'Move-In / Move-Out Cleaning', icon: '📦', category: 'Residential',
+    short: 'A full top-to-bottom clean before you move in, or a handover-ready clean before you move out.' },
+  { slug: 'post-construction-cleaning', name: 'Post-Construction Cleaning', icon: '🧱', category: 'Residential',
+    short: 'Clears cement film, paint spots, dust and debris left behind after renovation or a new build, before first use.' },
+  { slug: 'sump-and-balcony-cleaning', name: 'Sump & Balcony Cleaning', icon: '🪟', category: 'Residential',
+    short: 'Exterior-facing clean for balconies, grilles, windows and sump areas that regular housekeeping tends to skip.' },
+  { slug: 'office-corporate-cleaning', name: 'Office & Corporate Cleaning', icon: '🏢', category: 'Commercial',
+    short: 'Scheduled or one-time deep cleaning for workstations, pantries, washrooms and common areas in offices.' },
+  { slug: 'commercial-retail-cleaning', name: 'Commercial & Retail Space Cleaning', icon: '🏬', category: 'Commercial',
+    short: 'Deep cleaning for shops, showrooms, restaurants and warehouses, scheduled around your business hours.' },
+];
+
+// Common cleaning problems, framed the same way as the pest "signs" section —
+// a quick self-check, not a sales claim.
+const CLEANING_PROBLEMS = [
+  { code: 'GREASE', name: 'Kitchen Grease', icon: '🍳', sign: 'Sticky film on tiles, hobs and chimney filters that a quick wipe no longer removes.' },
+  { code: 'MOULD', name: 'Bathroom Mould', icon: '🚿', sign: 'Dark patches in grout lines and corners, plus a musty smell that keeps coming back.' },
+  { code: 'ODOUR', name: 'Sofa & Mattress Odour', icon: '🛋️', sign: 'A stale or musty smell in upholstery that air-freshener only covers up, not removes.' },
+  { code: 'SCALE', name: 'Hard-Water Scale', icon: '💧', sign: 'White, chalky build-up on taps, showerheads and tank walls from Hyderabad\'s hard water.' },
+  { code: 'DUST', name: 'Post-Renovation Dust', icon: '🧱', sign: 'Fine cement dust settling back onto surfaces for days after painting or construction work.' },
+  { code: 'FLOOR', name: 'Tired Office Floors', icon: '🏢', sign: 'Carpets and floors looking dull between routine housekeeping, especially in high-footfall areas.' },
+];
+
+const CLEANING_PROCESS = [
+  { n: '01', t: 'Book a Visit', d: 'Call, WhatsApp or fill the booking form with the space and cleaning service you need.' },
+  { n: '02', t: 'Site Assessment', d: 'Our team checks the space and confirms the scope and a clear quote before starting.' },
+  { n: '03', t: 'Deep Clean', d: 'Trained staff carry out the clean using the right equipment and solutions for each surface.' },
+  { n: '04', t: 'Quality Check & Handover', d: 'A final walk-through with you before we call the job done.' },
+];
+
+const CLEANING_PRICING = [
+  { name: 'Kitchen or Bathroom Deep Clean', price: 1499, unit: 'starting', desc: 'Single-room deep clean for degreasing, descaling and sanitising.',
+    features: ['1 room covered', 'Degreasing / descaling', 'Sanitising wipe-down', 'Same-day slots on request'], highlight: false },
+  { name: 'Full Home Deep Clean', price: 4999, unit: 'starting', desc: 'Our most-booked plan — a complete room-by-room clean for the whole home.',
+    features: ['Every room covered', 'Kitchen & bathroom degreasing included', 'Sofa/carpet add-on available', 'Free re-visit for missed spots'], highlight: true, badge: 'Most Popular' },
+  { name: 'Sofa, Carpet & Mattress', price: 599, unit: 'starting / item', desc: 'Vacuum, shampoo and extraction cleaning, priced per seat, item or sq.ft.',
+    features: ['Fabric & leather handled', 'Stain-focused treatment', 'Low-moisture drying', 'Odour treatment included'], highlight: false },
+  { name: 'Office / Commercial', price: null, unit: 'custom quote', desc: 'For offices, shops, restaurants and warehouses — one-time or scheduled contracts.',
+    features: ['Site-specific scope & quote', 'After-hours scheduling available', 'GST invoicing on request', 'AMC contracts available'], highlight: false },
+];
+
+const CLEANING_FAQS = [
+  ['What does a deep cleaning service actually include?', 'It covers everything a routine clean skips — degreasing kitchen surfaces, descaling bathroom fittings, cleaning behind and under furniture, light fixtures, switchboards, window tracks and skirting. The exact scope is confirmed with you after the site assessment.'],
+  ['Are your cleaning products safe for kids and pets?', 'We use cleaning solutions chosen to be safe for daily households, and flag anything that needs extra ventilation or drying time before the space is used again.'],
+  ['How long does a deep clean take?', 'A standard 2-3 BHK apartment typically takes 4-6 hours for a full home deep clean; single-room services like a kitchen or bathroom are usually done in 1.5-2.5 hours. Office and commercial jobs are scoped individually.'],
+  ['Do you offer office or commercial cleaning contracts?', 'Yes — one-time deep cleans or scheduled AMC-style contracts for offices, shops, restaurants and warehouses, with after-hours scheduling available so it doesn\'t disrupt business.'],
+  ['Is the price fixed, or does it depend on the space?', 'We share an indicative starting price upfront, then confirm the final quote after seeing the space (size, condition and any specific problem areas) — no surprise charges after the work starts.'],
+  ['Can I book pest control and deep cleaning in the same visit?', 'Yes — many customers combine a General Pest Control visit with a Full Home Deep Clean. Mention both when you book and we\'ll coordinate the scheduling.'],
+];
+
 const BRANCHES = [
   { name: 'Golconda Fort (Main Office)', address: '9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008', mapQuery: '9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008' },
 ];
@@ -261,6 +324,7 @@ const SERVICE_NAV_ICONS = {
 function nav(rel, active) {
   const items = [
     ['Home', 'index.html'], ['About', 'about.html'], ['Services', 'services.html'],
+    ['Cleaning', 'cleaning-services.html'],
     ['Products', 'products.html'], ['Gallery', 'gallery.html'], ['Sectors', 'sectors.html'],
     ['Pricing', 'pricing.html'], ['Contact Us', 'contact.html']
   ];
@@ -269,7 +333,12 @@ function nav(rel, active) {
         ${SERVICES.map(s => `<a href="${rel}services/${s.slug}.html" class="nav-dropdown__item"><span class="nav-dropdown__icon">${s.icon || SERVICE_NAV_ICONS[s.slug] || '🛡️'}</span><span>${s.name}</span></a>`).join('')}
         <a href="${rel}services.html" class="nav-dropdown__item nav-dropdown__item--all"><span>View All Services</span><span aria-hidden="true">→</span></a>
       </div>`;
-  const li = (label, href) => `<li class="${label==='Services'?'nav-item--has-dropdown':''}"><a href="${rel}${href}" class="nav-link${active===href?' active':''}">${label}</a>${label==='Services'?servicesDropdown:''}</li>`;
+  const cleaningDropdown = `
+      <div class="nav-dropdown">
+        ${CLEANING_SERVICES.map(s => `<a href="${rel}cleaning-services.html#${s.slug}" class="nav-dropdown__item"><span class="nav-dropdown__icon">${s.icon}</span><span>${s.name}</span></a>`).join('')}
+        <a href="${rel}cleaning-services.html" class="nav-dropdown__item nav-dropdown__item--all"><span>View All Cleaning Services</span><span aria-hidden="true">→</span></a>
+      </div>`;
+  const li = (label, href) => `<li class="${label==='Services'||label==='Cleaning'?'nav-item--has-dropdown':''}"><a href="${rel}${href}" class="nav-link${active===href?' active':''}">${label}</a>${label==='Services'?servicesDropdown:label==='Cleaning'?cleaningDropdown:''}</li>`;
   const mli = (label, href) => `<li><a href="${rel}${href}" class="mobile-nav__link${active===href?' active':''}">${label}</a></li>`;
   return {
     desktop: items.map(([l,h]) => li(l,h)).join('\n          '),
@@ -414,7 +483,8 @@ function footerAndChrome(rel) {
           <h3 class="footer__title">Quick Links</h3>
           <ul class="footer__links">
             <li><a href="${rel}about.html">About</a></li>
-            <li><a href="${rel}services.html">Services</a></li>
+            <li><a href="${rel}services.html">Pest Control Services</a></li>
+            <li><a href="${rel}cleaning-services.html">Deep Cleaning Services</a></li>
             <li><a href="${rel}products.html">Products</a></li>
             <li><a href="${rel}sectors.html">Sectors We Serve</a></li>
             <li><a href="${rel}pricing.html">Pricing</a></li>
@@ -427,7 +497,7 @@ function footerAndChrome(rel) {
         </div>
 
         <div class="footer__col">
-          <h3 class="footer__title">Services</h3>
+          <h3 class="footer__title">Pest Services</h3>
           <ul class="footer__links">
             ${SERVICES.slice(0,6).map(s => `<li><a href="${rel}services/${s.slug}.html">${s.name}</a></li>`).join('\n            ')}
           </ul>
@@ -547,12 +617,12 @@ const homeBody = `
       <div class="hero__pattern" aria-hidden="true"></div>
       <div class="container hero__inner hero__inner--centered">
         <div class="hero__content hero__content--centered text-center">
-          <div class="hero__badge hero__badge--dark"><span class="hero__badge-dot"></span><span>TRUSTED PEST CONTROL SERVICES IN HYDERABAD</span></div>
-          <h1 class="hero__headline hero__headline--light">Professional Pest Control Services in <span class="highlight-gold">Hyderabad</span></h1>
-          <p class="hero__copy hero__copy--light">Protect your home, office and business from unwanted pests — book a free inspection and get a clear treatment plan before any work starts.</p>
+          <div class="hero__badge hero__badge--dark"><span class="hero__badge-dot"></span><span>PEST CONTROL &amp; DEEP CLEANING SERVICES IN HYDERABAD</span></div>
+          <h1 class="hero__headline hero__headline--light">Professional Pest Control &amp; Deep Cleaning in <span class="highlight-gold">Hyderabad</span></h1>
+          <p class="hero__copy hero__copy--light">Protect and clean your home, office or business under one roof — book a free inspection or a deep cleaning visit and get a clear plan before any work starts.</p>
           <div class="hero__actions hero__actions--centered">
-            <a href="booking.html" class="btn btn--gold btn--lg">${ICONS.shield}<span>Book Free Inspection</span></a>
-            <a href="tel:${PHONE_TEL}" class="btn btn--secondary-outline btn--lg">${ICONS.phone}<span>Call Now</span></a>
+            <a href="booking.html" class="btn btn--gold btn--lg">${ICONS.shield}<span>Book Pest Inspection</span></a>
+            <a href="cleaning-services.html" class="btn btn--secondary-outline btn--lg">${ICONS.sparkle}<span>Book Deep Cleaning</span></a>
           </div>
           <div class="hero__trust-badges hero__trust-badges--centered">
             <div class="trust-badge trust-badge--light"><span class="trust-badge__icon trust-badge__icon--gold">✓</span><span>Free Inspection</span></div>
@@ -639,11 +709,56 @@ const homeBody = `
       </div>
     </section>
 
+    <section class="section services-section" id="deep-cleaning" aria-label="Deep Cleaning Services">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Residential &amp; Commercial Deep Cleaning')}
+          <h2 class="section-title">Deep Cleaning Services</h2>
+          <p class="section-subtitle">The same GVR team, for a second job your home or business needs — a thorough clean that routine housekeeping doesn't reach.</p>
+        </div>
+        <div class="services-grid">
+          ${CLEANING_SERVICES.slice(0, 8).map(s => `
+          <article class="service-card" data-service="${s.name}">
+            <div class="service-card__media">
+              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__emoji">${s.icon}</span></div>
+              <span class="service-card__number">${s.category === 'Commercial' ? 'OFC' : 'RES'}</span>
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">${s.name}</h3>
+              <p class="service-card__desc">${s.short}</p>
+              <div class="service-card__action"><a href="cleaning-services.html#${s.slug}" class="service-card__link"><span>Learn More</span>${ICONS.arrow}</a></div>
+            </div>
+          </article>`).join('')}
+        </div>
+        <div class="section-footer-cta text-center" style="margin-top:2.5rem;"><a href="cleaning-services.html" class="btn btn--primary">${ICONS.sparkle}<span>View All ${CLEANING_SERVICES.length} Cleaning Services</span>${ICONS.arrow}</a></div>
+      </div>
+    </section>
+
+    <section class="section signs-section" id="cleaning-problems" aria-label="Common Cleaning Problems">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Problems We Fix')}
+          <h2 class="section-title">When It's Time for a Deep Clean</h2>
+          <p class="section-subtitle">If any of these sound familiar, routine housekeeping has reached its limit.</p>
+        </div>
+        <div class="signs-grid">
+          ${CLEANING_PROBLEMS.map(s => `
+          <article class="sign-card">
+            <div class="sign-card__icon">${s.icon}</div>
+            <div class="sign-card__code">${s.code}</div>
+            <h3 class="sign-card__name">${s.name}</h3>
+            <p class="sign-card__desc">${s.sign}</p>
+          </article>`).join('')}
+        </div>
+        <div class="section-footer-cta text-center" style="margin-top:2rem;"><a href="${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to book a deep cleaning service.')}" class="btn btn--secondary-outline" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Ask About Deep Cleaning</span></a></div>
+      </div>
+    </section>
+
     <section class="section why-section" id="why-us-teaser">
       <div class="container">
         <div class="section-header text-center">
-          ${sectionTag('The GVR Pest Control Advantage')}
-          <h2 class="section-title">Why Hyderabad Customers Choose GVR Pest Control</h2>
+          ${sectionTag('The GVR Advantage')}
+          <h2 class="section-title">Why Hyderabad Customers Choose GVR</h2>
         </div>
         <div class="why-grid">
           ${WHY_US.slice(0,3).map(w => `<article class="feature-card"><div class="feature-card__icon-box">${ICONS.shield}</div><h3 class="feature-card__title">${w.t}</h3><p class="feature-card__desc">${w.d}</p></article>`).join('')}
@@ -734,22 +849,40 @@ const homeBody = `
       </div>
     </section>
 
+    <section class="section" id="home-faq" aria-label="Frequently Asked Questions">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Got Questions?')}
+          <h2 class="section-title">Pest Control &amp; Deep Cleaning FAQs</h2>
+          <p class="section-subtitle">The questions we hear most, about both services.</p>
+        </div>
+        <div class="faq-accordion" id="homeFaqAccordion">
+          ${[...FAQS.slice(0, 3), ...CLEANING_FAQS.slice(0, 3)].map(([q,a]) => `
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span class="faq-question__text">${q}</span><span class="faq-question__icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer"><div class="faq-answer__inner"><p>${a}</p></div></div>
+          </div>`).join('')}
+        </div>
+        <div class="section-footer-cta text-center" style="margin-top:2rem;"><a href="faq.html" class="btn btn--secondary-outline"><span>View All FAQs</span>${ICONS.arrow}</a></div>
+      </div>
+    </section>
+
     <section class="final-cta" aria-label="Final Conversion Banner">
       <div class="container final-cta__inner">
         <div class="final-cta__content text-center">
-          <h2 class="final-cta__title">Don't Let Pest Problems Grow</h2>
-          <p class="final-cta__text">Book a free inspection with GVR Pest Control today.</p>
+          <h2 class="final-cta__title">Don't Let Pest Problems — or a Dirty Home — Grow</h2>
+          <p class="final-cta__text">Book a free pest inspection or a deep cleaning visit with GVR today.</p>
           <div class="final-cta__buttons">
-            <a href="booking.html" class="btn btn--gold btn--lg"><span>Book Free Inspection</span></a>
-            <a href="tel:${PHONE_TEL}" class="btn btn--secondary-outline btn--lg">${ICONS.phone}<span>Call Now — ${PHONE_DISPLAY}</span></a>
+            <a href="booking.html" class="btn btn--gold btn--lg"><span>Book Pest Inspection</span></a>
+            <a href="cleaning-services.html" class="btn btn--secondary-outline btn--lg">${ICONS.sparkle}<span>Book Deep Cleaning</span></a>
           </div>
         </div>
       </div>
     </section>
 `;
 writeFile('index.html', page('', 'index.html', {
-  title: 'GVR Pest Control | Professional Pest Control Services in Hyderabad',
-  description: 'GVR Pest Control provides professional pest control services in Hyderabad for homes, offices and commercial properties. Book a free inspection today.',
+  title: 'GVR Pest Control & Deep Cleaning | Hyderabad',
+  description: 'GVR Pest Control provides professional pest control and deep cleaning services in Hyderabad for homes, offices and commercial properties. Book a free inspection or a deep clean today.',
   canonical: '', body: homeBody
 }));
 
@@ -855,6 +988,137 @@ writeFile('services.html', page('', 'services.html', {
   title: 'Pest Control Services in Hyderabad | GVR Pest Control',
   description: 'Cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control (AMC) services for homes and businesses in Hyderabad.',
   canonical: 'services.html', body: servicesBody
+}));
+
+// ---------------- DEEP CLEANING HUB ----------------
+const cleaningBody = `
+    <section class="section services-section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Residential & Commercial Deep Cleaning')}
+          <h1 class="section-title">Deep Cleaning Services</h1>
+          <p class="section-subtitle">A thorough, scheduled clean for homes, offices and commercial spaces across Hyderabad — the same GVR team you already trust for pest control.</p>
+        </div>
+
+        <h2 class="section-title" style="font-size:1.4rem;margin:2rem 0 1.25rem;">For Your Home</h2>
+        <div class="services-grid">
+          ${CLEANING_SERVICES.filter(s => s.category === 'Residential').map(s => `
+          <article class="service-card" id="${s.slug}" data-service="${s.name}">
+            <div class="service-card__media">
+              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__emoji">${s.icon}</span></div>
+              <span class="service-card__number">RES</span>
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">${s.name}</h3>
+              <p class="service-card__desc">${s.short}</p>
+              <div class="service-card__action"><a href="${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to book ' + s.name + '.')}" class="service-card__link" target="_blank" rel="noopener noreferrer"><span>Enquire</span>${ICONS.arrow}</a></div>
+            </div>
+          </article>`).join('')}
+        </div>
+
+        <h2 class="section-title" style="font-size:1.4rem;margin:3rem 0 1.25rem;">For Your Business</h2>
+        <div class="services-grid">
+          ${CLEANING_SERVICES.filter(s => s.category === 'Commercial').map(s => `
+          <article class="service-card" id="${s.slug}" data-service="${s.name}">
+            <div class="service-card__media">
+              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__emoji">${s.icon}</span></div>
+              <span class="service-card__number">OFC</span>
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">${s.name}</h3>
+              <p class="service-card__desc">${s.short}</p>
+              <div class="service-card__action"><a href="${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to enquire about ' + s.name + '.')}" class="service-card__link" target="_blank" rel="noopener noreferrer"><span>Enquire</span>${ICONS.arrow}</a></div>
+            </div>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section signs-section" aria-label="Common Cleaning Problems">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Problems We Fix')}
+          <h2 class="section-title">When It's Time for a Deep Clean</h2>
+        </div>
+        <div class="signs-grid">
+          ${CLEANING_PROBLEMS.map(s => `
+          <article class="sign-card">
+            <div class="sign-card__icon">${s.icon}</div>
+            <div class="sign-card__code">${s.code}</div>
+            <h3 class="sign-card__name">${s.name}</h3>
+            <p class="sign-card__desc">${s.sign}</p>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="cleaning-process">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('How It Works')}
+          <h2 class="section-title">Our Deep Cleaning Process</h2>
+        </div>
+        <div class="process-steps">
+          ${CLEANING_PROCESS.map((p,i) => `
+          <article class="process-step">
+            <div class="process-step__node"><span class="process-step__number">${p.n}</span>${i<CLEANING_PROCESS.length-1?'<div class="process-step__line" aria-hidden="true"></div>':''}</div>
+            <div class="process-step__body"><span class="process-step__label">Step ${p.n}</span><h3 class="process-step__title">${p.t}</h3><p class="process-step__desc">${p.d}</p></div>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cleaning-pricing">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Transparent Pricing')}
+          <h2 class="section-title">Simple, Upfront Pricing</h2>
+          <p class="section-subtitle">Indicative starting prices — final quote confirmed after the site assessment.</p>
+        </div>
+        <div class="pricing-grid">
+          ${CLEANING_PRICING.map(p => `
+          <div class="pricing-card${p.highlight?' pricing-card--highlight':''}">
+            ${p.badge?`<span class="pricing-card__badge">${p.badge}</span>`:''}
+            <div class="pricing-card__name">${p.name}</div>
+            <div class="pricing-card__price">${p.price?`₹${p.price}`:'Custom'}<span> / ${p.unit}</span></div>
+            <p class="pricing-card__desc">${p.desc}</p>
+            <ul class="pricing-card__features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+            <a href="${p.price?`${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to book the '+p.name+' plan.')}`:'contact.html'}" class="btn ${p.highlight?'btn--gold':'btn--secondary-outline'} btn--full" target="${p.price?'_blank':'_self'}" rel="noopener noreferrer"><span>${p.price?'Enquire on WhatsApp':'Get Custom Quote'}</span></a>
+          </div>`).join('')}
+        </div>
+        <p class="pricing-note">Prices shown are indicative starting rates and vary by space size and condition — confirmed in writing after the site assessment.</p>
+      </div>
+    </section>
+
+    <section class="section" id="cleaning-faq" aria-label="Deep Cleaning FAQs">
+      <div class="container">
+        <div class="section-header text-center">${sectionTag('Got Questions?')}<h2 class="section-title">Deep Cleaning FAQs</h2></div>
+        <div class="faq-accordion">
+          ${CLEANING_FAQS.map(([q,a]) => `
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span class="faq-question__text">${q}</span><span class="faq-question__icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer"><div class="faq-answer__inner"><p>${a}</p></div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-label="Quick Phone Consultation">
+      <div class="cta-banner__pattern" aria-hidden="true"></div>
+      <div class="container cta-banner__inner">
+        <div class="cta-banner__content">
+          <div class="cta-banner__tag">Fast Response • Hyderabad Local</div>
+          <h2 class="cta-banner__title">Ready for a Deep Clean?</h2>
+          <p class="cta-banner__text">Tell us the space and service — we'll confirm a slot and a clear quote.</p>
+        </div>
+        <div class="cta-banner__actions"><a href="${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to book a deep cleaning service.')}" class="btn btn--gold btn--lg" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Book on WhatsApp</span></a></div>
+      </div>
+    </section>
+`;
+writeFile('cleaning-services.html', page('', 'cleaning-services.html', {
+  title: 'Deep Cleaning Services in Hyderabad | GVR Pest Control',
+  description: 'Residential and commercial deep cleaning in Hyderabad — full home, kitchen, bathroom, sofa/carpet/mattress, water tank and office cleaning. Transparent pricing, free site assessment.',
+  canonical: 'cleaning-services.html', body: cleaningBody
 }));
 
 // ---------------- SERVICE DETAIL PAGES ----------------
@@ -1088,8 +1352,17 @@ const faqBody = `
     <section class="section faq-section" style="padding-top:3rem;">
       <div class="container">
         <div class="section-header text-center">${sectionTag('Got Questions?')}<h1 class="section-title">Frequently Asked Questions</h1></div>
+        <h2 class="section-title" style="font-size:1.3rem;margin:0 0 1.25rem;">Pest Control</h2>
         <div class="faq-accordion" id="faqAccordion">
           ${FAQS.map(([q,a]) => `
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span class="faq-question__text">${q}</span><span class="faq-question__icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer"><div class="faq-answer__inner"><p>${a}</p></div></div>
+          </div>`).join('')}
+        </div>
+        <h2 class="section-title" style="font-size:1.3rem;margin:2.5rem 0 1.25rem;">Deep Cleaning</h2>
+        <div class="faq-accordion">
+          ${CLEANING_FAQS.map(([q,a]) => `
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false"><span class="faq-question__text">${q}</span><span class="faq-question__icon" aria-hidden="true">+</span></button>
             <div class="faq-answer"><div class="faq-answer__inner"><p>${a}</p></div></div>
@@ -1099,8 +1372,8 @@ const faqBody = `
     </section>
 `;
 writeFile('faq.html', page('', 'faq.html', {
-  title: 'FAQs | GVR Pest Control Hyderabad',
-  description: 'Frequently asked questions about GVR Pest Control services, free inspections, booking and Hyderabad coverage areas.',
+  title: 'FAQs | GVR Pest Control & Deep Cleaning Hyderabad',
+  description: 'Frequently asked questions about GVR Pest Control and deep cleaning services, free inspections, booking and Hyderabad coverage areas.',
   canonical: 'faq.html', body: faqBody
 }));
 
@@ -1415,7 +1688,7 @@ writeFile('admin-leads.html', adminLeadsBody);
 // ---------------- SITEMAP (auto-generated from real pages + SERVICES) ----------------
 const SITE_ORIGIN = 'https://gvrpestcontrol.in';
 const STATIC_PAGES = [
-  '', 'about.html', 'services.html', 'products.html', 'gallery.html', 'sectors.html', 'pricing.html',
+  '', 'about.html', 'services.html', 'cleaning-services.html', 'products.html', 'gallery.html', 'sectors.html', 'pricing.html',
   'booking.html', 'branches.html', 'areas-we-serve.html', 'faq.html', 'contact.html',
   'privacy.html', 'terms.html'
 ];
