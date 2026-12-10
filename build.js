@@ -194,21 +194,21 @@ const PRICING = [
 
 // ---------------- Deep Cleaning (second service vertical, alongside pest control) ----------------
 const CLEANING_SERVICES = [
-  { slug: 'full-home-deep-cleaning', name: 'Full Home Deep Cleaning', icon: '🏠', category: 'Residential',
+  { slug: 'full-home-deep-cleaning', name: 'Full Home Deep Cleaning', icon: '🏠', category: 'Residential', img: 'full-home-deep-cleaning.webp',
     short: 'Room-by-room deep clean for apartments and independent houses — floors, fittings, switchboards and corners included.' },
-  { slug: 'kitchen-deep-cleaning', name: 'Kitchen Deep Cleaning', icon: '🍳', category: 'Residential',
+  { slug: 'kitchen-deep-cleaning', name: 'Kitchen Deep Cleaning', icon: '🍳', category: 'Residential', img: 'kitchen-deep-cleaning.webp',
     short: 'Degreasing of chimneys, hobs, tiles and cabinets — cuts through built-up kitchen grime that routine wiping misses.' },
-  { slug: 'bathroom-deep-cleaning', name: 'Bathroom Deep Cleaning', icon: '🚿', category: 'Residential',
+  { slug: 'bathroom-deep-cleaning', name: 'Bathroom Deep Cleaning', icon: '🚿', category: 'Residential', img: 'bathroom-deep-cleaning.webp',
     short: 'Descaling, mould and soap-scum removal for tiles, fittings and drains, finished with a sanitising wipe-down.' },
-  { slug: 'sofa-carpet-mattress-cleaning', name: 'Sofa, Carpet & Mattress Cleaning', icon: '🛋️', category: 'Residential',
+  { slug: 'sofa-carpet-mattress-cleaning', name: 'Sofa, Carpet & Mattress Cleaning', icon: '🛋️', category: 'Residential', img: 'sofa-carpet-cleaning.webp',
     short: 'Vacuum, shampoo and extraction cleaning for upholstery, carpets and mattresses — lifts dust mites, stains and odour.' },
   { slug: 'water-tank-cleaning', name: 'Water Tank Cleaning', icon: '💧', category: 'Residential',
     short: 'Draining, scrubbing and sanitising of overhead and underground tanks to clear sediment and keep stored water safer.' },
-  { slug: 'move-in-move-out-cleaning', name: 'Move-In / Move-Out Cleaning', icon: '📦', category: 'Residential',
+  { slug: 'move-in-move-out-cleaning', name: 'Move-In / Move-Out Cleaning', icon: '📦', category: 'Residential', img: 'move-in-move-out-cleaning.webp',
     short: 'A full top-to-bottom clean before you move in, or a handover-ready clean before you move out.' },
   { slug: 'post-construction-cleaning', name: 'Post-Construction Cleaning', icon: '🧱', category: 'Residential',
     short: 'Clears cement film, paint spots, dust and debris left behind after renovation or a new build, before first use.' },
-  { slug: 'sump-and-balcony-cleaning', name: 'Sump & Balcony Cleaning', icon: '🪟', category: 'Residential',
+  { slug: 'sump-and-balcony-cleaning', name: 'Sump & Balcony Cleaning', icon: '🪟', category: 'Residential', img: 'balcony-window-cleaning.webp',
     short: 'Exterior-facing clean for balconies, grilles, windows and sump areas that regular housekeeping tends to skip.' },
   { slug: 'office-corporate-cleaning', name: 'Office & Corporate Cleaning', icon: '🏢', category: 'Commercial',
     short: 'Scheduled or one-time deep cleaning for workstations, pantries, washrooms and common areas in offices.' },
@@ -355,6 +355,12 @@ function head({ title, description, canonical, rel }) {
   return `<!DOCTYPE html>
 <html lang="en" class="js-anim">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K84KTXPT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -363,15 +369,15 @@ function head({ title, description, canonical, rel }) {
   <meta name="description" content="${description}">
   <meta name="author" content="GVR Pest Control">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://gvrpestcontrol.in/${canonical}">
+  <link rel="canonical" href="https://gvrpestcontrol.com/${canonical}">
 
   <link rel="icon" type="image/png" href="${rel}assets/images/optimized/logo.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://gvrpestcontrol.in/${canonical}">
+  <meta property="og:url" content="https://gvrpestcontrol.com/${canonical}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
-  <meta property="og:image" content="https://gvrpestcontrol.in/assets/images/optimized/banner.webp">
+  <meta property="og:image" content="https://gvrpestcontrol.com/assets/images/optimized/banner.webp">
   <meta property="og:locale" content="en_IN">
 
   <meta name="theme-color" content="#927554">
@@ -388,8 +394,8 @@ function head({ title, description, canonical, rel }) {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "GVR Pest Control",
-    "image": "https://gvrpestcontrol.in/assets/images/optimized/banner.webp",
-    "url": "https://gvrpestcontrol.in/",
+    "image": "https://gvrpestcontrol.com/assets/images/optimized/banner.webp",
+    "url": "https://gvrpestcontrol.com/",
     "telephone": "${PHONE_TEL}",
     "address": { "@type": "PostalAddress", "streetAddress": "9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "postalCode": "500008", "addressCountry": "IN" },
     "areaServed": { "@type": "City", "name": "Hyderabad" },
@@ -596,10 +602,10 @@ function writeFile(rel, content) {
 const statsStrip = `
     <section class="stats-strip" aria-label="Trust Stats">
       <div class="container stats-strip__grid">
-        <div class="stat-item"><span class="stat-item__value">${ICONS.star}4.7★</span><span class="stat-item__label">Google Rating (96 reviews)</span></div>
-        <div class="stat-item"><span class="stat-item__value">15+ Years</span><span class="stat-item__label">In Business</span></div>
-        <div class="stat-item"><span class="stat-item__value">10,000+</span><span class="stat-item__label">Customers Served</span></div>
-        <div class="stat-item"><span class="stat-item__value">100%</span><span class="stat-item__label">Hyderabad Local Service</span></div>
+        <div class="stat-item"><span class="stat-item__value">${ICONS.star}<span class="stat-item__number" data-count-to="4.7" data-decimals="1">0</span>★</span><span class="stat-item__label">Google Rating (96 reviews)</span></div>
+        <div class="stat-item"><span class="stat-item__value"><span class="stat-item__number" data-count-to="15">0</span>+ Years</span><span class="stat-item__label">In Business</span></div>
+        <div class="stat-item"><span class="stat-item__value"><span class="stat-item__number" data-count-to="10000">0</span>+</span><span class="stat-item__label">Customers Served</span></div>
+        <div class="stat-item"><span class="stat-item__value"><span class="stat-item__number" data-count-to="100">0</span>%</span><span class="stat-item__label">Hyderabad Local Service</span></div>
       </div>
     </section>`;
 
@@ -720,7 +726,7 @@ const homeBody = `
           ${CLEANING_SERVICES.slice(0, 8).map(s => `
           <article class="service-card" data-service="${s.name}">
             <div class="service-card__media">
-              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">${s.icon}</span></span></div>
+              ${s.img ? `<img src="assets/images/optimized/cleaning/${s.img}" alt="${s.name} in Hyderabad" class="service-card__img" loading="lazy" width="640" height="480">` : `<div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">${s.icon}</span></span></div>`}
               <span class="service-card__number">${s.category === 'Commercial' ? 'OFC' : 'RES'}</span>
             </div>
             <div class="service-card__body">
@@ -1005,7 +1011,7 @@ const cleaningBody = `
           ${CLEANING_SERVICES.filter(s => s.category === 'Residential').map(s => `
           <article class="service-card" id="${s.slug}" data-service="${s.name}">
             <div class="service-card__media">
-              <div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">${s.icon}</span></span></div>
+              ${s.img ? `<img src="assets/images/optimized/cleaning/${s.img}" alt="${s.name} in Hyderabad" class="service-card__img" loading="lazy" width="640" height="480">` : `<div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">${s.icon}</span></span></div>`}
               <span class="service-card__number">RES</span>
             </div>
             <div class="service-card__body">
@@ -1594,7 +1600,7 @@ const privacyBody = `
         ${sectionTag('Legal')}
         <h1 class="section-title">Privacy Policy</h1>
         <p><strong>Effective Date:</strong> January 2026</p>
-        <p>At GVR Pest Control (gvrpestcontrol.in), accessible from Hyderabad, Telangana, one of our main priorities is the privacy of our visitors and customers.</p>
+        <p>At GVR Pest Control (gvrpestcontrol.com), accessible from Hyderabad, Telangana, one of our main priorities is the privacy of our visitors and customers.</p>
         <h2>Information We Collect</h2>
         <p>When you contact us via phone, enquiry form, booking form or WhatsApp, we collect only the necessary details such as your name, phone number, required pest control service, property type and location in Hyderabad to coordinate your service request.</p>
         <h2>How We Use Your Information</h2>
@@ -1653,56 +1659,66 @@ const adminLeadsBody = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>GVR Pest Control — Enquiries (Internal)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1C2321; --muted:#6B6F6D; --border:#E4E4E0; --accent:#E8483A; --wa:#25D366; }
+  :root { --ink:#16231D; --muted:#6B7570; --border:#E6E8E2; --accent:#8AA83D; --accent-dark:#6B873B; --lime:#B5CE64; --wa:#25D366; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; background:#F7F8F5; color:var(--ink); }
-  header { background:#1C2321; color:#fff; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-  header h1 { margin:0; font-size:18px; }
-  header button { padding:7px 14px; border:1px solid rgba(255,255,255,.3); border-radius:8px; background:transparent; color:#fff; font-size:12.5px; font-weight:600; cursor:pointer; }
-  header button:hover { background:rgba(255,255,255,.1); }
-  .wrap { max-width:1180px; margin:0 auto; padding:24px; }
+  body { margin:0; font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif; background:#F3F5EF; color:var(--ink); }
+  header { background: linear-gradient(135deg, #16231D 0%, #223429 60%, #1A2A20 100%); color:#fff; padding:20px 28px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; box-shadow: 0 2px 16px rgba(0,0,0,.18); border-bottom: 2px solid var(--lime); }
+  header h1 { margin:0; font-family: 'Poppins', sans-serif; font-size:17px; font-weight:700; letter-spacing: .01em; }
+  header h1::before { content: '🛡️'; margin-right: 8px; }
+  header button { padding:8px 16px; border:1px solid rgba(255,255,255,.35); border-radius:8px; background:rgba(255,255,255,.06); color:#fff; font-size:12.5px; font-weight:600; cursor:pointer; transition: background .15s ease, transform .15s ease; }
+  header button:hover { background:rgba(255,255,255,.16); transform: translateY(-1px); }
+  .wrap { max-width:1180px; margin:0 auto; padding:28px 24px; }
   .key-bar { display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
-  .key-bar input { flex:1; min-width:220px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; }
-  .key-bar button { padding:10px 18px; border:none; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
-  .key-bar button:hover { opacity:.9; }
-  .stats-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-bottom:22px; }
-  .stat-card { background:#fff; border-radius:14px; padding:18px 20px; box-shadow:0 2px 8px rgba(0,0,0,.05); display:flex; align-items:center; gap:14px; border-left:4px solid var(--border); }
-  .stat-card__icon { width:42px; height:42px; min-width:42px; border-radius:11px; display:flex; align-items:center; justify-content:center; }
+  .key-bar input { flex:1; min-width:220px; padding:11px 14px; border:1px solid var(--border); border-radius:9px; font-size:14px; background:#fff; }
+  .key-bar input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(138,168,61,.15); }
+  .key-bar button { padding:11px 20px; border:none; border-radius:9px; background: linear-gradient(135deg, var(--lime), var(--accent-dark)); color:#16231D; font-weight:700; cursor:pointer; box-shadow: 0 3px 10px rgba(138,168,61,.3); transition: transform .15s ease; }
+  .key-bar button:hover { transform: translateY(-1px); }
+  .stats-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; margin-bottom:26px; }
+  .stat-card { background:#fff; border-radius:16px; padding:20px 22px; box-shadow:0 3px 14px rgba(22,35,29,.07); display:flex; align-items:center; gap:14px; border-left:4px solid var(--border); transition: transform .2s ease, box-shadow .2s ease; }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(22,35,29,.1); }
+  .stat-card__icon { width:44px; height:44px; min-width:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; }
   .stat-card__icon svg { width:22px; height:22px; }
-  .stat-card__value { font-size:24px; font-weight:800; line-height:1.1; }
-  .stat-card__label { font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.03em; margin-top:2px; }
+  .stat-card__value { font-family: 'Poppins', sans-serif; font-size:25px; font-weight:800; line-height:1.1; }
+  .stat-card__label { font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin-top:3px; }
   .stat-card--total { border-left-color:#8893FF; } .stat-card--total .stat-card__icon { background:#EEF0FF; color:#5661E0; }
-  .stat-card--booking { border-left-color:var(--accent); } .stat-card--booking .stat-card__icon { background:#FDEBE9; color:var(--accent); }
+  .stat-card--booking { border-left-color:var(--accent); } .stat-card--booking .stat-card__icon { background:#EFF5DC; color:var(--accent-dark); }
   .stat-card--contacted { border-left-color:#1a6fb8; } .stat-card--contacted .stat-card__icon { background:#EAF4FD; color:#1a6fb8; }
   .stat-card--completed { border-left-color:#1a9448; } .stat-card--completed .stat-card__icon { background:#EAFBF1; color:#1a9448; }
   @media (max-width: 760px) { .stats-grid { grid-template-columns:repeat(2, 1fr); } }
   .toolbar { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
   .tabs { display:flex; gap:6px; flex-wrap:wrap; }
-  .tab { padding:8px 14px; border:1px solid var(--border); border-radius:999px; background:#fff; color:var(--muted); font-size:13px; font-weight:600; cursor:pointer; }
-  .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .tab { padding:8px 16px; border:1px solid var(--border); border-radius:999px; background:#fff; color:var(--muted); font-size:13px; font-weight:600; cursor:pointer; transition: all .15s ease; }
+  .tab:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .tab.active { background: linear-gradient(135deg, #223429, var(--ink)); color:#fff; border-color:var(--ink); }
   .filters { display:flex; gap:8px; flex-wrap:wrap; }
-  .filters input, .filters select { padding:8px 12px; border:1px solid var(--border); border-radius:8px; font-size:13px; background:#fff; }
+  .filters input, .filters select { padding:9px 12px; border:1px solid var(--border); border-radius:9px; font-size:13px; background:#fff; }
   .filters input { min-width:200px; }
-  table { width:100%; border-collapse: collapse; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.05); }
-  th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); font-size:13.5px; vertical-align: top; }
-  th { background:#EAF4F0; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  table { width:100%; border-collapse: collapse; background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 3px 14px rgba(22,35,29,.07); }
+  th, td { text-align:left; padding:13px 15px; border-bottom:1px solid var(--border); font-size:13.5px; vertical-align: top; }
+  th { background:#EFF5DC; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-dark); font-weight:700; }
+  tbody tr:nth-child(even) { background: #FAFBF8; }
+  tbody tr:hover { background: #F2F6E9; }
   tr:last-child td { border-bottom:none; }
-  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; }
-  .badge--booking { background:#FDEBE9; color:var(--accent); }
+  .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; }
+  .badge--booking { background:#EFF5DC; color:var(--accent-dark); }
   .badge--contact { background:rgba(37,211,102,.12); color:#1a9448; }
   .badge--other { background:#EEE; color:#666; }
-  .status-select { padding:5px 8px; border-radius:6px; border:1px solid var(--border); font-size:12px; font-weight:600; cursor:pointer; background:#fff; }
+  .status-select { padding:6px 10px; border-radius:7px; border:1px solid var(--border); font-size:12px; font-weight:600; cursor:pointer; background:#fff; }
   .status-select[data-status="new"] { color:#B8860B; border-color:#F0D98C; background:#FEF8E7; }
   .status-select[data-status="contacted"] { color:#1a6fb8; border-color:#AFD4F0; background:#EAF4FD; }
   .status-select[data-status="booked"] { color:#1a9448; border-color:#B9E6CB; background:#EAFBF1; }
   .status-select[data-status="closed"] { color:#666; border-color:var(--border); background:#F1F1EF; }
   .muted { color:var(--muted); font-size:12px; }
   .status { padding:30px; text-align:center; color:var(--muted); }
-  .error { color:var(--accent); }
+  .error { color:#C0392B; }
   a.wa-link { color:#1a9448; text-decoration:none; font-weight:600; }
-  .pager { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:16px; }
-  .pager button { padding:8px 16px; border:1px solid var(--border); border-radius:8px; background:#fff; cursor:pointer; font-weight:600; font-size:13px; }
+  .pager { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:18px; }
+  .pager button { padding:9px 18px; border:1px solid var(--border); border-radius:9px; background:#fff; cursor:pointer; font-weight:600; font-size:13px; transition: all .15s ease; }
+  .pager button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-dark); }
   .pager button:disabled { opacity:.4; cursor:not-allowed; }
 </style>
 </head>
@@ -1949,7 +1965,7 @@ const adminLeadsBody = `<!DOCTYPE html>
 writeFile('admin-leads.html', adminLeadsBody);
 
 // ---------------- SITEMAP (auto-generated from real pages + SERVICES) ----------------
-const SITE_ORIGIN = 'https://gvrpestcontrol.in';
+const SITE_ORIGIN = 'https://gvrpestcontrol.com';
 const STATIC_PAGES = [
   '', 'about.html', 'services.html', 'cleaning-services.html', 'products.html', 'gallery.html', 'sectors.html', 'pricing.html',
   'booking.html', 'branches.html', 'areas-we-serve.html', 'faq.html', 'contact.html',
