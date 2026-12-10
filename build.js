@@ -369,16 +369,16 @@ function head({ title, description, canonical, rel }) {
   <meta name="description" content="${description}">
   <meta name="author" content="GVR Pest Control">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://gvrpestcontrol.com/${canonical}">
+  <link rel="canonical" href="https://www.gvrpestcontrol.com/${canonical}">
 ${canonical === '' ? `  <link rel="preload" as="image" href="${rel}assets/images/optimized/banner.webp" fetchpriority="high">\n` : ''}
   <link rel="icon" type="image/png" href="${rel}assets/images/optimized/logo.png">
   <link rel="apple-touch-icon" href="${rel}assets/images/optimized/logo.png">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://gvrpestcontrol.com/${canonical}">
+  <meta property="og:url" content="https://www.gvrpestcontrol.com/${canonical}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
-  <meta property="og:image" content="https://gvrpestcontrol.com/assets/images/optimized/banner.webp">
+  <meta property="og:image" content="https://www.gvrpestcontrol.com/assets/images/optimized/banner.webp">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1200">
   <meta property="og:locale" content="en_IN">
@@ -386,7 +386,7 @@ ${canonical === '' ? `  <link rel="preload" as="image" href="${rel}assets/images
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
-  <meta name="twitter:image" content="https://gvrpestcontrol.com/assets/images/optimized/banner.webp">
+  <meta name="twitter:image" content="https://www.gvrpestcontrol.com/assets/images/optimized/banner.webp">
 
   <meta name="theme-color" content="#927554">
 
@@ -404,8 +404,8 @@ ${canonical === '' ? `  <link rel="preload" as="image" href="${rel}assets/images
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "GVR Pest Control",
-    "image": "https://gvrpestcontrol.com/assets/images/optimized/banner.webp",
-    "url": "https://gvrpestcontrol.com/",
+    "image": "https://www.gvrpestcontrol.com/assets/images/optimized/banner.webp",
+    "url": "https://www.gvrpestcontrol.com/",
     "telephone": "${PHONE_TEL}",
     "address": { "@type": "PostalAddress", "streetAddress": "9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "postalCode": "500008", "addressCountry": "IN" },
     "areaServed": { "@type": "City", "name": "Hyderabad" },
@@ -2018,7 +2018,7 @@ const adminLeadsBody = `<!DOCTYPE html>
 writeFile('admin-leads.html', adminLeadsBody);
 
 // ---------------- SITEMAP (auto-generated from real pages + SERVICES) ----------------
-const SITE_ORIGIN = 'https://gvrpestcontrol.com';
+const SITE_ORIGIN = 'https://www.gvrpestcontrol.com';
 const STATIC_PAGES = [
   '', 'about.html', 'services.html', 'cleaning-services.html', 'products.html', 'gallery.html', 'sectors.html', 'pricing.html',
   'booking.html', 'branches.html', 'areas-we-serve.html', 'faq.html', 'contact.html',
