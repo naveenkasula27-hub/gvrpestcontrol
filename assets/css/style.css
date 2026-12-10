@@ -889,6 +889,7 @@ body.menu-open .back-to-top {
   background-repeat: no-repeat;
   opacity: 0;
   transition: opacity 1.6s ease-in-out;
+  will-change: opacity;
 }
 
 .hero__bg-slide.is-active {

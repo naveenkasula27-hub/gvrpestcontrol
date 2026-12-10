@@ -370,7 +370,7 @@ function head({ title, description, canonical, rel }) {
   <meta name="author" content="GVR Pest Control">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://gvrpestcontrol.com/${canonical}">
-
+${canonical === '' ? `  <link rel="preload" as="image" href="${rel}assets/images/optimized/banner.webp" fetchpriority="high">\n` : ''}
   <link rel="icon" type="image/png" href="${rel}assets/images/optimized/logo.png">
   <link rel="apple-touch-icon" href="${rel}assets/images/optimized/logo.png">
 
