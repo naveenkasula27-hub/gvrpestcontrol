@@ -5,3 +5,4 @@ node_modules/
 server/.env
 web/.env.local
 web/.next/
+lighthouse-reports/

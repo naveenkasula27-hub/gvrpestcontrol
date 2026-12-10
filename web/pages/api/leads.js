@@ -1,5 +1,6 @@
 import { connectDB } from '../../lib/db.js';
 import Lead from '../../models/Lead.js';
+import { notifyEngine } from '../../lib/engine.js';
 
 const PHONE_PATTERN = /^[6-9]\d{9}$/;
 const VALID_SOURCES = new Set(['booking', 'contact', 'other']);
@@ -53,6 +54,14 @@ async function handleCreate(req, res) {
       source,
       pageUrl,
       userAgent: String(req.headers['user-agent'] || '').slice(0, 300),
+    });
+
+    // WhatsApp confirmation to the customer + email alert to the owner,
+    // via the shared UnityWebWorks automation engine (n8n). Never let a
+    // notification failure affect the lead save or the API response —
+    // the lead is already safely in the database at this point.
+    notifyEngine('booking_confirmed', lead).catch((err) => {
+      console.error('notifyEngine failed for lead', lead._id, err);
     });
 
     return res.status(201).json({ ok: true, id: lead._id });
