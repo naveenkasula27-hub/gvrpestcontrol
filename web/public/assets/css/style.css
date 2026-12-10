@@ -875,6 +875,32 @@ body.menu-open .back-to-top {
   padding-bottom: clamp(64px, 9vw, 110px);
 }
 
+.hero__bg-slides {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero__bg-slide {
+  position: absolute;
+  inset: 0;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+}
+
+.hero__bg-slide.is-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg-slide {
+    transition: none;
+  }
+}
+
 .hero__bg-overlay {
   position: absolute;
   inset: 0;
@@ -3047,8 +3073,8 @@ body.menu-open .back-to-top {
   }
 
   .logo-img {
-    height: 50px;
-    max-width: 190px;
+    height: 54px;
+    max-width: 200px;
   }
 
   .btn--header-call .btn__call-info {

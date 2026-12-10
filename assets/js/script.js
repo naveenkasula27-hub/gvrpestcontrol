@@ -393,6 +393,50 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- Stats Count-Up Animation (rating, years, customers, % served) ---
+  const countEls = document.querySelectorAll('.stat-item__number[data-count-to]');
+  if (countEls.length) {
+    const animateCount = (el) => {
+      const target = parseFloat(el.dataset.countTo);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const duration = 1400;
+      const startTime = performance.now();
+
+      const formatNumber = (n) => {
+        const fixed = n.toFixed(decimals);
+        const parts = fixed.split('.');
+        parts[0] = parseInt(parts[0], 10).toLocaleString('en-IN');
+        return parts.join('.');
+      };
+
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = formatNumber(target * eased);
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = formatNumber(target);
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const countObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      countEls.forEach(el => countObserver.observe(el));
+    } else {
+      countEls.forEach(el => animateCount(el));
+    }
+  }
+
 });
 
 /* ==========================================================================
@@ -506,4 +550,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.05 });
 
   observer.observe(footer);
+})();
+
+// Homepage hero background: crossfade through the slide images one by one.
+(function () {
+  var slides = document.querySelectorAll('.hero__bg-slide');
+  if (slides.length < 2) return;
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  var current = 0;
+  setInterval(function () {
+    slides[current].classList.remove('is-active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('is-active');
+  }, 5000);
 })();
