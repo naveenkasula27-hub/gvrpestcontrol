@@ -674,7 +674,7 @@ const homeBody = `
             <div class="service-card__body">
               <h3 class="service-card__title">${s.name}</h3>
               <p class="service-card__desc">${s.short}</p>
-              <div class="service-card__action"><a href="services/${s.slug}.html" class="service-card__link"><span>Learn More</span>${ICONS.arrow}</a></div>
+              <div class="service-card__action"><a href="services/${s.slug}.html" class="service-card__link" aria-label="Learn more about ${s.name}"><span>Learn More</span>${ICONS.arrow}</a></div>
             </div>
           </article>`).join('')}
         </div>
@@ -747,7 +747,7 @@ const homeBody = `
             <div class="service-card__body">
               <h3 class="service-card__title">${s.name}</h3>
               <p class="service-card__desc">${s.short}</p>
-              <div class="service-card__action"><a href="cleaning-services.html#${s.slug}" class="service-card__link"><span>Learn More</span>${ICONS.arrow}</a></div>
+              <div class="service-card__action"><a href="cleaning-services.html#${s.slug}" class="service-card__link" aria-label="Learn more about ${s.name}"><span>Learn More</span>${ICONS.arrow}</a></div>
             </div>
           </article>`).join('')}
         </div>
@@ -1298,7 +1298,7 @@ const bookingBody = `
         <div style="max-width:640px;margin:0 auto;">
           <div class="contact-form-wrapper">
             <div class="form-card">
-              <h3 class="form-card__title">Request a Free Inspection</h3>
+              <h2 class="form-card__title">Request a Free Inspection</h2>
               <p class="form-card__subtitle">Fill in your details below and our team will confirm a visit slot.</p>
               <form id="leadForm" class="lead-form" novalidate data-source="booking">
                 <div class="hp-field" aria-hidden="true">
@@ -1486,7 +1486,7 @@ const contactBody = `
 
           <div class="contact-form-wrapper">
             <div class="form-card">
-              <h3 class="form-card__title">Request a Quick Callback</h3>
+              <h2 class="form-card__title">Request a Quick Callback</h2>
               <p class="form-card__subtitle">Fill in your details below and our team will get back to you promptly.</p>
               <form id="leadForm" class="lead-form" novalidate data-source="contact">
                 <div class="hp-field" aria-hidden="true">
