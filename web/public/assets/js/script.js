@@ -17,6 +17,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // this call fails — the save is best-effort and never blocks the form.
   const LEADS_API_BASE = '';
 
+  const trackAdsConversion = (sendTo) => {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'conversion', { send_to: sendTo, value: 1.0, currency: 'INR' });
+  };
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a[href^="tel:"]')) {
+      trackAdsConversion('AW-17058381185/o5uPCMSlyMkdEIH7iMY_');
+    }
+  });
+
   // --- Elements ---
   const header = document.getElementById('header');
   const hamburgerBtn = document.getElementById('hamburgerBtn');
@@ -329,6 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(({ ok }) => {
           formSuccessBox.classList.toggle('form-success-box--fallback', !ok);
           showSuccess();
+          if (ok) trackAdsConversion('AW-17058381185/kzyeCIT8_MgdEIH7iMY_');
           // Only reach for WhatsApp automatically if the database save failed —
           // a genuine fallback, not the default path.
           if (!ok) {
