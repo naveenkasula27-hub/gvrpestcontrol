@@ -1063,6 +1063,10 @@ const cleaningBody = `
               <h3 class="form-card__title">Book a Deep Cleaning Visit</h3>
               <p class="form-card__subtitle">Fill in your details below and our team will confirm a slot and a clear quote.</p>
               <form id="leadForm" class="lead-form" novalidate data-source="booking">
+                <div class="hp-field" aria-hidden="true">
+                  <label for="website">Leave this field empty</label>
+                  <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
                 <div class="form-group">
                   <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
                   <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Ramesh Kumar" required>
@@ -1297,6 +1301,10 @@ const bookingBody = `
               <h3 class="form-card__title">Request a Free Inspection</h3>
               <p class="form-card__subtitle">Fill in your details below and our team will confirm a visit slot.</p>
               <form id="leadForm" class="lead-form" novalidate data-source="booking">
+                <div class="hp-field" aria-hidden="true">
+                  <label for="website">Leave this field empty</label>
+                  <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
                 <div class="form-group">
                   <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
                   <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Ramesh Kumar" required>
@@ -1481,6 +1489,10 @@ const contactBody = `
               <h3 class="form-card__title">Request a Quick Callback</h3>
               <p class="form-card__subtitle">Fill in your details below and our team will get back to you promptly.</p>
               <form id="leadForm" class="lead-form" novalidate data-source="contact">
+                <div class="hp-field" aria-hidden="true">
+                  <label for="website">Leave this field empty</label>
+                  <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
                 <div class="form-group">
                   <label for="fullName" class="form-label">Full Name <span class="required">*</span></label>
                   <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Ramesh Kumar" required>

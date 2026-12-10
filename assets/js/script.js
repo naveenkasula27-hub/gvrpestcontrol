@@ -226,6 +226,16 @@ document.addEventListener('DOMContentLoaded', () => {
     leadForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
+      // Honeypot: real users never see or fill this field. A bot that
+      // fills every input it finds trips this, so we silently pretend
+      // the submission succeeded instead of saving it.
+      const honeypot = document.getElementById('website');
+      if (honeypot && honeypot.value.trim() !== '') {
+        leadForm.style.display = 'none';
+        formSuccessBox.style.display = 'block';
+        return;
+      }
+
       let isValid = true;
 
       // Validate Name
@@ -283,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
         waText += `📝 *Customer Notes:* ${messageVal}\n`;
       }
       waText += `━━━━━━━━━━━━━━━━━━━\n` +
-                `_Sent via GVR Pest Control Website (gvrpestcontrol.in)_`;
+                `_Sent via GVR Pest Control Website (gvrpestcontrol.com)_`;
 
       const encodedUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(waText)}`;
       if (successWhatsAppBtn) {

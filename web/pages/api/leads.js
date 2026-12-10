@@ -34,6 +34,13 @@ async function handleCreate(req, res) {
   const source = VALID_SOURCES.has(body.source) ? body.source : 'other';
   const pageUrl = String(body.pageUrl || '').slice(0, 300);
 
+  // Honeypot: a bot posting directly to this endpoint (bypassing the
+  // browser's JS check) will still fill every field it finds, including
+  // this one, which real users never see. Pretend success without saving.
+  if (String(body.website || '').trim() !== '') {
+    return res.status(201).json({ ok: true, id: 'ignored' });
+  }
+
   const errors = {};
   if (fullName.length < 2) errors.fullName = 'Full name is required.';
   if (!PHONE_PATTERN.test(phoneNumber)) errors.phoneNumber = 'A valid 10-digit Indian mobile number is required.';
