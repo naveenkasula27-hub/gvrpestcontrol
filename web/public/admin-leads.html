@@ -66,6 +66,23 @@
   .pager button { padding:9px 18px; border:1px solid var(--border); border-radius:9px; background:#fff; cursor:pointer; font-weight:600; font-size:13px; transition: all .15s ease; }
   .pager button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-dark); }
   .pager button:disabled { opacity:.4; cursor:not-allowed; }
+
+  .login-screen { min-height: calc(100vh - 68px); display:flex; align-items:center; justify-content:center; padding: 40px 20px; }
+  .login-card { width:100%; max-width:440px; background:#fff; border-radius:20px; padding:38px 36px 34px; box-shadow: 0 20px 50px rgba(22,35,29,.1), 0 2px 8px rgba(22,35,29,.06); border: 1px solid var(--border); }
+  .login-card__icon { width:56px; height:56px; border-radius:14px; background: linear-gradient(135deg, var(--lime), var(--accent-dark)); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; box-shadow: 0 6px 16px rgba(138,168,61,.3); }
+  .login-card__icon svg { width:28px; height:28px; color:#16231D; }
+  .login-card__title { font-family:'Poppins', sans-serif; font-size:21px; font-weight:700; text-align:center; margin:0 0 6px; color:var(--ink); }
+  .login-card__subtitle { font-size:13px; line-height:1.6; color:var(--muted); text-align:center; margin:0 0 28px; }
+  .login-card__subtitle code { background:#F1F1EF; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .login-field { margin-bottom:16px; }
+  .login-field label { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:6px; }
+  .login-field input { width:100%; padding:12px 14px; border:1px solid var(--border); border-radius:10px; font-size:14px; background:#FAFBF8; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
+  .login-field input:focus { outline:none; border-color:var(--accent); background:#fff; box-shadow: 0 0 0 3px rgba(138,168,61,.15); }
+  .login-card__submit { width:100%; padding:13px 20px; border:none; border-radius:10px; background: linear-gradient(135deg, var(--lime), var(--accent-dark)); color:#16231D; font-weight:700; font-size:14.5px; cursor:pointer; box-shadow: 0 6px 16px rgba(138,168,61,.3); transition: transform .15s ease, box-shadow .15s ease; margin-top:6px; }
+  .login-card__submit:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(138,168,61,.38); }
+  .login-card__submit:active { transform: translateY(0); }
+  .login-card__footnote { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:20px; font-size:11.5px; color:var(--muted); }
+  .login-card__footnote svg { width:13px; height:13px; }
 </style>
 </head>
 <body>
@@ -74,12 +91,21 @@
   <button id="signOutBtn" style="display:none;">Sign Out</button>
 </header>
 <div class="wrap">
-  <div id="loginView">
-    <p class="muted">Lists bookings/contact-form enquiries stored in MongoDB via the <code>server/</code> API. Enter the API URL and admin key (see <code>server/.env</code> → <code>ADMIN_API_KEY</code>). Saved on this device until you sign out.</p>
-    <div class="key-bar">
-      <input type="text" id="apiBase" placeholder="API base URL — leave blank for same-origin (the web/ Next.js app)" value="">
-      <input type="password" id="adminKey" placeholder="Admin key (x-admin-key)">
-      <button id="loadBtn">Load Enquiries</button>
+  <div id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="login-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></div>
+      <h2 class="login-card__title">Admin Sign In</h2>
+      <p class="login-card__subtitle">Lists bookings and contact-form enquiries stored in MongoDB. Your key is saved on this device only, until you sign out.</p>
+      <div class="login-field">
+        <label for="apiBase">API Base URL</label>
+        <input type="text" id="apiBase" placeholder="Leave blank for same-origin" value="">
+      </div>
+      <div class="login-field">
+        <label for="adminKey">Admin Key</label>
+        <input type="password" id="adminKey" placeholder="Enter your admin key">
+      </div>
+      <button id="loadBtn" class="login-card__submit">Sign In &amp; Load Enquiries</button>
+      <div class="login-card__footnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Internal tool — not accessible publicly</div>
     </div>
   </div>
   <div id="dashView" style="display:none;">
