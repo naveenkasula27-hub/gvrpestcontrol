@@ -356,10 +356,15 @@ function head({ title, description, canonical, rel }) {
 <html lang="en" class="js-anim">
 <head>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K84KTXPT"></script>
+  <!-- Google Ads conversion tag — loads the real gtag.js library so the
+       conversion calls in assets/js/script.js (call click + form submit)
+       actually reach Google Ads, instead of only queuing into dataLayer. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17058381185"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('config', 'AW-17058381185');
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -420,6 +425,7 @@ ${canonical === '' ? `  <link rel="preload" as="image" href="${rel}assets/images
 function headerChrome(rel, active) {
   const n = nav(rel, active);
   return `<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K84KTXPT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <aside class="top-bar" aria-label="Announcement Bar">
     <div class="container top-bar__inner">
