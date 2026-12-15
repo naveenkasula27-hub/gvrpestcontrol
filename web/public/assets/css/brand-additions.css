@@ -791,3 +791,8 @@ html.js-anim .anim-ready.in-view {
   color: rgba(255,255,255,0.58);
   margin: 0;
 }
+
+/* Keep the pest close-up clear of the card number and portrait crops. */
+.service-card__img.treatment-photo { object-position: center 9%; }
+.treatment-photo + .service-card__number { top: auto; bottom: 12px; }
+.about__img.treatment-photo { height: auto; aspect-ratio: 4 / 3; }

@@ -11,9 +11,10 @@ async function generate(){
     const file = path.join(root,key);
     const {width} = await sharp(file).metadata();
     const files = [];
-    const widths = key.startsWith('logo') ? [96,160,240] : key.startsWith('team/') ? [160] : [400,512,640,960,1280];
+    const treatment = key.startsWith('services/') && key.endsWith('-treatment.webp');
+    const widths = treatment ? [400,512,640,800,960] : key.startsWith('logo') ? [96,160,240] : key.startsWith('team/') ? [160] : [400,512,640,960,1280];
     for(const w of widths.filter(w=>w<width)){
-      const data = await sharp(file).resize(w).webp({quality:92,effort:6,smartSubsample:true}).toBuffer();
+      const data = await sharp(file).resize(w).webp({quality:treatment ? 84 : 92,effort:6,smartSubsample:true}).toBuffer();
       if(data.length >= fs.statSync(file).size * .93) continue;
       const rel = 'assets/responsive/'+key.slice(0,-5)+'-'+w+'.webp';
       const out = path.join(__dirname,rel);

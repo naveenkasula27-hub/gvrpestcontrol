@@ -87,6 +87,40 @@
       ]
     ]
   },
+  "services/ant-control-treatment-visit.webp": {
+    "width": 768,
+    "files": [
+      [
+        "assets/responsive/services/ant-control-treatment-visit-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/ant-control-treatment.webp": {
+    "width": 1152,
+    "files": [
+      [
+        "assets/responsive/services/ant-control-treatment-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/ant-control-treatment-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/ant-control-treatment-640.webp",
+        640
+      ],
+      [
+        "assets/responsive/services/ant-control-treatment-800.webp",
+        800
+      ],
+      [
+        "assets/responsive/services/ant-control-treatment-960.webp",
+        960
+      ]
+    ]
+  },
   "services/ant.webp": {
     "width": 640,
     "files": [
@@ -105,11 +139,29 @@
       ]
     ]
   },
+  "services/bed-bug-control-visit.webp": {
+    "width": 768,
+    "files": [
+      [
+        "assets/responsive/services/bed-bug-control-visit-400.webp",
+        400
+      ]
+    ]
+  },
   "services/bedbug.webp": {
     "width": 640,
     "files": [
       [
         "assets/responsive/services/bedbug-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/cockroach-control-visit.webp": {
+    "width": 768,
+    "files": [
+      [
+        "assets/responsive/services/cockroach-control-visit-400.webp",
         400
       ]
     ]
@@ -121,6 +173,40 @@
   "services/fly.webp": {
     "width": 640,
     "files": []
+  },
+  "services/general-pest-control-treatment.webp": {
+    "width": 1152,
+    "files": [
+      [
+        "assets/responsive/services/general-pest-control-treatment-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/general-pest-control-treatment-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/general-pest-control-treatment-640.webp",
+        640
+      ],
+      [
+        "assets/responsive/services/general-pest-control-treatment-800.webp",
+        800
+      ],
+      [
+        "assets/responsive/services/general-pest-control-treatment-960.webp",
+        960
+      ]
+    ]
+  },
+  "services/general-pest-control-visit.webp": {
+    "width": 768,
+    "files": [
+      [
+        "assets/responsive/services/general-pest-control-visit-400.webp",
+        400
+      ]
+    ]
   },
   "services/general.webp": {
     "width": 1600,
@@ -148,9 +234,81 @@
       ]
     ]
   },
+  "services/mosquito-control-treatment.webp": {
+    "width": 1152,
+    "files": [
+      [
+        "assets/responsive/services/mosquito-control-treatment-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/mosquito-control-treatment-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/mosquito-control-treatment-640.webp",
+        640
+      ],
+      [
+        "assets/responsive/services/mosquito-control-treatment-800.webp",
+        800
+      ],
+      [
+        "assets/responsive/services/mosquito-control-treatment-960.webp",
+        960
+      ]
+    ]
+  },
+  "services/mosquito-control-visit.webp": {
+    "width": 768,
+    "files": [
+      [
+        "assets/responsive/services/mosquito-control-visit-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/mosquito-control-visit-512.webp",
+        512
+      ]
+    ]
+  },
   "services/mosquito.webp": {
     "width": 640,
     "files": []
+  },
+  "services/rodent-control-treatment.webp": {
+    "width": 1152,
+    "files": [
+      [
+        "assets/responsive/services/rodent-control-treatment-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/rodent-control-treatment-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/rodent-control-treatment-640.webp",
+        640
+      ],
+      [
+        "assets/responsive/services/rodent-control-treatment-800.webp",
+        800
+      ],
+      [
+        "assets/responsive/services/rodent-control-treatment-960.webp",
+        960
+      ]
+    ]
+  },
+  "services/rodent-control-visit.webp": {
+    "width": 768,
+    "files": [
+      [
+        "assets/responsive/services/rodent-control-visit-400.webp",
+        400
+      ]
+    ]
   },
   "services/rodent.webp": {
     "width": 640,
@@ -179,6 +337,15 @@
     "files": [
       [
         "assets/responsive/services/spider-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/termite-control-visit.webp": {
+    "width": 768,
+    "files": [
+      [
+        "assets/responsive/services/termite-control-visit-400.webp",
         400
       ]
     ]

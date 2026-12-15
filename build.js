@@ -37,37 +37,37 @@ const ICONS = {
 
 // ---------------- Services (expanded to 8; images sourced fresh, none reused from the old site) ----------------
 const SERVICES = [
-  { n: '01', slug: 'cockroach-control', name: 'Cockroach Control', img: 'cockroach.webp',
+  { n: '01', slug: 'cockroach-control', name: 'Cockroach Control', img: 'cockroach-control-visit.webp',
     short: 'Gel-bait and residual spray treatment for kitchens, cafeterias and storage areas.',
     alt: 'Cockroach Control Service in Hyderabad',
     detail: 'Cockroaches spread fast in kitchens, drains and storage areas once they find a food or water source. Our technicians inspect the affected areas, identify entry points and nesting zones, and apply a targeted gel-bait and spray treatment that is safe for use around homes, restaurants and offices.',
     points: ['Odourless gel-bait treatment', 'Safe for kitchens and food-prep zones', 'Crack-and-crevice residual spray', 'Follow-up visit on request'],
     priceFrom: 1299, priceUnit: 'per visit (1–2 BHK)' },
-  { n: '02', slug: 'termite-control', name: 'Termite Control', img: 'termite.webp',
+  { n: '02', slug: 'termite-control', name: 'Termite Control', img: 'termite-control-visit.webp',
     short: 'Pre- and post-construction anti-termite treatment with warranty.',
     alt: 'Termite Control Service in Hyderabad',
     detail: 'Termites cause structural damage long before it becomes visible, attacking wooden furniture, door frames, false ceilings and foundations. We run a soil and wood-structure inspection, then apply anti-termite treatment around the property perimeter and affected structures.',
     points: ['Pre- and post-construction treatment', 'Soil and wood-structure inspection', 'Perimeter barrier treatment', 'Written warranty with free re-treatment'],
     priceFrom: 2499, priceUnit: 'per treatment (up to 1000 sq ft)' },
-  { n: '03', slug: 'bed-bug-control', name: 'Bed Bug Control', img: 'bedbug.webp',
+  { n: '03', slug: 'bed-bug-control', name: 'Bed Bug Control', img: 'bed-bug-control-visit.webp',
     short: 'Targeted treatment for mattresses, furniture and bedroom fittings.',
     alt: 'Bed Bug Control Service in Hyderabad',
     detail: 'Bed bugs hide in mattress seams, bed frames, sofas and cracks in furniture. We treat mattresses, furniture joints and skirting areas with a targeted residual spray, and advise on simple prep steps that make the treatment more effective.',
     points: ['Mattress, bed frame and sofa treatment', 'Residual spray for hiding spots', 'Child- and pet-safe formulations', 'Follow-up visit for severe cases'],
     priceFrom: 1999, priceUnit: 'per room' },
-  { n: '04', slug: 'mosquito-control', name: 'Mosquito Control', img: 'mosquito.webp',
+  { n: '04', slug: 'mosquito-control', name: 'Mosquito Control', img: 'mosquito-control-treatment.webp', galleryImg: 'mosquito-control-visit.webp',
     short: 'Fogging and larvicide treatment for homes, offices and open compound areas.',
     alt: 'Mosquito Control Service in Hyderabad',
     detail: 'Mosquito activity usually comes from nearby stagnant water, drains or overgrown garden areas. We combine fogging and residual spraying around breeding and resting spots to bring down mosquito density indoors and in open compound areas.',
     points: ['Fogging and residual spray combination', 'Covers gardens, drains and compound walls', 'Suited for homes, offices and events', 'Recommended monthly for societies'],
     priceFrom: 1499, priceUnit: 'per visit' },
-  { n: '05', slug: 'rodent-control', name: 'Rodent Control', img: 'rodent.webp',
+  { n: '05', slug: 'rodent-control', name: 'Rodent Control', img: 'rodent-control-treatment.webp', galleryImg: 'rodent-control-visit.webp',
     short: 'Bait stations, trapping and entry-point sealing for homes and warehouses.',
     alt: 'Rodent Control Service in Hyderabad',
     detail: 'Rats and mice contaminate stored food, chew through wiring and spread quickly through kitchens and warehouses if left unchecked. We identify entry points and active runways, then place bait stations and traps suited to the property type.',
     points: ['Entry-point and runway identification', 'Tamper-proof bait stations', 'Safe placement for homes with kids/pets', 'Suited for kitchens, warehouses, offices'],
     priceFrom: 1799, priceUnit: 'per visit' },
-  { n: '06', slug: 'ant-control', name: 'Ant Control', img: 'ant.webp',
+  { n: '06', slug: 'ant-control', name: 'Ant Control', img: 'ant-control-treatment.webp', galleryImg: 'ant-control-treatment-visit.webp',
     short: 'Colony-targeted bait treatment for kitchen, garden and perimeter ant trails.',
     alt: 'Ant Control Service in Hyderabad',
     detail: 'Surface spraying alone rarely solves an ant problem since it does not reach the colony. We use bait-based treatment that worker ants carry back to the nest, clearing the colony at the root instead of just the visible trail.',
@@ -79,7 +79,7 @@ const SERVICES = [
     detail: 'Wood-boring beetles tunnel through furniture and structural wood, leaving fine powder trails behind. We inject treatment directly into bore holes to kill larvae inside the wood and apply a surface coating to prevent re-infestation.',
     points: ['Direct bore-hole injection', 'Furniture and door-frame treatment', 'Preventive surface coating', 'Warranty on treated furniture'],
     priceFrom: 1799, priceUnit: 'per room' },
-  { n: '08', slug: 'general-pest-control', name: 'General Pest Control (AMC)', img: 'general.webp', contain: false,
+  { n: '08', slug: 'general-pest-control', name: 'General Pest Control (AMC)', img: 'general-pest-control-treatment.webp', galleryImg: 'general-pest-control-visit.webp', contain: false,
     short: 'Year-round protection against common pests on a scheduled annual plan.',
     alt: 'General Pest Control AMC in Hyderabad',
     detail: 'Our Annual Maintenance Contract bundles cockroach, ant and general pest treatment into scheduled visits, so you never have to call in a one-off emergency. Good fit for routine upkeep or before moving into a new home or office.',
@@ -128,7 +128,9 @@ const SERVICES = [
 // tile in its place, matching the original image's box so layout never shifts.
 function serviceMedia(s, rel, cls, w, h) {
   if (s.img) {
-    return `<img src="${rel}assets/images/optimized/services/${s.img}" alt="${s.alt}" class="${cls}" loading="lazy" width="${w}" height="${h}">`;
+    const photo = cls === 'gallery-item__media' ? (s.galleryImg || s.img) : s.img;
+    if (s.galleryImg && photo === s.img) cls += " treatment-photo";
+    return `<img src="${rel}assets/images/optimized/services/${photo}" alt="${s.alt}" class="${cls}" loading="lazy" width="${w}" height="${h}">`;
   }
   return `<div class="${cls} icon-placeholder" role="img" aria-label="${s.alt}"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">${s.icon}</span></span></div>`;
 }
@@ -1554,7 +1556,7 @@ const contactBody = `
         <div class="gallery-grid">
           ${SERVICES.filter(s => s.img).slice(0, 8).map(s => `
           <a href="services/${s.slug}.html" class="gallery-item">
-            <img src="assets/images/optimized/services/${s.img}" alt="${s.alt}" loading="lazy" width="320" height="240">
+            <img src="assets/images/optimized/services/${s.galleryImg || s.img}" alt="${s.alt}" loading="lazy" width="320" height="240">
             <span class="gallery-item__label">${s.name}</span>
           </a>`).join('')}
         </div>
