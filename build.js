@@ -182,7 +182,7 @@ const PROCESS = [
 ];
 
 const PRICING = [
-  { name: 'Basic Visit', price: 999, unit: 'per visit', desc: 'Single-pest treatment for a specific issue (ants, cockroaches, etc).',
+  { name: 'Basic Visit', price: 999, unit: 'per visit', desc: 'Single-pest treatment for ants or lizards. Cockroach control starts at ₹1299.',
     features: ['1 technician visit', '1 pest type covered', 'Follow-up on request', 'Up to 2 BHK'], highlight: false },
   { name: 'Complete Home Shield', price: 3999, unit: 'per year', desc: 'Our most popular AMC — year-round protection, quarterly visits.',
     features: ['4 quarterly visits', 'Cockroach, ant & general pests', 'Priority emergency call-out', 'Free re-visit between scheduled visits'], highlight: true, badge: 'Most Popular' },
