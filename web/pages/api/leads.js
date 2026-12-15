@@ -12,6 +12,7 @@ const VALID_SOURCES = new Set(['booking', 'contact', 'other']);
  *          x-admin-key: <ADMIN_API_KEY>  (see admin-leads.html)
  */
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'private, no-store');
   if (req.method === 'POST') {
     return handleCreate(req, res);
   }
@@ -90,7 +91,9 @@ async function handleList(req, res) {
   try {
     await connectDB();
     const [items, total] = await Promise.all([
-      Lead.find().sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+      Lead.find({}, req.query.view === 'table'
+        ? 'createdAt fullName phoneNumber serviceRequired message source status'
+        : undefined).sort({ createdAt: -1, _id: -1 }).skip((page - 1) * limit).limit(limit).lean(),
       Lead.countDocuments(),
     ]);
     return res.json({ ok: true, page, limit, total, items });

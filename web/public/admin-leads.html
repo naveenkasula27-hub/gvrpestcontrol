@@ -179,6 +179,27 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
+  const dateFormatter = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+  // Only coalesce active GETs in this login session. Mutations invalidate both reads.
+  const pending = new Map();
+  let epoch = 0;
+  function invalidateReads() {
+    epoch++;
+    pending.clear();
+  }
+  function readOnce(path, apply) {
+    const url = state.base + path;
+    if (pending.has(url)) return pending.get(url);
+    const version = epoch;
+    const request = fetch(url, { cache: 'no-store', headers: { 'x-admin-key': state.key } })
+      .then(async res => {
+        const data = await res.json();
+        if (version === epoch) apply(res, data);
+      }).catch(err => { if (version === epoch) throw err; })
+      .finally(() => { if (pending.get(url) === request) pending.delete(url); });
+    pending.set(url, request);
+    return request;
+  }
   function renderRows() {
     let items = state.items;
     if (state.source) items = items.filter(l => l.source === state.source);
@@ -195,7 +216,7 @@
     if (!items.length) { out.innerHTML = '<div class="status">No enquiries match.</div>'; return; }
     const statuses = ['new', 'contacted', 'booked', 'closed'];
     const rows = items.map(l => {
-      const when = new Date(l.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+      const when = dateFormatter.format(new Date(l.createdAt));
       const waHref = 'https://wa.me/91' + l.phoneNumber;
       const curStatus = l.status || 'new';
       const options = statuses.map(s => '<option value="' + s + '"' + (s === curStatus ? ' selected' : '') + '>' + s.charAt(0).toUpperCase() + s.slice(1) + '</option>').join('');
@@ -211,15 +232,16 @@
     }).join('');
     out.innerHTML = '<table><thead><tr><th>Received</th><th>Name</th><th>Phone</th><th>Service</th><th>Notes</th><th>Source</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<p class="muted" style="margin-top:10px;">Showing ' + items.length + ' of ' + state.items.length + ' loaded (page ' + state.page + ').</p>';
-    out.querySelectorAll('.status-select').forEach(sel => {
-      sel.addEventListener('change', () => updateStatus(sel));
-    });
   }
+  out.addEventListener('change', event => {
+    if (event.target.matches('.status-select')) updateStatus(event.target);
+  });
 
   async function updateStatus(sel) {
     const id = sel.getAttribute('data-id');
     const newStatus = sel.value;
     const prevStatus = sel.getAttribute('data-status');
+    const session = state;
     sel.disabled = true;
     try {
       const res = await fetch(state.base + '/api/leads/' + id, {
@@ -229,6 +251,10 @@
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      if (state !== session) return;
+      const refreshing = Array.from(pending.keys()).some(url => url.includes('/api/leads?'));
+      invalidateReads();
+      if (refreshing) loadLeads(state.page);
       sel.setAttribute('data-status', newStatus);
       const item = state.items.find(l => l._id === id);
       if (item) item.status = newStatus;
@@ -246,8 +272,8 @@
     out.innerHTML = '<div class="status">Loading…</div>';
     pager.style.display = 'none';
     try {
-      const res = await fetch(state.base + '/api/leads?limit=' + LIMIT + '&page=' + state.page, { headers: { 'x-admin-key': state.key } });
-      const data = await res.json();
+      await readOnce('/api/leads?view=table&limit=' + LIMIT + '&page=' + state.page, (res, data) => {
+      if (page !== state.page) return;
       if (!res.ok || !data.ok) { out.innerHTML = '<div class="status error">' + esc(data.error || ('HTTP ' + res.status)) + '</div>'; return; }
       state.items = data.items;
       state.total = data.total;
@@ -258,6 +284,7 @@
       prevBtn.disabled = state.page <= 1;
       nextBtn.disabled = state.page >= totalPages;
       pager.style.display = 'flex';
+      });
     } catch (e) {
       out.innerHTML = '<div class="status error">Could not reach the API: ' + esc(e.message) + '</div>';
     }
@@ -265,13 +292,13 @@
 
   async function loadStats() {
     try {
-      const res = await fetch(state.base + '/api/leads/stats', { headers: { 'x-admin-key': state.key } });
-      const data = await res.json();
+      await readOnce('/api/leads/stats', (res, data) => {
       if (!res.ok || !data.ok) return;
       document.getElementById('statTotal').textContent = data.total;
       document.getElementById('statBookings').textContent = data.bySource.booking;
       document.getElementById('statContacted').textContent = data.byStatus.contacted;
       document.getElementById('statCompleted').textContent = data.byStatus.booked + data.byStatus.closed;
+      });
     } catch (e) { /* stats are a nice-to-have; leave the dashes on failure */ }
   }
 
@@ -284,6 +311,7 @@
   }
 
   function signIn() {
+    invalidateReads();
     const base = document.getElementById('apiBase').value.trim().replace(/\/$/, '');
     const key = document.getElementById('adminKey').value.trim();
     if (!base && base !== '') { /* allow blank = same-origin */ }
@@ -296,6 +324,7 @@
   }
 
   function signOut() {
+    invalidateReads();
     localStorage.removeItem(LS_BASE);
     localStorage.removeItem(LS_KEY);
     state = { base: '', key: '', page: 1, total: 0, items: [], source: '', status: '', search: '' };

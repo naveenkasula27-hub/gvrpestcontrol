@@ -1,0 +1,183 @@
+{
+  "cleaning/balcony-window-cleaning.webp": {
+    "width": 640,
+    "files": []
+  },
+  "cleaning/bathroom-deep-cleaning.webp": {
+    "width": 640,
+    "files": []
+  },
+  "cleaning/full-home-deep-cleaning.webp": {
+    "width": 640,
+    "files": []
+  },
+  "cleaning/kitchen-deep-cleaning.webp": {
+    "width": 640,
+    "files": []
+  },
+  "cleaning/move-in-move-out-cleaning.webp": {
+    "width": 640,
+    "files": []
+  },
+  "cleaning/sofa-carpet-cleaning.webp": {
+    "width": 640,
+    "files": []
+  },
+  "founder-portrait.webp": {
+    "width": 700,
+    "files": [
+      [
+        "assets/responsive/founder-portrait-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/founder-portrait-512.webp",
+        512
+      ]
+    ]
+  },
+  "logo-lockup.webp": {
+    "width": 320,
+    "files": [
+      [
+        "assets/responsive/logo-lockup-96.webp",
+        96
+      ],
+      [
+        "assets/responsive/logo-lockup-160.webp",
+        160
+      ],
+      [
+        "assets/responsive/logo-lockup-240.webp",
+        240
+      ]
+    ]
+  },
+  "services/ant.webp": {
+    "width": 640,
+    "files": [
+      [
+        "assets/responsive/services/ant-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/anti-termite-piping.webp": {
+    "width": 640,
+    "files": [
+      [
+        "assets/responsive/services/anti-termite-piping-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/bedbug.webp": {
+    "width": 640,
+    "files": [
+      [
+        "assets/responsive/services/bedbug-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/cockroach.webp": {
+    "width": 640,
+    "files": []
+  },
+  "services/fly.webp": {
+    "width": 640,
+    "files": []
+  },
+  "services/general.webp": {
+    "width": 1600,
+    "files": [
+      [
+        "assets/responsive/services/general-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/general-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/general-640.webp",
+        640
+      ]
+    ]
+  },
+  "services/lizard.webp": {
+    "width": 640,
+    "files": [
+      [
+        "assets/responsive/services/lizard-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/mosquito.webp": {
+    "width": 640,
+    "files": []
+  },
+  "services/rodent.webp": {
+    "width": 640,
+    "files": [
+      [
+        "assets/responsive/services/rodent-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/silverfish.webp": {
+    "width": 640,
+    "files": []
+  },
+  "services/snake.webp": {
+    "width": 640,
+    "files": [
+      [
+        "assets/responsive/services/snake-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/spider.webp": {
+    "width": 640,
+    "files": [
+      [
+        "assets/responsive/services/spider-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/termite.webp": {
+    "width": 640,
+    "files": [
+      [
+        "assets/responsive/services/termite-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/termite-512.webp",
+        512
+      ]
+    ]
+  },
+  "services/woodborer.webp": {
+    "width": 640,
+    "files": [
+      [
+        "assets/responsive/services/woodborer-400.webp",
+        400
+      ]
+    ]
+  },
+  "team/ganta-raju.webp": {
+    "width": 300,
+    "files": [
+      [
+        "assets/responsive/team/ganta-raju-160.webp",
+        160
+      ]
+    ]
+  }
+}

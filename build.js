@@ -355,11 +355,11 @@ function head({ title, description, canonical, rel }) {
   return `<!DOCTYPE html>
 <html lang="en" class="js-anim">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K84KTXPT"></script>
+  <script async fetchpriority="low" src="https://www.googletagmanager.com/gtm.js?id=GTM-K84KTXPT"></script>
   <!-- Google Ads conversion tag — loads the real gtag.js library so the
        conversion calls in assets/js/script.js (call click + form submit)
        actually reach Google Ads, instead of only queuing into dataLayer. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17058381185"></script>
+  <script async fetchpriority="low" src="https://www.googletagmanager.com/gtag/js?id=AW-17058381185"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -393,6 +393,9 @@ ${canonical === '' ? `  <link rel="preload" as="image" href="${rel}assets/images
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="https://www.gvrpestcontrol.com/assets/images/optimized/banner.webp">
 
+  <script type="speculationrules">
+    {"prefetch":[{"source":"document","where":{"or":[{"href_matches":"/services/*.html"},{"href_matches":"/booking.html"},{"href_matches":"/services.html"}]},"eagerness":"moderate"}]}
+  </script>
   <meta name="theme-color" content="#927554">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -608,7 +611,9 @@ function page(rel, activeHref, { title, description, canonical, body }) {
   return head({ title, description, canonical, rel }) + headerChrome(rel, activeHref) + body + footerAndChrome(rel);
 }
 
+const render = require('./delivery')(OUT);
 function writeFile(rel, content) {
+  content = render(rel, content);
   const full = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(full), { recursive: true });
   fs.writeFileSync(full, content, 'utf8');
@@ -637,8 +642,8 @@ const homeBody = `
     <section class="hero hero--bg-banner" id="home">
       <div class="hero__bg-slides" aria-hidden="true">
         <div class="hero__bg-slide is-active" style="background-image:url('assets/images/optimized/banner.webp')"></div>
-        <div class="hero__bg-slide" style="background-image:url('assets/images/optimized/banner-2.webp')"></div>
-        <div class="hero__bg-slide" style="background-image:url('assets/images/optimized/banner-3.webp')"></div>
+        <div class="hero__bg-slide" data-slide="assets/images/optimized/banner-2.webp"></div>
+        <div class="hero__bg-slide" data-slide="assets/images/optimized/banner-3.webp"></div>
       </div>
       <div class="hero__bg-overlay" aria-hidden="true"></div>
       <div class="hero__pattern" aria-hidden="true"></div>
@@ -1866,6 +1871,27 @@ const adminLeadsBody = `<!DOCTYPE html>
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
+  const dateFormatter = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+  // Only coalesce active GETs in this login session. Mutations invalidate both reads.
+  const pending = new Map();
+  let epoch = 0;
+  function invalidateReads() {
+    epoch++;
+    pending.clear();
+  }
+  function readOnce(path, apply) {
+    const url = state.base + path;
+    if (pending.has(url)) return pending.get(url);
+    const version = epoch;
+    const request = fetch(url, { cache: 'no-store', headers: { 'x-admin-key': state.key } })
+      .then(async res => {
+        const data = await res.json();
+        if (version === epoch) apply(res, data);
+      }).catch(err => { if (version === epoch) throw err; })
+      .finally(() => { if (pending.get(url) === request) pending.delete(url); });
+    pending.set(url, request);
+    return request;
+  }
   function renderRows() {
     let items = state.items;
     if (state.source) items = items.filter(l => l.source === state.source);
@@ -1882,7 +1908,7 @@ const adminLeadsBody = `<!DOCTYPE html>
     if (!items.length) { out.innerHTML = '<div class="status">No enquiries match.</div>'; return; }
     const statuses = ['new', 'contacted', 'booked', 'closed'];
     const rows = items.map(l => {
-      const when = new Date(l.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+      const when = dateFormatter.format(new Date(l.createdAt));
       const waHref = 'https://wa.me/91' + l.phoneNumber;
       const curStatus = l.status || 'new';
       const options = statuses.map(s => '<option value="' + s + '"' + (s === curStatus ? ' selected' : '') + '>' + s.charAt(0).toUpperCase() + s.slice(1) + '</option>').join('');
@@ -1898,15 +1924,16 @@ const adminLeadsBody = `<!DOCTYPE html>
     }).join('');
     out.innerHTML = '<table><thead><tr><th>Received</th><th>Name</th><th>Phone</th><th>Service</th><th>Notes</th><th>Source</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<p class="muted" style="margin-top:10px;">Showing ' + items.length + ' of ' + state.items.length + ' loaded (page ' + state.page + ').</p>';
-    out.querySelectorAll('.status-select').forEach(sel => {
-      sel.addEventListener('change', () => updateStatus(sel));
-    });
   }
+  out.addEventListener('change', event => {
+    if (event.target.matches('.status-select')) updateStatus(event.target);
+  });
 
   async function updateStatus(sel) {
     const id = sel.getAttribute('data-id');
     const newStatus = sel.value;
     const prevStatus = sel.getAttribute('data-status');
+    const session = state;
     sel.disabled = true;
     try {
       const res = await fetch(state.base + '/api/leads/' + id, {
@@ -1916,6 +1943,10 @@ const adminLeadsBody = `<!DOCTYPE html>
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      if (state !== session) return;
+      const refreshing = Array.from(pending.keys()).some(url => url.includes('/api/leads?'));
+      invalidateReads();
+      if (refreshing) loadLeads(state.page);
       sel.setAttribute('data-status', newStatus);
       const item = state.items.find(l => l._id === id);
       if (item) item.status = newStatus;
@@ -1933,8 +1964,8 @@ const adminLeadsBody = `<!DOCTYPE html>
     out.innerHTML = '<div class="status">Loading…</div>';
     pager.style.display = 'none';
     try {
-      const res = await fetch(state.base + '/api/leads?limit=' + LIMIT + '&page=' + state.page, { headers: { 'x-admin-key': state.key } });
-      const data = await res.json();
+      await readOnce('/api/leads?view=table&limit=' + LIMIT + '&page=' + state.page, (res, data) => {
+      if (page !== state.page) return;
       if (!res.ok || !data.ok) { out.innerHTML = '<div class="status error">' + esc(data.error || ('HTTP ' + res.status)) + '</div>'; return; }
       state.items = data.items;
       state.total = data.total;
@@ -1945,6 +1976,7 @@ const adminLeadsBody = `<!DOCTYPE html>
       prevBtn.disabled = state.page <= 1;
       nextBtn.disabled = state.page >= totalPages;
       pager.style.display = 'flex';
+      });
     } catch (e) {
       out.innerHTML = '<div class="status error">Could not reach the API: ' + esc(e.message) + '</div>';
     }
@@ -1952,13 +1984,13 @@ const adminLeadsBody = `<!DOCTYPE html>
 
   async function loadStats() {
     try {
-      const res = await fetch(state.base + '/api/leads/stats', { headers: { 'x-admin-key': state.key } });
-      const data = await res.json();
+      await readOnce('/api/leads/stats', (res, data) => {
       if (!res.ok || !data.ok) return;
       document.getElementById('statTotal').textContent = data.total;
       document.getElementById('statBookings').textContent = data.bySource.booking;
       document.getElementById('statContacted').textContent = data.byStatus.contacted;
       document.getElementById('statCompleted').textContent = data.byStatus.booked + data.byStatus.closed;
+      });
     } catch (e) { /* stats are a nice-to-have; leave the dashes on failure */ }
   }
 
@@ -1971,6 +2003,7 @@ const adminLeadsBody = `<!DOCTYPE html>
   }
 
   function signIn() {
+    invalidateReads();
     const base = document.getElementById('apiBase').value.trim().replace(/\\/$/, '');
     const key = document.getElementById('adminKey').value.trim();
     if (!base && base !== '') { /* allow blank = same-origin */ }
@@ -1983,6 +2016,7 @@ const adminLeadsBody = `<!DOCTYPE html>
   }
 
   function signOut() {
+    invalidateReads();
     localStorage.removeItem(LS_BASE);
     localStorage.removeItem(LS_KEY);
     state = { base: '', key: '', page: 1, total: 0, items: [], source: '', status: '', search: '' };

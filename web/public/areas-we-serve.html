@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" class="js-anim">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K84KTXPT"></script>
+  <script async fetchpriority="low" src="https://www.googletagmanager.com/gtm.js?id=GTM-K84KTXPT"></script>
   <!-- Google Ads conversion tag — loads the real gtag.js library so the
        conversion calls in assets/js/script.js (call click + form submit)
        actually reach Google Ads, instead of only queuing into dataLayer. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17058381185"></script>
+  <script async fetchpriority="low" src="https://www.googletagmanager.com/gtag/js?id=AW-17058381185"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -39,6 +39,9 @@
   <meta name="twitter:description" content="GVR Pest Control serves Golconda, Banjara Hills, Jubilee Hills, Gachibowli, Hitec City, Kukatpally, Secunderabad and more across Hyderabad.">
   <meta name="twitter:image" content="https://www.gvrpestcontrol.com/assets/images/optimized/banner.webp">
 
+  <script type="speculationrules">
+    {"prefetch":[{"source":"document","where":{"or":[{"href_matches":"/services/*.html"},{"href_matches":"/booking.html"},{"href_matches":"/services.html"}]},"eagerness":"moderate"}]}
+  </script>
   <meta name="theme-color" content="#927554">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,8 +50,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/brand-additions.css">
+  <link rel="stylesheet" href="assets/dist/site-bf4cf88629aaf965.css">
+
 
   <script type="application/ld+json">
   {
@@ -82,7 +85,7 @@
 
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="index.html" class="logo" aria-label="GVR Pest Control Homepage"><img src="assets/images/optimized/logo-lockup.webp" alt="GVR Pest Control" class="logo-img" loading="eager" width="320" height="343"></a>
+      <a href="index.html" class="logo" aria-label="GVR Pest Control Homepage"><img srcset="assets/responsive/logo-lockup-96.webp 96w, assets/responsive/logo-lockup-160.webp 160w, assets/responsive/logo-lockup-240.webp 240w, assets/images/optimized/logo-lockup.webp 320w" sizes="76px" src="assets/images/optimized/logo-lockup.webp" alt="GVR Pest Control" class="logo-img" loading="eager" width="320" height="343"></a>
 
       <nav class="nav-desktop" aria-label="Main Navigation">
         <ul class="nav-desktop__list">
@@ -121,7 +124,7 @@
       <div class="mobile-nav__backdrop" id="mobileNavBackdrop"></div>
       <div class="mobile-nav__panel">
         <div class="mobile-nav__header">
-          <a href="index.html" class="logo mobile-nav__logo" aria-label="GVR Pest Control Homepage"><img src="assets/images/optimized/logo-lockup.webp" alt="GVR Pest Control" class="logo-img logo-img--drawer" loading="eager" width="320" height="343"></a>
+          <a href="index.html" class="logo mobile-nav__logo" aria-label="GVR Pest Control Homepage"><img srcset="assets/responsive/logo-lockup-96.webp 96w, assets/responsive/logo-lockup-160.webp 160w, assets/responsive/logo-lockup-240.webp 240w, assets/images/optimized/logo-lockup.webp 320w" sizes="76px" src="assets/images/optimized/logo-lockup.webp" alt="GVR Pest Control" class="logo-img logo-img--drawer" loading="eager" width="320" height="343"></a>
           <button class="mobile-nav__close" id="mobileNavClose" aria-label="Close Navigation Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
@@ -188,7 +191,7 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__col footer__col--brand">
-          <a href="index.html" class="logo logo--footer" aria-label="GVR Pest Control Homepage"><img src="assets/images/optimized/logo-lockup.webp" alt="GVR Pest Control" class="logo-img logo-img--footer" loading="eager" width="320" height="343"></a>
+          <a href="index.html" class="logo logo--footer" aria-label="GVR Pest Control Homepage"><img srcset="assets/responsive/logo-lockup-96.webp 96w, assets/responsive/logo-lockup-160.webp 160w, assets/responsive/logo-lockup-240.webp 240w, assets/images/optimized/logo-lockup.webp 320w" sizes="76px" src="assets/images/optimized/logo-lockup.webp" alt="GVR Pest Control" class="logo-img logo-img--footer" loading="lazy" width="320" height="343"></a>
           <p class="footer__text">Professional pest-control services for residential and commercial properties in Hyderabad.</p>
           <div class="footer__highlight-badge"><span class="badge-dot"></span><span>Serving All Hyderabad Locations</span></div>
         </div>
@@ -296,6 +299,6 @@
     </div>
   </div>
 
-  <script src="assets/js/script.js"></script>
+  <script defer src="assets/dist/site-976429cb0d0f1216.js"></script>
 </body>
 </html>

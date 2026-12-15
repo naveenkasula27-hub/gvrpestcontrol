@@ -8,6 +8,7 @@ import Lead from '../../../models/Lead.js';
  *        x-admin-key: <ADMIN_API_KEY>
  */
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'private, no-store');
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
     return res.status(405).json({ ok: false, error: 'Method not allowed.' });
@@ -20,17 +21,18 @@ export default async function handler(req, res) {
 
   try {
     await connectDB();
-    const [total, bySourceAgg, byStatusAgg] = await Promise.all([
-      Lead.countDocuments(),
-      Lead.aggregate([{ $group: { _id: '$source', count: { $sum: 1 } } }]),
-      Lead.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
+    const groups = await Lead.aggregate([
+      { $group: { _id: { source: '$source', status: '$status' }, count: { $sum: 1 } } },
     ]);
-
+    let total = 0;
     const bySource = { booking: 0, contact: 0, other: 0 };
-    bySourceAgg.forEach(r => { if (r._id in bySource) bySource[r._id] = r.count; });
-
     const byStatus = { new: 0, contacted: 0, booked: 0, closed: 0 };
-    byStatusAgg.forEach(r => { if (r._id in byStatus) byStatus[r._id] = r.count; else byStatus.new += r.count; });
+    for (const { _id, count } of groups) {
+      total += count;
+      if (Object.hasOwn(bySource, _id.source)) bySource[_id.source] += count;
+      const status = Object.hasOwn(byStatus, _id.status) ? _id.status : 'new';
+      byStatus[status] += count;
+    }
 
     return res.json({ ok: true, total, bySource, byStatus });
   } catch (err) {

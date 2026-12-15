@@ -115,31 +115,25 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================================================
      3. ACTIVE NAVIGATION SCROLL SPY
      ========================================================================== */
-  const scrollSpy = () => {
-    const scrollPos = (window.scrollY || window.pageYOffset) + 120;
-
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
-
-        mobileNavLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
+  let activeSection;
+  let scrollFrame;
+  function scrollSpy() {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      const y = window.scrollY + 120;
+      let id;
+      for (const section of sections) {
+        const top = section.offsetTop;
+        if (y >= top && y < top + section.offsetHeight) id = section.id;
+      }
+      if (!id || id === activeSection) return;
+      activeSection = id;
+      for (const link of [...navLinks, ...mobileNavLinks]) {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
       }
     });
-  };
+  }
 
   window.addEventListener('scroll', scrollSpy, { passive: true });
 
@@ -572,20 +566,4 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.05 });
 
   observer.observe(footer);
-})();
-
-// Homepage hero background: crossfade through the slide images one by one.
-(function () {
-  var slides = document.querySelectorAll('.hero__bg-slide');
-  if (slides.length < 2) return;
-
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) return;
-
-  var current = 0;
-  setInterval(function () {
-    slides[current].classList.remove('is-active');
-    current = (current + 1) % slides.length;
-    slides[current].classList.add('is-active');
-  }, 5000);
 })();

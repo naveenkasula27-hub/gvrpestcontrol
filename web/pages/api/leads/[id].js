@@ -9,6 +9,7 @@ const VALID_STATUSES = new Set(['new', 'contacted', 'booked', 'closed']);
  *          Requires header x-admin-key: <ADMIN_API_KEY>
  */
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'private, no-store');
   if (req.method !== 'PATCH') {
     res.setHeader('Allow', 'PATCH');
     return res.status(405).json({ ok: false, error: 'Method not allowed.' });
