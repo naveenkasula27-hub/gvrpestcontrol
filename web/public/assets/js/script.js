@@ -412,6 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Stats Count-Up Animation (rating, years, customers, % served) ---
   const countEls = document.querySelectorAll('.stat-item__number[data-count-to]');
   if (countEls.length) {
+    const indianNumber = new Intl.NumberFormat('en-IN');
     const animateCount = (el) => {
       const target = parseFloat(el.dataset.countTo);
       const decimals = parseInt(el.dataset.decimals || '0', 10);
@@ -421,14 +422,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const formatNumber = (n) => {
         const fixed = n.toFixed(decimals);
         const parts = fixed.split('.');
-        parts[0] = parseInt(parts[0], 10).toLocaleString('en-IN');
+        parts[0] = indianNumber.format(parseInt(parts[0], 10));
         return parts.join('.');
       };
 
       const step = (now) => {
         const progress = Math.min((now - startTime) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = formatNumber(target * eased);
+        const nextText = formatNumber(target * eased);
+        if (el.textContent !== nextText) el.textContent = nextText;
         if (progress < 1) {
           requestAnimationFrame(step);
         } else {

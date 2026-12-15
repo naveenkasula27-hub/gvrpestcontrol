@@ -202,11 +202,11 @@ const CLEANING_SERVICES = [
     short: 'Descaling, mould and soap-scum removal for tiles, fittings and drains, finished with a sanitising wipe-down.' },
   { slug: 'sofa-carpet-mattress-cleaning', name: 'Sofa, Carpet & Mattress Cleaning', icon: '🛋️', category: 'Residential', img: 'sofa-carpet-cleaning.webp',
     short: 'Vacuum, shampoo and extraction cleaning for upholstery, carpets and mattresses — lifts dust mites, stains and odour.' },
-  { slug: 'water-tank-cleaning', name: 'Water Tank Cleaning', icon: '💧', category: 'Residential',
+  { slug: 'water-tank-cleaning', img: 'water-tank-cleaning.webp', name: 'Water Tank Cleaning', icon: '💧', category: 'Residential',
     short: 'Draining, scrubbing and sanitising of overhead and underground tanks to clear sediment and keep stored water safer.' },
   { slug: 'move-in-move-out-cleaning', name: 'Move-In / Move-Out Cleaning', icon: '📦', category: 'Residential', img: 'move-in-move-out-cleaning.webp',
     short: 'A full top-to-bottom clean before you move in, or a handover-ready clean before you move out.' },
-  { slug: 'post-construction-cleaning', name: 'Post-Construction Cleaning', icon: '🧱', category: 'Residential',
+  { slug: 'post-construction-cleaning', img: 'post-construction-cleaning.webp', name: 'Post-Construction Cleaning', icon: '🧱', category: 'Residential',
     short: 'Clears cement film, paint spots, dust and debris left behind after renovation or a new build, before first use.' },
   { slug: 'sump-and-balcony-cleaning', name: 'Sump & Balcony Cleaning', icon: '🪟', category: 'Residential', img: 'balcony-window-cleaning.webp',
     short: 'Exterior-facing clean for balconies, grilles, windows and sump areas that regular housekeeping tends to skip.' },
@@ -375,7 +375,8 @@ function head({ title, description, canonical, rel }) {
   <meta name="author" content="GVR Pest Control">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.gvrpestcontrol.com/${canonical}">
-${canonical === '' ? `  <link rel="preload" as="image" href="${rel}assets/images/optimized/banner.webp" fetchpriority="high">\n` : ''}
+${canonical === '' ? `  <link rel="preload" as="image" media="(max-width: 480px)" type="image/avif" href="${rel}assets/images/optimized/hero-mobile.avif" fetchpriority="high">
+  <link rel="preload" as="image" media="(width > 480px)" href="${rel}assets/images/optimized/banner.webp" fetchpriority="high">\n` : ''}
   <link rel="icon" type="image/png" href="${rel}assets/images/optimized/logo.png">
   <link rel="apple-touch-icon" href="${rel}assets/images/optimized/logo.png">
 
@@ -641,7 +642,7 @@ const sectorsStripSection = `
 const homeBody = `
     <section class="hero hero--bg-banner" id="home">
       <div class="hero__bg-slides" aria-hidden="true">
-        <div class="hero__bg-slide is-active" style="background-image:url('assets/images/optimized/banner.webp')"></div>
+        <div class="hero__bg-slide is-active hero__bg-first"></div>
         <div class="hero__bg-slide" data-slide="assets/images/optimized/banner-2.webp"></div>
         <div class="hero__bg-slide" data-slide="assets/images/optimized/banner-3.webp"></div>
       </div>

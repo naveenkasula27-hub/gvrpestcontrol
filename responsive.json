@@ -19,9 +19,43 @@
     "width": 640,
     "files": []
   },
+  "cleaning/post-construction-cleaning.webp": {
+    "width": 960,
+    "files": [
+      [
+        "assets/responsive/cleaning/post-construction-cleaning-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/cleaning/post-construction-cleaning-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/cleaning/post-construction-cleaning-640.webp",
+        640
+      ]
+    ]
+  },
   "cleaning/sofa-carpet-cleaning.webp": {
     "width": 640,
     "files": []
+  },
+  "cleaning/water-tank-cleaning.webp": {
+    "width": 960,
+    "files": [
+      [
+        "assets/responsive/cleaning/water-tank-cleaning-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/cleaning/water-tank-cleaning-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/cleaning/water-tank-cleaning-640.webp",
+        640
+      ]
+    ]
   },
   "founder-portrait.webp": {
     "width": 700,

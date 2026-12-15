@@ -21,7 +21,8 @@
   <meta name="author" content="GVR Pest Control">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.gvrpestcontrol.com/">
-  <link rel="preload" as="image" href="assets/images/optimized/banner.webp" fetchpriority="high">
+  <link rel="preload" as="image" media="(max-width: 480px)" type="image/avif" href="assets/images/optimized/hero-mobile.avif" fetchpriority="high">
+  <link rel="preload" as="image" media="(width > 480px)" href="assets/images/optimized/banner.webp" fetchpriority="high">
 
   <link rel="icon" type="image/png" href="assets/images/optimized/logo.png">
   <link rel="apple-touch-icon" href="assets/images/optimized/logo.png">
@@ -51,7 +52,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="assets/dist/site-bf4cf88629aaf965.css">
+  <link rel="stylesheet" href="assets/dist/site-666fa1bb4396aa5b.css">
 
 
   <script type="application/ld+json">
@@ -153,7 +154,7 @@
   <main>
     <section class="hero hero--bg-banner" id="home">
       <div class="hero__bg-slides" aria-hidden="true">
-        <div class="hero__bg-slide is-active" style="background-image:url('assets/images/optimized/banner.webp')"></div>
+        <div class="hero__bg-slide is-active hero__bg-first"></div>
         <div class="hero__bg-slide" data-slide="assets/images/optimized/banner-2.webp"></div>
         <div class="hero__bg-slide" data-slide="assets/images/optimized/banner-3.webp"></div>
       </div>
@@ -480,7 +481,7 @@
           </article>
           <article class="service-card" data-service="Water Tank Cleaning">
             <div class="service-card__media">
-              <div class="service-card__img icon-placeholder" role="img" aria-label="Water Tank Cleaning"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">💧</span></span></div>
+              <img srcset="assets/responsive/cleaning/water-tank-cleaning-400.webp 400w, assets/responsive/cleaning/water-tank-cleaning-512.webp 512w, assets/responsive/cleaning/water-tank-cleaning-640.webp 640w, assets/images/optimized/cleaning/water-tank-cleaning.webp 960w" sizes="(max-width: 640px) max(360px, 94vw), (max-width: 1024px) max(400px, 48vw), 400px" src="assets/images/optimized/cleaning/water-tank-cleaning.webp" alt="Water Tank Cleaning in Hyderabad" class="service-card__img" loading="lazy" width="640" height="480">
               <span class="service-card__number">RES</span>
             </div>
             <div class="service-card__body">
@@ -502,7 +503,7 @@
           </article>
           <article class="service-card" data-service="Post-Construction Cleaning">
             <div class="service-card__media">
-              <div class="service-card__img icon-placeholder" role="img" aria-label="Post-Construction Cleaning"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">🧱</span></span></div>
+              <img srcset="assets/responsive/cleaning/post-construction-cleaning-400.webp 400w, assets/responsive/cleaning/post-construction-cleaning-512.webp 512w, assets/responsive/cleaning/post-construction-cleaning-640.webp 640w, assets/images/optimized/cleaning/post-construction-cleaning.webp 960w" sizes="(max-width: 640px) max(360px, 94vw), (max-width: 1024px) max(400px, 48vw), 400px" src="assets/images/optimized/cleaning/post-construction-cleaning.webp" alt="Post-Construction Cleaning in Hyderabad" class="service-card__img" loading="lazy" width="640" height="480">
               <span class="service-card__number">RES</span>
             </div>
             <div class="service-card__body">
@@ -936,6 +937,6 @@
     </div>
   </div>
 
-  <script defer src="assets/dist/site-976429cb0d0f1216.js"></script><script defer src="assets/dist/slides-57f924c5ed282159.js"></script>
+  <script defer src="assets/dist/site-ab4932b11421dda9.js"></script><script defer src="assets/dist/slides-57f924c5ed282159.js"></script>
 </body>
 </html>

@@ -866,8 +866,15 @@ body.menu-open .back-to-top {
   overflow: hidden;
 }
 
-.hero--bg-banner {
+.hero--bg-banner, .hero__bg-first {
   background-image: url('../images/optimized/banner.webp');
+}
+@media (max-width: 480px) {
+  .hero--bg-banner, .hero__bg-first {
+    background-image: image-set(url('../images/optimized/hero-mobile.avif') type('image/avif'), url('../images/optimized/banner.webp') type('image/webp'));
+  }
+}
+.hero--bg-banner {
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -3280,4 +3287,20 @@ body.menu-open .back-to-top {
   .final-cta__buttons .btn {
     width: 100%;
   }
+}
+
+/* Skip below-fold rendering on phones. Remember the real height after first layout. */
+@media (max-width: 480px) {
+  #home ~ .section, #cleaning-process, #cleaning-pricing, #cleaning-faq {
+    content-visibility: auto;
+    contain-intrinsic-height: auto var(--estimated-height, 820px);
+  }
+  #services { --estimated-height: 3700px; }
+  #signs { --estimated-height: 910px; }
+  #pest-showcase { --estimated-height: 1280px; }
+  #deep-cleaning { --estimated-height: 3950px; }
+  #cleaning-problems, #cleaning-process { --estimated-height: 1120px; }
+  #guarantee, #cleaning-faq { --estimated-height: 680px; }
+  #pricing-teaser, #cleaning-pricing { --estimated-height: 2090px; }
+  #testimonials { --estimated-height: 445px; }
 }
