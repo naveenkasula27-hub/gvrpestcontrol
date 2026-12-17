@@ -494,7 +494,7 @@ function sectionTag(label, light) {
   return `<div class="section-tag${light ? ' section-tag--light' : ''}">${label}</div>`;
 }
 
-function footerAndChrome(rel) {
+function footerAndChrome(rel, activeHref) {
   return `
   </main>
 
@@ -552,7 +552,8 @@ function footerAndChrome(rel) {
       </div>
 
       <div class="footer__bottom">
-        <p class="footer__copyright">&copy; 2026 GVR Pest Control. All Rights Reserved.</p>
+        <p class="footer__copyright">&copy; 2026 GVR Pest Control. All Rights Reserved.</p>${activeHref === 'index.html' ? `
+        <p>Website by <a href="https://www.unitywebworks.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">UnityWebWorks</a></p>` : ''}
         <div class="footer__legal">
           <a href="${rel}privacy.html">Privacy Policy</a>
           <span class="divider">|</span>
@@ -611,7 +612,7 @@ function footerAndChrome(rel) {
 }
 
 function page(rel, activeHref, { title, description, canonical, body }) {
-  return head({ title, description, canonical, rel }) + headerChrome(rel, activeHref) + body + footerAndChrome(rel);
+  return head({ title, description, canonical, rel }) + headerChrome(rel, activeHref) + body + footerAndChrome(rel, activeHref);
 }
 
 const render = require('./delivery')(OUT);
@@ -652,12 +653,11 @@ const homeBody = `
       <div class="hero__pattern" aria-hidden="true"></div>
       <div class="container hero__inner hero__inner--centered">
         <div class="hero__content hero__content--centered text-center">
-          <div class="hero__badge hero__badge--dark"><span class="hero__badge-dot"></span><span>PEST CONTROL &amp; DEEP CLEANING SERVICES IN HYDERABAD</span></div>
-          <h1 class="hero__headline hero__headline--light">Professional Pest Control &amp; Deep Cleaning in <span class="highlight-gold">Hyderabad</span></h1>
-          <p class="hero__copy hero__copy--light">Protect and clean your home, office or business under one roof — book a free inspection or a deep cleaning visit and get a clear plan before any work starts.</p>
+          <div class="hero__badge hero__badge--dark"><span class="hero__badge-dot"></span><span>PEST CONTROL SERVICES IN HYDERABAD</span></div>
+          <h1 class="hero__headline hero__headline--light">Professional Pest Control Services in <span class="highlight-gold">Hyderabad</span></h1>
+          <p class="hero__copy hero__copy--light">Protect your home, office or business from cockroaches, termites, bed bugs and rodents — book a free inspection and get a clear plan before any work starts.</p>
           <div class="hero__actions hero__actions--centered">
-            <a href="booking.html" class="btn btn--gold btn--lg">${ICONS.shield}<span>Book Pest Inspection</span></a>
-            <a href="cleaning-services.html#book" class="btn btn--secondary-outline btn--lg">${ICONS.sparkle}<span>Book Deep Cleaning</span></a>
+            <a href="booking.html" class="btn btn--gold btn--lg">${ICONS.shield}<span>Book Free Inspection</span></a>
           </div>
           <div class="hero__trust-badges hero__trust-badges--centered">
             <div class="trust-badge trust-badge--light"><span class="trust-badge__icon trust-badge__icon--gold">✓</span><span>Free Inspection</span></div>
@@ -679,8 +679,8 @@ const homeBody = `
           <p class="section-subtitle">Practical, warranty-backed pest-control solutions for homes, workplaces and commercial properties.</p>
         </div>
         <div class="services-grid">
-          ${SERVICES.slice(0, 8).map(s => `
-          <article class="service-card" data-service="${s.name}">
+          ${SERVICES.map((s, i) => `
+          <article class="service-card" data-service="${s.name}"${i >= 8 ? ' data-more-service style="display:none"' : ''}>
             <div class="service-card__media">
               ${serviceMedia(s, '', 'service-card__img', 400, 220)}
               <span class="service-card__number">${s.n}</span>
@@ -692,7 +692,16 @@ const homeBody = `
             </div>
           </article>`).join('')}
         </div>
-        <div class="section-footer-cta text-center" style="margin-top:2.5rem;"><a href="services.html" class="btn btn--primary"><span>View All ${SERVICES.length} Services</span>${ICONS.arrow}</a></div>
+        <div class="section-footer-cta text-center" style="margin-top:2.5rem;"><a href="services.html" class="btn btn--primary" id="moreServicesBtn"><span>View ${SERVICES.length - 8} More Services</span>${ICONS.arrow}</a></div>
+        <script>
+          document.getElementById('moreServicesBtn').addEventListener('click', function (e) {
+            e.preventDefault();
+            var cards = document.querySelectorAll('[data-more-service]');
+            cards.forEach(function (card) { card.style.display = ''; });
+            this.parentNode.style.display = 'none';
+            cards[0].querySelector('a').focus({ preventScroll: true });
+          });
+        </script>
       </div>
     </section>
 
@@ -741,51 +750,6 @@ const homeBody = `
             <span class="pest-showcase__name">${s.name}</span>
           </a>`).join('')}
         </div>
-      </div>
-    </section>
-
-    <section class="section services-section" id="deep-cleaning" aria-label="Deep Cleaning Services">
-      <div class="container">
-        <div class="section-header text-center">
-          ${sectionTag('Residential &amp; Commercial Deep Cleaning')}
-          <h2 class="section-title">Deep Cleaning Services</h2>
-          <p class="section-subtitle">The same GVR team, for a second job your home or business needs — a thorough clean that routine housekeeping doesn't reach.</p>
-        </div>
-        <div class="services-grid">
-          ${CLEANING_SERVICES.slice(0, 8).map(s => `
-          <article class="service-card" data-service="${s.name}">
-            <div class="service-card__media">
-              ${s.img ? `<img src="assets/images/optimized/cleaning/${s.img}" alt="${s.name} in Hyderabad" class="service-card__img" loading="lazy" width="640" height="480">` : `<div class="service-card__img icon-placeholder" role="img" aria-label="${s.name}"><span class="icon-placeholder__badge"><span class="icon-placeholder__emoji">${s.icon}</span></span></div>`}
-              <span class="service-card__number">${s.category === 'Commercial' ? 'OFC' : 'RES'}</span>
-            </div>
-            <div class="service-card__body">
-              <h3 class="service-card__title">${s.name}</h3>
-              <p class="service-card__desc">${s.short}</p>
-              <div class="service-card__action"><a href="cleaning-services.html#${s.slug}" class="service-card__link" aria-label="Learn more about ${s.name}"><span>Learn More</span>${ICONS.arrow}</a></div>
-            </div>
-          </article>`).join('')}
-        </div>
-        <div class="section-footer-cta text-center" style="margin-top:2.5rem;"><a href="cleaning-services.html" class="btn btn--primary">${ICONS.sparkle}<span>View All ${CLEANING_SERVICES.length} Cleaning Services</span>${ICONS.arrow}</a></div>
-      </div>
-    </section>
-
-    <section class="section signs-section" id="cleaning-problems" aria-label="Common Cleaning Problems">
-      <div class="container">
-        <div class="section-header text-center">
-          ${sectionTag('Problems We Fix')}
-          <h2 class="section-title">When It's Time for a Deep Clean</h2>
-          <p class="section-subtitle">If any of these sound familiar, routine housekeeping has reached its limit.</p>
-        </div>
-        <div class="signs-grid">
-          ${CLEANING_PROBLEMS.map(s => `
-          <article class="sign-card">
-            <div class="sign-card__icon">${s.icon}</div>
-            <div class="sign-card__code">${s.code}</div>
-            <h3 class="sign-card__name">${s.name}</h3>
-            <p class="sign-card__desc">${s.sign}</p>
-          </article>`).join('')}
-        </div>
-        <div class="section-footer-cta text-center" style="margin-top:2rem;"><a href="${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to book a deep cleaning service.')}" class="btn btn--secondary-outline" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>Ask About Deep Cleaning</span></a></div>
       </div>
     </section>
 
@@ -888,11 +852,11 @@ const homeBody = `
       <div class="container">
         <div class="section-header text-center">
           ${sectionTag('Got Questions?')}
-          <h2 class="section-title">Pest Control &amp; Deep Cleaning FAQs</h2>
-          <p class="section-subtitle">The questions we hear most, about both services.</p>
+          <h2 class="section-title">Pest Control FAQs</h2>
+          <p class="section-subtitle">The questions we hear most.</p>
         </div>
         <div class="faq-accordion" id="homeFaqAccordion">
-          ${[...FAQS.slice(0, 3), ...CLEANING_FAQS.slice(0, 3)].map(([q,a]) => `
+          ${FAQS.slice(0, 5).map(([q,a]) => `
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false"><span class="faq-question__text">${q}</span><span class="faq-question__icon" aria-hidden="true">+</span></button>
             <div class="faq-answer"><div class="faq-answer__inner"><p>${a}</p></div></div>
@@ -905,19 +869,18 @@ const homeBody = `
     <section class="final-cta" aria-label="Final Conversion Banner">
       <div class="container final-cta__inner">
         <div class="final-cta__content text-center">
-          <h2 class="final-cta__title">Don't Let Pest Problems — or a Dirty Home — Grow</h2>
-          <p class="final-cta__text">Book a free pest inspection or a deep cleaning visit with GVR today.</p>
+          <h2 class="final-cta__title">Don't Let Pest Problems Grow</h2>
+          <p class="final-cta__text">Book a free pest inspection with GVR today.</p>
           <div class="final-cta__buttons">
-            <a href="booking.html" class="btn btn--gold btn--lg"><span>Book Pest Inspection</span></a>
-            <a href="cleaning-services.html#book" class="btn btn--secondary-outline btn--lg">${ICONS.sparkle}<span>Book Deep Cleaning</span></a>
+            <a href="booking.html" class="btn btn--gold btn--lg"><span>Book Free Inspection</span></a>
           </div>
         </div>
       </div>
     </section>
 `;
 writeFile('index.html', page('', 'index.html', {
-  title: 'GVR Pest Control & Deep Cleaning | Hyderabad',
-  description: 'GVR Pest Control provides professional pest control and deep cleaning services in Hyderabad for homes, offices and commercial properties. Book a free inspection or a deep clean today.',
+  title: 'Pest Control Services in Hyderabad | GVR Pest Control',
+  description: 'GVR Pest Control provides professional cockroach, termite, bed bug, mosquito and rodent control in Hyderabad for homes, offices and commercial properties. Book a free inspection today.',
   canonical: '', body: homeBody
 }));
 
