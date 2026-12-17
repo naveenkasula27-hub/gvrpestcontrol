@@ -414,7 +414,10 @@ ${canonical === '' ? `  <link rel="preload" as="image" media="(max-width: 480px)
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": "https://www.gvrpestcontrol.com/#business",
     "name": "GVR Pest Control",
+    "description": "Professional pest control services for homes, offices and commercial properties in Hyderabad.",
+    "logo": "https://www.gvrpestcontrol.com/assets/images/optimized/logo.png",
     "image": "https://www.gvrpestcontrol.com/assets/images/optimized/banner.webp",
     "url": "https://www.gvrpestcontrol.com/",
     "telephone": "${PHONE_TEL}",
@@ -611,8 +614,16 @@ function footerAndChrome(rel, activeHref) {
 </html>`;
 }
 
+function jsonLd(data) {
+  return `
+    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>
+`;
+}
+
 function page(rel, activeHref, { title, description, canonical, body }) {
-  return head({ title, description, canonical, rel }) + headerChrome(rel, activeHref) + body + footerAndChrome(rel, activeHref);
+  const html = head({ title, description, canonical, rel }) + headerChrome(rel, activeHref) + body + footerAndChrome(rel, activeHref);
+  // The homepage canonical is "/", so internal links must not point at /index.html.
+  return html.replace(/href="(?:\.\.\/)?index\.html"/g, 'href="/"');
 }
 
 const render = require('./delivery')(OUT);
@@ -880,7 +891,7 @@ const homeBody = `
 `;
 writeFile('index.html', page('', 'index.html', {
   title: 'Pest Control Services in Hyderabad | GVR Pest Control',
-  description: 'GVR Pest Control provides professional cockroach, termite, bed bug, mosquito and rodent control in Hyderabad for homes, offices and commercial properties. Book a free inspection today.',
+  description: 'Professional cockroach, termite, bed bug, mosquito and rodent control in Hyderabad for homes and businesses. Book a free inspection today.',
   canonical: '', body: homeBody
 }));
 
@@ -985,7 +996,12 @@ const servicesBody = `
 writeFile('services.html', page('', 'services.html', {
   title: 'Pest Control Services in Hyderabad | GVR Pest Control',
   description: 'Cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control (AMC) services for homes and businesses in Hyderabad.',
-  canonical: 'services.html', body: servicesBody
+  canonical: 'services.html', body: servicesBody + jsonLd({
+    '@type': 'ItemList', name: 'Pest Control Services in Hyderabad',
+    itemListElement: SERVICES.map((s, i) => ({
+      '@type': 'ListItem', position: i + 1, name: s.name, url: `https://www.gvrpestcontrol.com/services/${s.slug}.html`
+    }))
+  })
 }));
 
 // ---------------- DEEP CLEANING HUB ----------------
@@ -1167,7 +1183,7 @@ const cleaningBody = `
 `;
 writeFile('cleaning-services.html', page('', 'cleaning-services.html', {
   title: 'Deep Cleaning Services in Hyderabad | GVR Pest Control',
-  description: 'Residential and commercial deep cleaning in Hyderabad — full home, kitchen, bathroom, sofa/carpet/mattress, water tank and office cleaning. Transparent pricing, free site assessment.',
+  description: 'Home and office deep cleaning in Hyderabad — kitchen, bathroom, sofa, carpet, mattress and water tank cleaning. Clear pricing, free site assessment.',
   canonical: 'cleaning-services.html', body: cleaningBody
 }));
 
@@ -1202,7 +1218,7 @@ SERVICES.forEach((s, idx) => {
     </section>`;
   writeFile(`services/${s.slug}.html`, page('../', `services/${s.slug}.html`, {
     title: `${s.name} in Hyderabad | GVR Pest Control`,
-    description: `${s.short} Starting ₹${s.priceFrom} ${s.priceUnit}. Call ${PHONE_DISPLAY} for ${s.name.toLowerCase()} in Hyderabad.`,
+    description: `${s.name} in Hyderabad from ₹${s.priceFrom} ${s.priceUnit}. ${s.short}`,
     canonical: `services/${s.slug}.html`, body
   }));
 });
@@ -1353,7 +1369,7 @@ const branchesBody = `
 `;
 writeFile('branches.html', page('', 'branches.html', {
   title: 'Our Branches | GVR Pest Control Hyderabad',
-  description: 'GVR Pest Control branch locations in Hyderabad, Telangana.',
+  description: 'Find GVR Pest Control branch locations in Hyderabad, Telangana. See addresses and directions, or call 91545 66701 to book a free inspection.',
   canonical: 'branches.html', body: branchesBody
 }));
 
@@ -1427,7 +1443,13 @@ const faqBody = `
 writeFile('faq.html', page('', 'faq.html', {
   title: 'FAQs | GVR Pest Control & Deep Cleaning Hyderabad',
   description: 'Frequently asked questions about GVR Pest Control and deep cleaning services, free inspections, booking and Hyderabad coverage areas.',
-  canonical: 'faq.html', body: faqBody
+  canonical: 'faq.html', body: faqBody + jsonLd({
+    '@type': 'FAQPage',
+    mainEntity: [...FAQS, ...CLEANING_FAQS].map(([q, a]) => ({
+      '@type': 'Question', name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') }
+    }))
+  })
 }));
 
 // ---------------- CONTACT (with map embed) ----------------
@@ -1555,7 +1577,7 @@ const galleryBody = `
 `;
 writeFile('gallery.html', page('', 'gallery.html', {
   title: 'Treatment Gallery | GVR Pest Control Hyderabad',
-  description: 'Photos of cockroach, termite, bed bug, mosquito, rodent, ant, wood borer, lizard, spider, silverfish, fly and snake-repellent treatments carried out by GVR Pest Control across Hyderabad.',
+  description: 'Photos of cockroach, termite, bed bug, mosquito, rodent and other pest treatments carried out by GVR Pest Control across Hyderabad.',
   canonical: 'gallery.html', body: galleryBody
 }));
 
@@ -1593,7 +1615,7 @@ const productsBody = `
 `;
 writeFile('products.html', page('', 'products.html', {
   title: 'Products We Use | GVR Pest Control Hyderabad',
-  description: 'The categories of pest control products and equipment GVR Pest Control uses for cockroach, termite, rodent, mosquito, bed bug, ant, wood borer, lizard, fly and general pest treatments in Hyderabad.',
+  description: 'Pest control products and equipment GVR Pest Control uses for cockroach, termite, rodent, mosquito and bed bug treatments in Hyderabad.',
   canonical: 'products.html', body: productsBody
 }));
 
@@ -1622,7 +1644,7 @@ const privacyBody = `
 `;
 writeFile('privacy.html', page('', 'privacy.html', {
   title: 'Privacy Policy | GVR Pest Control',
-  description: 'Privacy policy for GVR Pest Control, Hyderabad.',
+  description: 'Privacy policy for GVR Pest Control, Hyderabad. Read how we handle the details you share through our website, booking form, phone calls and WhatsApp.',
   canonical: 'privacy.html', body: privacyBody
 }));
 
@@ -1648,7 +1670,7 @@ const termsBody = `
 `;
 writeFile('terms.html', page('', 'terms.html', {
   title: 'Terms & Conditions | GVR Pest Control',
-  description: 'Terms and conditions for GVR Pest Control services, Hyderabad.',
+  description: 'Terms and conditions for GVR Pest Control services in Hyderabad. Please read them before you book a pest control or deep cleaning service with us.',
   canonical: 'terms.html', body: termsBody
 }));
 
