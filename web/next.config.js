@@ -13,6 +13,15 @@ const nextConfig = {
   // itself, which Next reserves for its own router and does not
   // automatically map to public/index.html. This rewrite restores
   // that one mapping so the homepage loads at "/".
+  // Addresses from the old website that Google still has on file.
+  async redirects() {
+    return [
+      { source: '/about', destination: '/about.html', permanent: true },
+      { source: '/services', destination: '/services.html', permanent: true },
+      { source: '/contact', destination: '/contact.html', permanent: true },
+      { source: '/deep-home-cleaning-service', destination: '/cleaning-services.html', permanent: true },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [{ source: '/', destination: '/index.html' }],
