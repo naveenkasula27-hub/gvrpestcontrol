@@ -341,6 +341,23 @@
       ]
     ]
   },
+  "services/termite-control-direct.webp": {
+    "width": 960,
+    "files": [
+      [
+        "assets/responsive/services/termite-control-direct-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/termite-control-direct-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/termite-control-direct-640.webp",
+        640
+      ]
+    ]
+  },
   "services/termite-control-visit.webp": {
     "width": 768,
     "files": [

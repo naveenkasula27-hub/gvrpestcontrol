@@ -796,3 +796,8 @@ html.js-anim .anim-ready.in-view {
 .service-card__img.treatment-photo { object-position: center 9%; }
 .treatment-photo + .service-card__number { top: auto; bottom: 12px; }
 .about__img.treatment-photo { height: auto; aspect-ratio: 4 / 3; }
+
+/* Published BHK rates share one readable layout on cards and service pages. */
+.bhk-price-list { list-style:none; padding:0; margin:1rem 0 1.5rem; border-top:1px solid rgba(0,0,0,.1); }
+.bhk-price-list li { display:flex; justify-content:space-between; gap:1rem; padding:.55rem .1rem; border-bottom:1px solid rgba(0,0,0,.1); }
+.bhk-price-list strong { white-space:nowrap; color:var(--color-secondary); }

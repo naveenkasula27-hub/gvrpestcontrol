@@ -42,85 +42,85 @@ const SERVICES = [
     alt: 'Cockroach Control Service in Hyderabad',
     detail: 'Cockroaches spread fast in kitchens, drains and storage areas once they find a food or water source. Our technicians inspect the affected areas, identify entry points and nesting zones, and apply a targeted gel-bait and spray treatment that is safe for use around homes, restaurants and offices.',
     points: ['Odourless gel-bait treatment', 'Safe for kitchens and food-prep zones', 'Crack-and-crevice residual spray', 'Follow-up visit on request'],
-    priceFrom: 1299, priceUnit: 'per visit (1–2 BHK)' },
-  { n: '02', slug: 'termite-control', name: 'Termite Control', img: 'termite-control-visit.webp',
+    priceFrom: 1200, priceUnit: '1 BHK', prices: [1200, 1500, 1800, 2100] },
+  { n: '02', slug: 'termite-control', name: 'Termite Control', img: 'termite-control-direct.webp',
     short: 'Pre- and post-construction anti-termite treatment with warranty.',
     alt: 'Termite Control Service in Hyderabad',
     detail: 'Termites cause structural damage long before it becomes visible, attacking wooden furniture, door frames, false ceilings and foundations. We run a soil and wood-structure inspection, then apply anti-termite treatment around the property perimeter and affected structures.',
     points: ['Pre- and post-construction treatment', 'Soil and wood-structure inspection', 'Perimeter barrier treatment', 'Written warranty with free re-treatment'],
-    priceFrom: 2499, priceUnit: 'per treatment (up to 1000 sq ft)' },
+    priceFrom: 2500, priceUnit: '1 BHK', prices: [2500, 3500, 4500, 5500] },
   { n: '03', slug: 'bed-bug-control', name: 'Bed Bug Control', img: 'bed-bug-control-visit.webp',
     short: 'Targeted treatment for mattresses, furniture and bedroom fittings.',
     alt: 'Bed Bug Control Service in Hyderabad',
     detail: 'Bed bugs hide in mattress seams, bed frames, sofas and cracks in furniture. We treat mattresses, furniture joints and skirting areas with a targeted residual spray, and advise on simple prep steps that make the treatment more effective.',
     points: ['Mattress, bed frame and sofa treatment', 'Residual spray for hiding spots', 'Child- and pet-safe formulations', 'Follow-up visit for severe cases'],
-    priceFrom: 1999, priceUnit: 'per room' },
+    priceFrom: 1500, priceUnit: '1 BHK', prices: [1500, 1800, 2100, 2400] },
   { n: '04', slug: 'mosquito-control', name: 'Mosquito Control', img: 'mosquito-control-treatment.webp', galleryImg: 'mosquito-control-visit.webp',
     short: 'Fogging and larvicide treatment for homes, offices and open compound areas.',
     alt: 'Mosquito Control Service in Hyderabad',
     detail: 'Mosquito activity usually comes from nearby stagnant water, drains or overgrown garden areas. We combine fogging and residual spraying around breeding and resting spots to bring down mosquito density indoors and in open compound areas.',
     points: ['Fogging and residual spray combination', 'Covers gardens, drains and compound walls', 'Suited for homes, offices and events', 'Recommended monthly for societies'],
-    priceFrom: 1499, priceUnit: 'per visit' },
+    priceFrom: 1500, priceUnit: '1 BHK', prices: [1500, 2000, 2500, 3000] },
   { n: '05', slug: 'rodent-control', name: 'Rodent Control', img: 'rodent-control-treatment.webp', galleryImg: 'rodent-control-visit.webp',
     short: 'Bait stations, trapping and entry-point sealing for homes and warehouses.',
     alt: 'Rodent Control Service in Hyderabad',
     detail: 'Rats and mice contaminate stored food, chew through wiring and spread quickly through kitchens and warehouses if left unchecked. We identify entry points and active runways, then place bait stations and traps suited to the property type.',
     points: ['Entry-point and runway identification', 'Tamper-proof bait stations', 'Safe placement for homes with kids/pets', 'Suited for kitchens, warehouses, offices'],
-    priceFrom: 1799, priceUnit: 'per visit' },
+    priceFrom: 1200, priceUnit: '1 BHK', prices: [1200, 1500, 1800, 2100] },
   { n: '06', slug: 'ant-control', name: 'Ant Control', img: 'ant-control-treatment.webp', galleryImg: 'ant-control-treatment-visit.webp',
     short: 'Colony-targeted bait treatment for kitchen, garden and perimeter ant trails.',
     alt: 'Ant Control Service in Hyderabad',
     detail: 'Surface spraying alone rarely solves an ant problem since it does not reach the colony. We use bait-based treatment that worker ants carry back to the nest, clearing the colony at the root instead of just the visible trail.',
     points: ['Colony-elimination bait treatment', 'Indoor and garden perimeter coverage', 'Safe around food-prep areas', 'Effective on common black and red ants'],
-    priceFrom: 999, priceUnit: 'per visit' },
+    priceFrom: 1000, priceUnit: '1 BHK', prices: [1000, 1200, 1400, 1600] },
   { n: '07', slug: 'wood-borer-control', name: 'Wood Borer Control', img: 'woodborer.webp',
     short: 'Bore-hole injection treatment for furniture, doors and wooden structures.',
     alt: 'Wood Borer Control Service in Hyderabad',
     detail: 'Wood-boring beetles tunnel through furniture and structural wood, leaving fine powder trails behind. We inject treatment directly into bore holes to kill larvae inside the wood and apply a surface coating to prevent re-infestation.',
     points: ['Direct bore-hole injection', 'Furniture and door-frame treatment', 'Preventive surface coating', 'Warranty on treated furniture'],
-    priceFrom: 1799, priceUnit: 'per room' },
-  { n: '08', slug: 'general-pest-control', name: 'General Pest Control (AMC)', img: 'general-pest-control-treatment.webp', galleryImg: 'general-pest-control-visit.webp', contain: false,
-    short: 'Year-round protection against common pests on a scheduled annual plan.',
-    alt: 'General Pest Control AMC in Hyderabad',
-    detail: 'Our Annual Maintenance Contract bundles cockroach, ant and general pest treatment into scheduled visits, so you never have to call in a one-off emergency. Good fit for routine upkeep or before moving into a new home or office.',
-    points: ['Scheduled quarterly visits', 'Covers cockroach, ant and general pests', 'Priority emergency call-outs for AMC customers', 'Single annual invoice'],
-    priceFrom: 3999, priceUnit: 'per year (1–2 BHK)' },
+    priceFrom: null, priceUnit: 'quoted after inspection' },
+  { n: '08', slug: 'general-pest-control', name: 'General Pest Control', img: 'general-pest-control-treatment.webp', galleryImg: 'general-pest-control-visit.webp', contain: false,
+    short: 'General pest treatment for common household pests, with pricing by home size.',
+    alt: 'General Pest Control in Hyderabad',
+    detail: 'Our technicians inspect the property and treat common household pest activity using a targeted plan. The service can be booked as a single visit for homes of different sizes. Ask our team about a separate annual maintenance plan if you need scheduled follow-up visits.',
+    points: ['Inspection and targeted treatment', 'Covers common household pest activity', 'Price based on 1–4 BHK home size', 'Advice for preventing recurrence'],
+    priceFrom: 1200, priceUnit: '1 BHK', prices: [1200, 1500, 1800, 2100] },
   { n: '09', slug: 'lizard-control', name: 'Lizard Control', icon: '🦎', img: 'lizard.webp',
     short: 'Entry-point sealing and repellent treatment to keep geckos and lizards out of living spaces.',
     alt: 'Lizard Control Service in Hyderabad',
     detail: 'Lizards enter through gaps around windows, pipes and ventilation, usually drawn in by the insects they feed on. We combine insect control (removing their food source) with repellent application and entry-point sealing to reduce lizard activity indoors.',
     points: ['Entry-point and gap sealing', 'Repellent spray for walls and corners', 'Paired with insect control for lasting results', 'Safe for homes with kids and pets'],
-    priceFrom: 999, priceUnit: 'per visit' },
+    priceFrom: 1000, priceUnit: '1 BHK', prices: [1000, 1200, 1400, 1600] },
   { n: '10', slug: 'spider-control', name: 'Spider Control', icon: '🕷️', img: 'spider.webp',
     short: 'Web removal and residual treatment for spiders in garages, storerooms and ceiling corners.',
     alt: 'Spider Control Service in Hyderabad',
     detail: 'Spiders build webs in undisturbed corners, garages, storerooms and false ceilings. We clear existing webs and egg sacs, then apply a residual treatment to commonly webbed areas to prevent regrowth.',
     points: ['Complete web and egg-sac removal', 'Residual treatment for ceilings and corners', 'Covers garages, storerooms and balconies', 'Follow-up visit for heavy infestations'],
-    priceFrom: 1199, priceUnit: 'per visit' },
+    priceFrom: null, priceUnit: 'quoted after inspection' },
   { n: '11', slug: 'silverfish-control', name: 'Silverfish Control', icon: '🐛', img: 'silverfish.webp',
     short: 'Targeted treatment for silverfish damaging books, wallpaper and stored documents.',
     alt: 'Silverfish Control Service in Hyderabad',
     detail: 'Silverfish thrive in damp, dark areas and feed on paper, book bindings, wallpaper paste and fabric. We treat storage areas, bookshelves and damp corners with a residual spray, and advise on moisture control to prevent recurrence.',
     points: ['Treats bookshelves, storage and damp corners', 'Protects documents, books and wallpaper', 'Moisture-control guidance included', 'Safe, low-odour application'],
-    priceFrom: 1099, priceUnit: 'per visit' },
+    priceFrom: null, priceUnit: 'quoted after inspection' },
   { n: '12', slug: 'fly-control', name: 'Fly Control', icon: '🪰', img: 'fly.webp',
     short: 'Fogging, UV trap placement and sanitation-based treatment for persistent fly problems.',
     alt: 'Fly Control Service in Hyderabad',
     detail: 'Flies breed quickly around kitchens, garbage areas and drains. We combine fogging, UV light trap placement and sanitation recommendations to bring down fly activity indoors and in outdoor dining or kitchen areas.',
     points: ['Fogging and residual treatment', 'UV light trap placement', 'Covers kitchens, drains and garbage areas', 'Suited for homes, restaurants and offices'],
-    priceFrom: 1399, priceUnit: 'per visit' },
+    priceFrom: null, priceUnit: 'quoted after inspection' },
   { n: '13', slug: 'snake-control', name: 'Snake Repellent Treatment', icon: '🐍', img: 'snake.webp',
     short: 'Perimeter repellent treatment and entry-point sealing to deter snakes — not capture or removal.',
     alt: 'Snake Repellent Treatment in Hyderabad',
     detail: 'We are not licensed wildlife handlers and do not capture or remove snakes. What we offer is preventive perimeter repellent treatment, rodent control (removing a key food source) and entry-point sealing around compounds and gardens to reduce the chance of snakes entering the property. For an active snake sighting, contact your local forest department or a licensed snake-rescue service immediately.',
     points: ['Perimeter repellent treatment', 'Rodent control to remove food source', 'Entry-point and gap sealing', 'Does not include snake capture or removal'],
-    priceFrom: 1999, priceUnit: 'per visit' },
+    priceFrom: null, priceUnit: 'quoted after inspection' },
   { n: '14', slug: 'anti-termite-piping', name: 'Anti-Termite Piping System', icon: '🧱', img: 'anti-termite-piping.webp',
     short: 'Reticulation piping installed during construction for long-term, re-treatable termite protection.',
     alt: 'Anti-Termite Piping System Installation in Hyderabad',
     detail: 'For new builds, a network of perforated pipes is laid into the foundation before flooring, connected to access points around the structure. This lets the soil barrier be topped up or re-treated for years without breaking the floor — a one-time investment that keeps termite protection renewable for the life of the building.',
     points: ['Installed before flooring during construction', 'Chemical barrier can be re-applied for years without digging', 'Covers the full foundation perimeter', 'Best suited for villas, gated communities and new commercial builds'],
-    priceFrom: 25, priceUnit: 'per sq.ft' },
+    priceFrom: null, priceUnit: 'quoted after inspection' },
 ];
 
 // Renders a service's photo, or — for services without a licensed photo yet
@@ -150,7 +150,7 @@ const PRODUCTS = [
   { category: 'Wood Borer', icon: '🪱', name: 'Injection & Surface Treatment', desc: 'Chemical injected into borer holes plus a surface coat to protect furniture, doors and wooden fittings.', relatedSlug: 'wood-borer-control' },
   { category: 'Lizard', icon: '🦎', name: 'Repellent Spray', desc: 'Repellent application for walls and corners, paired with entry-point sealing to reduce lizard activity.', relatedSlug: 'lizard-control' },
   { category: 'Fly', icon: '🪰', name: 'UV Light Trap', desc: 'UV trap installation for kitchens and dining areas, combined with residual spray and sanitation guidance.', relatedSlug: 'fly-control' },
-  { category: 'General Pest', icon: '🛡️', name: 'AMC Treatment Kit', desc: 'The combined set of products used across our quarterly General Pest Control (AMC) visits.', relatedSlug: 'general-pest-control' },
+  { category: 'General Pest', icon: '🛡️', name: 'General Pest Treatment Kit', desc: 'The combined products used for targeted general pest control visits. Scheduled maintenance is available separately.', relatedSlug: 'general-pest-control' },
 ];
 
 const SECTORS = [
@@ -183,16 +183,15 @@ const PROCESS = [
   { n: '05', t: 'Follow-Up & Warranty', d: 'Scheduled follow-up visits as per the service warranty.' },
 ];
 
-const PRICING = [
-  { name: 'Basic Visit', price: 999, unit: 'per visit', desc: 'Single-pest treatment for ants or lizards. Cockroach control starts at ₹1299.',
-    features: ['1 technician visit', '1 pest type covered', 'Follow-up on request', 'Up to 2 BHK'], highlight: false },
-  { name: 'Complete Home Shield', price: 3999, unit: 'per year', desc: 'Our most popular AMC — year-round protection, quarterly visits.',
-    features: ['4 quarterly visits', 'Cockroach, ant & general pests', 'Priority emergency call-out', 'Free re-visit between scheduled visits'], highlight: true, badge: 'Most Popular' },
-  { name: 'Termite Shield', price: 2499, unit: 'starting', desc: 'Full anti-termite treatment with written warranty.',
-    features: ['Chemical soil / drilling treatment', 'Written warranty', 'Free annual inspection', 'Bait-station option available'], highlight: false },
-  { name: 'Commercial / Custom', price: null, unit: 'custom quote', desc: 'For offices, restaurants, warehouses and multi-site contracts.',
-    features: ['Site-specific treatment plan', 'Flexible visit frequency', 'GST invoicing on request', 'Dedicated point of contact'], highlight: false },
-];
+const PRICING = SERVICES.filter(s => s.prices);
+const formatRupees = amount => `₹${amount.toLocaleString('en-IN')}`;
+const bhkPriceRows = s => `<ul class="bhk-price-list" aria-label="${s.name} prices by home size">${s.prices.map((amount, index) => `<li><span>${index + 1} BHK</span><strong>${formatRupees(amount)}</strong></li>`).join('')}</ul>`;
+const priceCard = s => `<div class="pricing-card">
+  <div class="pricing-card__name">${s.name}</div>
+  <div class="pricing-card__price">${formatRupees(s.prices[0])}<span> / 1 BHK</span></div>
+  ${bhkPriceRows(s)}
+  <a href="services/${s.slug}.html" class="btn btn--secondary-outline btn--full"><span>View Service</span></a>
+</div>`;
 
 // ---------------- Deep Cleaning (second service vertical, alongside pest control) ----------------
 const CLEANING_SERVICES = [
@@ -267,11 +266,11 @@ const LOCALITIES = ['Golconda Chowrastha','Banjara Hills','Jubilee Hills','Gachi
 const TELANGANA_TOWNS = ['Rangareddy','Medchal-Malkajgiri','Sangareddy','Medak','Siddipet','Vikarabad','Nalgonda','Suryapet','Yadadri Bhuvanagiri','Warangal','Hanumakonda','Jangaon','Mahabubabad','Bhadradri Kothagudem','Khammam','Mahabubnagar','Nagarkurnool','Wanaparthy','Jogulamba Gadwal','Narayanpet','Nirmal','Nizamabad','Jagtial','Peddapalli','Rajanna Sircilla','Kamareddy','Adilabad','Kumuram Bheem Asifabad','Mancherial','Jayashankar Bhupalapally','Mulugu','Karimnagar'];
 
 const FAQS = [
-  ['What pest control services does GVR Pest Control provide?', 'We provide cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control (AMC) services for homes and businesses across Hyderabad.'],
+  ['What pest control services does GVR Pest Control provide?', 'We provide cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control services for homes and businesses across Hyderabad.'],
   ['Do you offer a free inspection before treatment?', 'Yes. We inspect the property and share a clear treatment plan and quote before any work begins — there is no charge for the inspection visit.'],
   ['How soon can you send a technician?', 'For most areas inside Hyderabad we aim to schedule a visit within 24–48 hours. Mention if it is urgent when you call or WhatsApp us.'],
   ['Do you provide commercial pest control?', 'Yes — offices, restaurants, hospitals, schools, warehouses and other commercial sites, with scheduled or AMC-based plans.'],
-  ['Do you offer Annual Maintenance Contracts (AMC)?', 'Yes, our General Pest Control AMC covers scheduled quarterly visits under one annual plan.'],
+  ['Do you offer Annual Maintenance Contracts (AMC)?', 'Yes. Ask us for a separate scheduled maintenance quote. The BHK prices shown on this site are for a general pest control visit.'],
   [`How can I contact GVR Pest Control?`, `Call <a href="tel:${PHONE_TEL}" class="text-link">${PHONE_DISPLAY}</a> or use the booking form to request a free inspection.`],
   ['Do you serve areas across Hyderabad and Telangana?', 'Yes, we serve customers across Hyderabad, and travel to all 33 districts of Telangana on request for larger bookings. Contact our team to confirm availability for your exact location.'],
 ];
@@ -691,7 +690,7 @@ const homeBody = `
         </div>
         <div class="services-grid">
           ${SERVICES.map((s, i) => `
-          <article class="service-card" data-service="${s.name}"${i >= 8 ? ' data-more-service style="display:none"' : ''}>
+          <article class="service-card" data-service="${s.name}">
             <div class="service-card__media">
               ${serviceMedia(s, '', 'service-card__img', 400, 220)}
               <span class="service-card__number">${s.n}</span>
@@ -703,16 +702,6 @@ const homeBody = `
             </div>
           </article>`).join('')}
         </div>
-        <div class="section-footer-cta text-center" style="margin-top:2.5rem;"><a href="services.html" class="btn btn--primary" id="moreServicesBtn"><span>View ${SERVICES.length - 8} More Services</span>${ICONS.arrow}</a></div>
-        <script>
-          document.getElementById('moreServicesBtn').addEventListener('click', function (e) {
-            e.preventDefault();
-            var cards = document.querySelectorAll('[data-more-service]');
-            cards.forEach(function (card) { card.style.display = ''; });
-            this.parentNode.style.display = 'none';
-            cards[0].querySelector('a').focus({ preventScroll: true });
-          });
-        </script>
       </div>
     </section>
 
@@ -822,20 +811,12 @@ const homeBody = `
         <div class="section-header text-center">
           ${sectionTag('Transparent Pricing')}
           <h2 class="section-title">Simple, Upfront Pricing</h2>
-          <p class="section-subtitle">Indicative starting prices — final quote confirmed after free inspection.</p>
+          <p class="section-subtitle">Pest treatment prices by home size. Confirm the scope and final quote before booking.</p>
         </div>
         <div class="pricing-grid">
-          ${PRICING.map(p => `
-          <div class="pricing-card${p.highlight?' pricing-card--highlight':''}">
-            ${p.badge?`<span class="pricing-card__badge">${p.badge}</span>`:''}
-            <div class="pricing-card__name">${p.name}</div>
-            <div class="pricing-card__price">${p.price?`₹${p.price}`:'Custom'}<span> / ${p.unit}</span></div>
-            <p class="pricing-card__desc">${p.desc}</p>
-            <ul class="pricing-card__features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
-            <a href="${p.price?`${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to book the '+p.name+' plan.')}`:'contact.html'}" class="btn ${p.highlight?'btn--gold':'btn--secondary-outline'} btn--full" target="${p.price?'_blank':'_self'}" rel="noopener noreferrer"><span>${p.price?'Enquire on WhatsApp':'Get Custom Quote'}</span></a>
-          </div>`).join('')}
+          ${PRICING.map(priceCard).join('')}
         </div>
-        <p class="pricing-note">Prices shown are indicative starting rates and vary by property size and infestation level — confirmed in writing after the free inspection.</p>
+        <p class="pricing-note">Prices shown cover the listed home sizes. Treatment scope and any additional work are confirmed before booking.</p>
       </div>
     </section>
 
@@ -985,7 +966,7 @@ const servicesBody = `
             <div class="service-card__body">
               <h3 class="service-card__title">${s.name}</h3>
               <p class="service-card__desc">${s.short}</p>
-              <p style="font-weight:700;color:var(--color-secondary);margin-bottom:.6rem;">Starting ₹${s.priceFrom} <span style="font-weight:500;color:var(--color-muted-text);font-size:.8rem;">${s.priceUnit}</span></p>
+              <p style="font-weight:700;color:var(--color-secondary);margin-bottom:.6rem;">${s.prices ? `${formatRupees(s.priceFrom)} / 1 BHK` : 'Request a quote'}</p>
               <div class="service-card__action"><a href="services/${s.slug}.html" class="service-card__link"><span>View Details</span>${ICONS.arrow}</a></div>
             </div>
           </article>`).join('')}
@@ -995,7 +976,7 @@ const servicesBody = `
 `;
 writeFile('services.html', page('', 'services.html', {
   title: 'Pest Control Services in Hyderabad | GVR Pest Control',
-  description: 'Cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control (AMC) services for homes and businesses in Hyderabad.',
+  description: 'Cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control services for homes and businesses in Hyderabad.',
   canonical: 'services.html', body: servicesBody + jsonLd({
     '@type': 'ItemList', name: 'Pest Control Services in Hyderabad',
     itemListElement: SERVICES.map((s, i) => ({
@@ -1201,8 +1182,9 @@ SERVICES.forEach((s, idx) => {
             <h1 class="section-title">${s.name}</h1>
             <p class="section-desc about__lead">${s.short}</p>
             <p class="about__paragraph">${s.detail}</p>
-            <p style="font-family:var(--font-heading);font-weight:700;color:var(--color-secondary);font-size:1.2rem;">Starting ₹${s.priceFrom} <span style="font-weight:500;color:var(--color-muted-text);font-size:.85rem;">${s.priceUnit}</span></p>
-            <div class="about__benefits"><ul class="benefit-list">${s.points.map(p => `<li class="benefit-item"><span class="benefit-item__check">✓</span><span>${p}</span></li>`).join('')}</ul></div>
+            <p style="font-family:var(--font-heading);font-weight:700;color:var(--color-secondary);font-size:1.2rem;">${s.prices ? `From ${formatRupees(s.priceFrom)} / 1 BHK` : 'Request a quote'}</p>
+${s.prices ? `            ${bhkPriceRows(s)}
+` : ''}            <div class="about__benefits"><ul class="benefit-list">${s.points.map(p => `<li class="benefit-item"><span class="benefit-item__check">✓</span><span>${p}</span></li>`).join('')}</ul></div>
             <div class="about__cta-wrap">
               <a href="../booking.html" class="btn btn--primary">${ICONS.shield}<span>Book Free Inspection</span></a>
               <a href="${WA_BASE}?text=${encodeURIComponent(`Hi GVR Pest Control, I'd like to enquire about ${s.name} in Hyderabad.`)}" class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>WhatsApp Enquiry</span></a>
@@ -1218,7 +1200,7 @@ SERVICES.forEach((s, idx) => {
     </section>`;
   writeFile(`services/${s.slug}.html`, page('../', `services/${s.slug}.html`, {
     title: `${s.name} in Hyderabad | GVR Pest Control`,
-    description: `${s.name} in Hyderabad from ₹${s.priceFrom} ${s.priceUnit}. ${s.short}`,
+    description: `${s.name} in Hyderabad. ${s.prices ? `Prices from ${formatRupees(s.priceFrom)} for 1 BHK.` : 'Request a quote after inspection.'} ${s.short}`,
     canonical: `services/${s.slug}.html`, body
   }));
 });
@@ -1258,26 +1240,18 @@ const pricingBody = `
         <div class="section-header text-center">
           ${sectionTag('Transparent Pricing')}
           <h1 class="section-title">Simple, Upfront Pricing</h1>
-          <p class="section-subtitle">Indicative starting prices — the final quote is confirmed in writing after a free property inspection.</p>
+          <p class="section-subtitle">Pest treatment prices by home size. Confirm the scope and final quote before booking.</p>
         </div>
         <div class="pricing-grid">
-          ${PRICING.map(p => `
-          <div class="pricing-card${p.highlight?' pricing-card--highlight':''}">
-            ${p.badge?`<span class="pricing-card__badge">${p.badge}</span>`:''}
-            <div class="pricing-card__name">${p.name}</div>
-            <div class="pricing-card__price">${p.price?`₹${p.price}`:'Custom'}<span> / ${p.unit}</span></div>
-            <p class="pricing-card__desc">${p.desc}</p>
-            <ul class="pricing-card__features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
-            <a href="${p.price?`${WA_BASE}?text=${encodeURIComponent('Hi GVR Pest Control, I want to book the '+p.name+' plan.')}`:'contact.html'}" class="btn ${p.highlight?'btn--gold':'btn--secondary-outline'} btn--full" target="${p.price?'_blank':'_self'}" rel="noopener noreferrer"><span>${p.price?'Enquire on WhatsApp':'Get Custom Quote'}</span></a>
-          </div>`).join('')}
+          ${PRICING.map(priceCard).join('')}
         </div>
-        <p class="pricing-note needs-confirm">These are placeholder starting prices adapted for the demo — confirm GVR's real pricing before this goes live.</p>
+        <p class="pricing-note needs-confirm">Prices shown cover the listed home sizes. Treatment scope and any additional work are confirmed before booking.</p>
       </div>
     </section>
 `;
 writeFile('pricing.html', page('', 'pricing.html', {
   title: 'Pricing | GVR Pest Control Hyderabad',
-  description: 'Transparent starting prices for cockroach, termite, bed bug, mosquito, rodent control and annual maintenance contracts in Hyderabad.',
+  description: 'Transparent starting prices for cockroach, termite, bed bug, mosquito, rodent control and general pest control in Hyderabad.',
   canonical: 'pricing.html', body: pricingBody
 }));
 
