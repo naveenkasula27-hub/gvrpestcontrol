@@ -334,7 +334,11 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(({ ok }) => {
           formSuccessBox.classList.toggle('form-success-box--fallback', !ok);
           showSuccess();
-          if (ok) trackAdsConversion('AW-17058381185/kzyeCIT8_MgdEIH7iMY_');
+          if (ok) {
+            // Enhanced Conversions: gtag hashes this in the browser before sending.
+            if (typeof window.gtag === 'function') window.gtag('set', 'user_data', { phone_number: '+91' + phoneVal });
+            trackAdsConversion('AW-17058381185/kzyeCIT8_MgdEIH7iMY_');
+          }
           // Only reach for WhatsApp automatically if the database save failed —
           // a genuine fallback, not the default path.
           if (!ok) {

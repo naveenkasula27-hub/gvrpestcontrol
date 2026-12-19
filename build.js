@@ -1590,6 +1590,8 @@ const privacyBody = `
         </ul>
         <h2>Data Protection</h2>
         <p>We do not sell, rent, or trade your personal information to third parties. All enquiries are handled confidentially.</p>
+        <h2>Advertising and Measurement</h2>
+        <p>We advertise on Google Ads and use Google's tags on this website to measure which ads lead to enquiries. When you submit our booking or contact form, your phone number is converted in your browser into a one-way hashed (encrypted) code before it is sent to Google, so Google can match the enquiry to an ad click without receiving your number in readable form. Google processes this data under its own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. You can manage ad personalisation at <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>.</p>
         <h2>Contact Us</h2>
         <p>For any questions regarding our privacy practices, call us directly at <strong>${PHONE_DISPLAY}</strong> or visit our office at 9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008.</p>
       </div>
