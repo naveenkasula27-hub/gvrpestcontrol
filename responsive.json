@@ -87,6 +87,15 @@
       ]
     ]
   },
+  "services/ant-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/ant-control-photo-400.webp",
+        400
+      ]
+    ]
+  },
   "services/ant-control-treatment-visit.webp": {
     "width": 768,
     "files": [
@@ -121,12 +130,63 @@
       ]
     ]
   },
+  "services/ant-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/ant-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/ant-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/ant-control-wide-640.webp",
+        640
+      ]
+    ]
+  },
   "services/ant.webp": {
     "width": 640,
     "files": [
       [
         "assets/responsive/services/ant-400.webp",
         400
+      ]
+    ]
+  },
+  "services/anti-termite-piping-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/anti-termite-piping-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/anti-termite-piping-photo-512.webp",
+        512
+      ]
+    ]
+  },
+  "services/anti-termite-piping-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/anti-termite-piping-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/anti-termite-piping-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/anti-termite-piping-wide-640.webp",
+        640
+      ],
+      [
+        "assets/responsive/services/anti-termite-piping-wide-960.webp",
+        960
       ]
     ]
   },
@@ -139,12 +199,42 @@
       ]
     ]
   },
+  "services/bed-bug-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/bed-bug-control-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/bed-bug-control-photo-512.webp",
+        512
+      ]
+    ]
+  },
   "services/bed-bug-control-visit.webp": {
     "width": 768,
     "files": [
       [
         "assets/responsive/services/bed-bug-control-visit-400.webp",
         400
+      ]
+    ]
+  },
+  "services/bed-bug-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/bed-bug-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/bed-bug-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/bed-bug-control-wide-640.webp",
+        640
       ]
     ]
   },
@@ -157,6 +247,19 @@
       ]
     ]
   },
+  "services/cockroach-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/cockroach-control-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/cockroach-control-photo-512.webp",
+        512
+      ]
+    ]
+  },
   "services/cockroach-control-visit.webp": {
     "width": 768,
     "files": [
@@ -166,13 +269,73 @@
       ]
     ]
   },
+  "services/cockroach-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/cockroach-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/cockroach-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/cockroach-control-wide-640.webp",
+        640
+      ]
+    ]
+  },
   "services/cockroach.webp": {
     "width": 640,
     "files": []
   },
+  "services/fly-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/fly-control-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/fly-control-photo-512.webp",
+        512
+      ]
+    ]
+  },
+  "services/fly-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/fly-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/fly-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/fly-control-wide-640.webp",
+        640
+      ]
+    ]
+  },
   "services/fly.webp": {
     "width": 640,
     "files": []
+  },
+  "services/general-pest-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/general-pest-control-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/general-pest-control-photo-512.webp",
+        512
+      ]
+    ]
   },
   "services/general-pest-control-treatment.webp": {
     "width": 1152,
@@ -208,6 +371,23 @@
       ]
     ]
   },
+  "services/general-pest-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/general-pest-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/general-pest-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/general-pest-control-wide-640.webp",
+        640
+      ]
+    ]
+  },
   "services/general.webp": {
     "width": 1600,
     "files": [
@@ -225,12 +405,55 @@
       ]
     ]
   },
+  "services/lizard-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/lizard-control-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/lizard-control-photo-512.webp",
+        512
+      ]
+    ]
+  },
+  "services/lizard-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/lizard-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/lizard-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/lizard-control-wide-640.webp",
+        640
+      ]
+    ]
+  },
   "services/lizard.webp": {
     "width": 640,
     "files": [
       [
         "assets/responsive/services/lizard-400.webp",
         400
+      ]
+    ]
+  },
+  "services/mosquito-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/mosquito-control-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/mosquito-control-photo-512.webp",
+        512
       ]
     ]
   },
@@ -272,9 +495,39 @@
       ]
     ]
   },
+  "services/mosquito-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/mosquito-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/mosquito-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/mosquito-control-wide-640.webp",
+        640
+      ]
+    ]
+  },
   "services/mosquito.webp": {
     "width": 640,
     "files": []
+  },
+  "services/rodent-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/rodent-control-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/rodent-control-photo-512.webp",
+        512
+      ]
+    ]
   },
   "services/rodent-control-treatment.webp": {
     "width": 1152,
@@ -310,6 +563,23 @@
       ]
     ]
   },
+  "services/rodent-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/rodent-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/rodent-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/rodent-control-wide-640.webp",
+        640
+      ]
+    ]
+  },
   "services/rodent.webp": {
     "width": 640,
     "files": [
@@ -329,6 +599,36 @@
       [
         "assets/responsive/services/snake-400.webp",
         400
+      ]
+    ]
+  },
+  "services/spider-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/spider-control-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/spider-control-photo-512.webp",
+        512
+      ]
+    ]
+  },
+  "services/spider-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/spider-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/spider-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/spider-control-wide-640.webp",
+        640
       ]
     ]
   },
@@ -358,12 +658,42 @@
       ]
     ]
   },
+  "services/termite-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/termite-control-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/termite-control-photo-512.webp",
+        512
+      ]
+    ]
+  },
   "services/termite-control-visit.webp": {
     "width": 768,
     "files": [
       [
         "assets/responsive/services/termite-control-visit-400.webp",
         400
+      ]
+    ]
+  },
+  "services/termite-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/termite-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/termite-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/termite-control-wide-640.webp",
+        640
       ]
     ]
   },
@@ -377,6 +707,36 @@
       [
         "assets/responsive/services/termite-512.webp",
         512
+      ]
+    ]
+  },
+  "services/wood-borer-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/wood-borer-control-photo-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/wood-borer-control-photo-512.webp",
+        512
+      ]
+    ]
+  },
+  "services/wood-borer-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/wood-borer-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/wood-borer-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/wood-borer-control-wide-640.webp",
+        640
       ]
     ]
   },
