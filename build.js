@@ -97,7 +97,7 @@ const SERVICES = [
     detail: 'Spiders build webs in undisturbed corners, garages, storerooms and false ceilings. We clear existing webs and egg sacs, then apply a residual treatment to commonly webbed areas to prevent regrowth.',
     points: ['Complete web and egg-sac removal', 'Residual treatment for ceilings and corners', 'Covers garages, storerooms and balconies', 'Follow-up visit for heavy infestations'],
     priceFrom: null, priceUnit: 'quoted after inspection' },
-  { n: '11', slug: 'silverfish-control', name: 'Silverfish Control', icon: '🐛', img: 'silverfish.webp',
+  { n: '11', slug: 'silverfish-control', name: 'Silverfish Control', icon: '🐛', img: 'silverfish-control-photo.webp',
     short: 'Targeted treatment for silverfish damaging books, wallpaper and stored documents.',
     alt: 'Silverfish Control Service in Hyderabad',
     detail: 'Silverfish thrive in damp, dark areas and feed on paper, book bindings, wallpaper paste and fabric. We treat storage areas, bookshelves and damp corners with a residual spray, and advise on moisture control to prevent recurrence.',

@@ -589,6 +589,32 @@
       ]
     ]
   },
+  "services/silverfish-control-photo.webp": {
+    "width": 785,
+    "files": [
+      [
+        "assets/responsive/services/silverfish-control-photo-400.webp",
+        400
+      ]
+    ]
+  },
+  "services/silverfish-control-wide.webp": {
+    "width": 1200,
+    "files": [
+      [
+        "assets/responsive/services/silverfish-control-wide-400.webp",
+        400
+      ],
+      [
+        "assets/responsive/services/silverfish-control-wide-512.webp",
+        512
+      ],
+      [
+        "assets/responsive/services/silverfish-control-wide-640.webp",
+        640
+      ]
+    ]
+  },
   "services/silverfish.webp": {
     "width": 640,
     "files": []
