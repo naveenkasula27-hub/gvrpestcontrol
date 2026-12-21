@@ -19,6 +19,7 @@ const nextConfig = {
       { source: '/about', destination: '/about.html', permanent: true },
       { source: '/services', destination: '/services.html', permanent: true },
       { source: '/contact', destination: '/contact.html', permanent: true },
+      { source: '/services/snake-control.html', destination: '/services.html', permanent: true },
       { source: '/deep-home-cleaning-service', destination: '/cleaning-services.html', permanent: true },
     ];
   },

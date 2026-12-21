@@ -109,13 +109,7 @@ const SERVICES = [
     detail: 'Flies breed quickly around kitchens, garbage areas and drains. We combine fogging, UV light trap placement and sanitation recommendations to bring down fly activity indoors and in outdoor dining or kitchen areas.',
     points: ['Fogging and residual treatment', 'UV light trap placement', 'Covers kitchens, drains and garbage areas', 'Suited for homes, restaurants and offices'],
     priceFrom: null, priceUnit: 'quoted after inspection' },
-  { n: '13', slug: 'snake-control', name: 'Snake Repellent Treatment', icon: '🐍', img: 'snake.webp',
-    short: 'Perimeter repellent treatment and entry-point sealing to deter snakes — not capture or removal.',
-    alt: 'Snake Repellent Treatment in Hyderabad',
-    detail: 'We are not licensed wildlife handlers and do not capture or remove snakes. What we offer is preventive perimeter repellent treatment, rodent control (removing a key food source) and entry-point sealing around compounds and gardens to reduce the chance of snakes entering the property. For an active snake sighting, contact your local forest department or a licensed snake-rescue service immediately.',
-    points: ['Perimeter repellent treatment', 'Rodent control to remove food source', 'Entry-point and gap sealing', 'Does not include snake capture or removal'],
-    priceFrom: null, priceUnit: 'quoted after inspection' },
-  { n: '14', slug: 'anti-termite-piping', name: 'Anti-Termite Piping System', icon: '🧱', img: 'anti-termite-piping-photo.webp',
+  { n: '13', slug: 'anti-termite-piping', name: 'Anti-Termite Piping System', icon: '🧱', img: 'anti-termite-piping-photo.webp',
     short: 'Reticulation piping installed during construction for long-term, re-treatable termite protection.',
     alt: 'Anti-Termite Piping System Installation in Hyderabad',
     detail: 'For new builds, a network of perforated pipes is laid into the foundation before flooring, connected to access points around the structure. This lets the soil barrier be topped up or re-treated for years without breaking the floor — a one-time investment that keeps termite protection renewable for the life of the building.',
@@ -718,7 +712,7 @@ const homeBody = `
     <section class="section pest-showcase" id="pest-showcase" aria-label="Pests We Protect You From">
       <div class="container">
         <div class="section-header text-center">
-          ${sectionTag('13 Pests, One Call')}
+          ${sectionTag('12 Pests, One Call')}
           <h2 class="section-title">Pests We Protect You From</h2>
           <p class="section-subtitle">Every treatment GVR Pest Control carries out across Hyderabad and Telangana, at a glance.</p>
         </div>
