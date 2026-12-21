@@ -1158,7 +1158,8 @@ SERVICES.forEach((s, idx) => {
           <div class="about__visual"><div class="about__image-card">${serviceMedia(s, '../', 'about__img', 600, 420)}</div></div>
           <div class="about__content">
             ${sectionTag('Service ' + s.n + ' of ' + String(SERVICES.length).padStart(2, '0'))}
-            <h1 class="section-title">${s.name}</h1>
+            <h1 class="section-title">${s.name} in Hyderabad</h1>
+            <p style="font-weight:600;margin-bottom:.75rem;">★ 4.7 on Google (96 reviews) · 15+ years · 10,000+ customers served</p>
             <p class="section-desc about__lead">${s.short}</p>
             <p class="about__paragraph">${s.detail}</p>
             <p style="font-family:var(--font-heading);font-weight:700;color:var(--color-secondary);font-size:1.2rem;">${s.prices ? `From ${formatRupees(s.priceFrom)} / 1 BHK` : 'Request a quote'}</p>
