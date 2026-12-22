@@ -671,7 +671,7 @@ const homeBody = `
             <div class="service-card__body">
               <h3 class="service-card__title">${s.name}</h3>
               <p class="service-card__desc">${s.short}</p>
-              <div class="service-card__action"><a href="services/${s.slug}.html" class="service-card__link" aria-label="Learn more about ${s.name}"><span>Learn More</span>${ICONS.arrow}</a></div>
+              <div class="service-card__action"><a href="services/${s.slug}.html" class="service-card__link" aria-label="Learn more about ${s.name}"><span>Learn More<span class="sr-only"> about ${s.name}</span></span>${ICONS.arrow}</a></div>
             </div>
           </article>`).join('')}
         </div>
@@ -932,10 +932,11 @@ const servicesBody = `
           <h1 class="section-title">Our Pest Control Services</h1>
           <p class="section-subtitle">Practical pest-control solutions for homes, workplaces and commercial properties across Hyderabad.</p>
         </div>
+        <h2 class="sr-only">All pest control services</h2>
         <div class="services-grid">
-          ${SERVICES.map(s => `
+          ${SERVICES.map((s, i) => `
           <article class="service-card" data-service="${s.name}">
-            <div class="service-card__media">${serviceMedia(s, '', 'service-card__img', 400, 220)}<span class="service-card__number">${s.n}</span></div>
+            <div class="service-card__media">${i === 0 ? serviceMedia(s, '', 'service-card__img', 400, 220).replace('loading="lazy"', 'loading="eager" fetchpriority="high"') : serviceMedia(s, '', 'service-card__img', 400, 220)}<span class="service-card__number">${s.n}</span></div>
             <div class="service-card__body">
               <h3 class="service-card__title">${s.name}</h3>
               <p class="service-card__desc">${s.short}</p>
