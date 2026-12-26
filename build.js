@@ -374,6 +374,10 @@ const BRANCHES = [
   { name: 'Golconda Fort (Main Office)', address: '9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008', mapQuery: '9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad, Telangana 500008' },
 ];
 
+// Links to the local area landing pages (kept in sync with AREA_PAGES below).
+const AREA_LINK_LIST = [['pest-control-golconda', 'Golconda'], ['pest-control-kukatpally', 'Kukatpally'], ['pest-control-miyapur', 'Miyapur'], ['pest-control-lb-nagar', 'LB Nagar'], ['pest-control-katora-houz', 'Katora Houz']];
+const AREA_LINKS = rel => AREA_LINK_LIST.map(([slug, name]) => `<a href="${rel}${slug}.html">Pest control in ${name}</a>`).join(' · ');
+
 const LOCALITIES = ['Golconda Chowrastha','Banjara Hills','Jubilee Hills','Gachibowli','Hitec City','Madhapur','Kukatpally','Secunderabad','Ameerpet','Begumpet','Dilsukhnagar','Mehdipatnam','Tolichowki','Manikonda','Kondapur','Charminar Area','Uppal','LB Nagar','Miyapur','Chandanagar','Bachupally','Alwal','Malkajgiri','Attapur','Nizampet','Shamshabad','Patancheru','Vanasthalipuram','Nagole','Kompally','Kothapet','Tarnaka','Habsiguda','Narsingi','Nanakramguda','Kokapet','Tellapur','Serilingampally','Rajendranagar','Falaknuma','Himayat Nagar','Khairatabad','Abids','Punjagutta','Somajiguda','Sainikpuri','Bowenpally','ECIL','Nacharam'];
 
 // All 33 districts of Telangana — service outside core Hyderabad coverage
@@ -1313,6 +1317,7 @@ function serviceExtraSections(s) {
         <h2 class="section-title" style="font-size:1.5rem;">${s.name} Across Hyderabad</h2>
         <p class="about__paragraph">We provide ${lower} for homes, apartments, offices, restaurants and commercial properties across Hyderabad and Secunderabad, including:</p>
         <div class="localities__chips">${LOCALITIES.slice(0, 24).map(l => `<span class="chip">${l}</span>`).join('')}</div>
+        <p class="localities__note">Area pages: ${AREA_LINKS('../')}</p>
         <p class="localities__note"><a href="../areas-we-serve.html">See all areas we serve</a> · Call or WhatsApp <a href="tel:${PHONE_TEL}">91545 66701</a> to check a slot in your area.</p>
       </div>
     </section>
@@ -1505,10 +1510,6 @@ const branchesBody = `
             <p class="branch-card__address">${b.address}</p>
             <a href="https://maps.google.com/?q=${encodeURIComponent(b.mapQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn--secondary-outline btn--sm">${ICONS.pin}<span>View on Map</span></a>
           </div>`).join('')}
-          <div class="branch-card needs-confirm">
-            <div class="branch-card__name">[Add Another Branch]</div>
-            <p class="branch-card__address">Only one confirmed office address was available — send any additional branch addresses and we'll add them here.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -1537,6 +1538,7 @@ const areasBody = `
               <h3 class="localities__heading">Serving Major Localities in Hyderabad:</h3>
               <div class="localities__chips">${LOCALITIES.map(l => `<span class="chip">${l}</span>`).join('')}</div>
               <p class="localities__note">Need service in another location in Hyderabad? Contact our team directly to verify immediate slot availability.</p>
+              <p class="localities__note" style="margin-top:.75rem;">Area pages: ${AREA_LINKS('')}</p>
             </div>
           </div>
         </div>
@@ -2194,11 +2196,222 @@ const adminLeadsBody = `<!DOCTYPE html>
 writeFile('admin-leads.html', adminLeadsBody);
 
 // ---------------- SITEMAP (auto-generated from real pages + SERVICES) ----------------
+// ---------------- AREA LANDING PAGES (local SEO) ----------------
+const AREA_PAGES = [
+  {
+    slug: 'pest-control-golconda', area: 'Golconda',
+    title: 'Pest Control in Golconda, Hyderabad | GVR Pest Control',
+    description: 'Pest control in Golconda, Hyderabad from our local Golconda Fort office. Termite, cockroach, rodent and bed bug treatment. Free inspection, call 91545 66701.',
+    lead: 'Our main office is on Bada Bazar Road at Golconda Fort, so homes and shops across Golconda are served by a team that is close by.',
+    intro: 'Golconda has a mix of old family houses, newer apartment blocks and busy markets. Older buildings with wooden doors, windows and cupboards are prone to termites and wood borers, while shops, hotels and homes near the market lanes often deal with cockroaches and rats. Our team inspects the property first, explains what is causing the problem and then gives a clear quote before any treatment.',
+    nearby: ['Golconda Fort', 'Katora Houz', 'Langar Houz', 'Tolichowki', 'Shaikpet', 'Karwan', 'Mehdipatnam', 'Nanal Nagar', 'Gudimalkapur'],
+    problems: [
+      ['Termites and wood borers', 'Common in older houses with wooden doors, frames and cupboards.'],
+      ['Cockroaches', 'Seen in kitchens, shops and eateries near the market lanes.'],
+      ['Rats and mice', 'Enter from drains and storage areas in shops and godowns.'],
+      ['Mosquitoes', 'Breed in stagnant water in open plots and drains, especially after rain.'],
+    ],
+    services: ['termite-control', 'cockroach-control', 'rodent-control', 'wood-borer-control'],
+    faqs: [
+      ['Is GVR Pest Control located in Golconda?', 'Yes. Our main office is at 9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad 500008.'],
+      ['Do you treat old houses in Golconda for termites?', 'Yes. We inspect the walls, wooden frames and cupboards, then treat the soil and affected wood. Termite treatment comes with a written warranty and free re-treatment.'],
+      ['Do you provide pest control for shops and hotels in Golconda?', 'Yes. We treat homes, shops, hotels, restaurants and godowns across Golconda and nearby areas.'],
+    ],
+  },
+  {
+    slug: 'pest-control-kukatpally', area: 'Kukatpally',
+    title: 'Pest Control in Kukatpally, Hyderabad | GVR Pest Control',
+    description: 'Pest control in Kukatpally and KPHB: cockroach, bed bug, termite and rodent treatment for flats, PGs and offices. Clear prices, free inspection. Call 91545 66701.',
+    lead: 'Cockroach, bed bug, termite and rodent control for flats, independent houses, PGs and offices in Kukatpally and KPHB.',
+    intro: 'Kukatpally is one of the busiest residential areas in Hyderabad, with large apartment communities, independent houses, hostels and PGs. In closely built apartments, cockroaches and bed bugs spread easily from one flat to the next through shared drains and walls, and PGs and hostels with many people moving in and out often need bed bug treatment. We inspect each property and plan the treatment for that building, not a one-size-fits-all spray.',
+    nearby: ['KPHB Colony', 'JNTU', 'Moosapet', 'Balanagar', 'Vivekananda Nagar', 'Allwyn Colony', 'Hydernagar', 'Nizampet', 'Pragathi Nagar'],
+    problems: [
+      ['Cockroaches', 'Spread between flats through shared drains, shafts and kitchens.'],
+      ['Bed bugs', 'Common in PGs, hostels and rented flats where furniture and luggage move often.'],
+      ['Termites', 'Attack wooden wardrobes, kitchen cabinets and door frames in flats and houses.'],
+      ['Rats', 'Found in independent houses, shops and restaurants near busy roads.'],
+    ],
+    services: ['cockroach-control', 'bed-bug-control', 'termite-control', 'general-pest-control'],
+    faqs: [
+      ['Do you provide pest control in KPHB Colony?', 'Yes. We cover KPHB Colony, JNTU area, Moosapet, Nizampet and all of Kukatpally.'],
+      ['Do you treat PGs and hostels in Kukatpally for bed bugs?', 'Yes. We treat beds, mattresses and furniture joints in PGs and hostels. Heavy cases usually need a follow-up visit.'],
+      ['Can you treat a whole apartment block?', 'Yes. For apartment associations we can plan treatment for common areas, drains and individual flats. Call us for a quote after a free inspection.'],
+    ],
+  },
+  {
+    slug: 'pest-control-miyapur', area: 'Miyapur',
+    title: 'Pest Control in Miyapur, Hyderabad | GVR Pest Control',
+    description: 'Pest control in Miyapur, Chandanagar and Bachupally: termite, cockroach, mosquito and anti-termite piping for new homes and gated communities. Call 91545 66701.',
+    lead: 'Termite, cockroach and mosquito control for gated communities, new flats and independent houses in Miyapur and nearby areas.',
+    intro: 'Miyapur and its surrounding areas have grown fast, with many new gated communities, villas and apartment projects. New construction is the right time for pre-construction anti-termite treatment and the anti-termite piping system, which protect the building for years. For families already living in Miyapur, open plots and construction sites nearby can bring mosquitoes, cockroaches and rats into homes.',
+    nearby: ['Hafeezpet', 'Chandanagar', 'Madinaguda', 'Bachupally', 'Nizampet', 'Pragathi Nagar', 'Mathrusri Nagar', 'Deepthisri Nagar', 'BHEL'],
+    problems: [
+      ['Termites', 'A risk for new and existing buildings; best handled during construction.'],
+      ['Mosquitoes', 'Breed in water collected at open plots and construction sites.'],
+      ['Cockroaches', 'Common in kitchens and drains of apartments and villas.'],
+      ['Rats', 'Come in from open land and construction areas nearby.'],
+    ],
+    services: ['termite-control', 'anti-termite-piping', 'mosquito-control', 'cockroach-control'],
+    faqs: [
+      ['Do you do pre-construction termite treatment in Miyapur?', 'Yes. We do pre-construction anti-termite treatment and install the anti-termite piping system for new houses, villas and apartment projects in Miyapur and nearby areas.'],
+      ['Do you treat gated communities in Miyapur?', 'Yes. We treat individual villas and flats as well as common areas like gardens, drains and clubhouses.'],
+      ['Which areas near Miyapur do you cover?', 'We cover Hafeezpet, Chandanagar, Madinaguda, Bachupally, Nizampet, BHEL and nearby areas.'],
+    ],
+  },
+  {
+    slug: 'pest-control-lb-nagar', area: 'LB Nagar',
+    title: 'Pest Control in LB Nagar, Hyderabad | GVR Pest Control',
+    description: 'Pest control in LB Nagar, Dilsukhnagar and Vanasthalipuram: cockroach, rodent, termite and bed bug treatment for homes, shops and restaurants. Call 91545 66701.',
+    lead: 'Pest control for homes, shops, restaurants and offices in LB Nagar, Dilsukhnagar, Kothapet and Vanasthalipuram.',
+    intro: 'LB Nagar and the nearby areas have many independent houses, apartment buildings and busy commercial streets with shops, restaurants and hostels. Restaurants and food shops need regular cockroach and rodent control to stay clean and pass hygiene checks, while homes often face cockroaches, termites and bed bugs. We inspect the property, find where the pests are coming from and treat the source.',
+    nearby: ['Dilsukhnagar', 'Kothapet', 'Vanasthalipuram', 'Nagole', 'Saroornagar', 'Karmanghat', 'Chaitanyapuri', 'Mansoorabad', 'Hayathnagar'],
+    problems: [
+      ['Cockroaches', 'Common in restaurants, hostels and apartment kitchens.'],
+      ['Rats and mice', 'Found in shops, godowns and houses near busy roads and drains.'],
+      ['Termites', 'Attack wooden furniture and door frames in independent houses.'],
+      ['Bed bugs', 'Seen in hostels and rented rooms with frequent changes of tenants.'],
+    ],
+    services: ['cockroach-control', 'rodent-control', 'termite-control', 'bed-bug-control'],
+    faqs: [
+      ['Do you provide pest control for restaurants in LB Nagar?', 'Yes. We treat restaurants, food shops and commercial kitchens for cockroaches, rats and flies, using gel-bait and treatments that are safe around food-prep areas.'],
+      ['Do you cover Dilsukhnagar and Vanasthalipuram?', 'Yes. We cover Dilsukhnagar, Kothapet, Vanasthalipuram, Nagole, Saroornagar and all of LB Nagar.'],
+      ['Do you offer regular pest control contracts for shops?', 'Yes. Ask our team about a maintenance plan with scheduled visits for shops, restaurants and offices.'],
+    ],
+  },
+  {
+    slug: 'pest-control-katora-houz', area: 'Katora Houz',
+    title: 'GVR Pest Control in Katora Houz, Hyderabad | Local Office',
+    description: 'GVR Pest Control near Katora Houz, Golconda: our local office on Bada Bazar Road. Termite, cockroach, rodent and bed bug control. Open 8 AM–8 PM, call 91545 66701.',
+    lead: 'Looking for pest control near Katora Houz? Our office is close by at Golconda Fort, on Bada Bazar Road near Hanuman Temple.',
+    intro: 'GVR Pest Control is based in the Golconda Fort area, close to Katora Houz. Homes, shops and offices in Katora Houz and the nearby lanes can call or WhatsApp us to book a free inspection, or visit our office on Bada Bazar Road. We handle cockroaches, termites, rats, bed bugs, mosquitoes and other common pests, with clear prices before any work starts.',
+    nearby: ['Golconda Fort', 'Bada Bazar', 'Langar Houz', 'Tolichowki', 'Shaikpet', 'Karwan', 'Mehdipatnam', 'Gudimalkapur'],
+    problems: [
+      ['Cockroaches', 'In kitchens, shops and eateries in the old market lanes.'],
+      ['Termites', 'In older buildings with wooden doors, frames and furniture.'],
+      ['Rats', 'In shops, storage rooms and houses near drains.'],
+      ['Mosquitoes', 'From stagnant water in drains and open areas.'],
+    ],
+    services: ['cockroach-control', 'termite-control', 'rodent-control', 'general-pest-control'],
+    map: true,
+    faqs: [
+      ['Where is GVR Pest Control near Katora Houz?', 'Our office is at 9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple, Hyderabad 500008, close to Katora Houz.'],
+      ['What are your working hours?', 'We are open every day from 8 AM to 8 PM. Call or WhatsApp 91545 66701 to book.'],
+      ['Can I visit the office to book a service?', 'Yes, you can visit the office, but the fastest way is to call or WhatsApp 91545 66701 to book a free inspection.'],
+    ],
+  },
+];
+
+function areaFaqs(a) {
+  return [
+    [`How much does pest control cost in ${a.area}?`, `Prices start at ₹1,000 for a 1 BHK depending on the pest. For example, cockroach control starts at ₹1,200 and termite control at ₹2,500 for a 1 BHK. Larger homes and commercial properties are quoted after a free inspection. See <a href="pricing.html">all prices</a>.`],
+    ...a.faqs,
+  ];
+}
+
+AREA_PAGES.forEach(a => {
+  const svc = a.services.map(slug => SERVICES.find(s => s.slug === slug));
+  const list = items => `<ul class="benefit-list">${items.map(p => `<li class="benefit-item"><span class="benefit-item__check">✓</span><span>${p}</span></li>`).join('')}</ul>`;
+  const others = AREA_PAGES.filter(o => o.slug !== a.slug);
+  const body = `
+    <section class="section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="section-header text-center">
+          ${sectionTag('Local Service · ' + a.area)}
+          <h1 class="section-title">${a.slug === 'pest-control-katora-houz' ? 'GVR Pest Control in Katora Houz, Hyderabad' : `Pest Control in ${a.area}, Hyderabad`}</h1>
+          <p style="font-weight:600;margin-bottom:.75rem;">★ 4.7 on Google (99 reviews) · 15+ years · 10,000+ customers served</p>
+          <p class="section-subtitle">${a.lead}</p>
+        </div>
+        <p class="about__paragraph" style="max-width:820px;margin:0 auto 1.5rem;">${a.intro}</p>
+        <div class="about__cta-wrap" style="justify-content:center;">
+          <a href="tel:${PHONE_TEL}" class="btn btn--primary">${ICONS.phone}<span>Call 91545 66701</span></a>
+          <a href="${WA_BASE}?text=${encodeURIComponent(`Hi GVR Pest Control, I need pest control in ${a.area}.`)}" class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp}<span>WhatsApp Enquiry</span></a>
+          <a href="booking.html" class="btn btn--secondary-outline">${ICONS.shield}<span>Book Free Inspection</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <h2 class="section-title" style="font-size:1.5rem;">Common Pest Problems in ${a.area}</h2>
+        ${list(a.problems.map(([t, d]) => `<strong>${t}:</strong> ${d}`))}
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <h2 class="section-title" style="font-size:1.5rem;margin-bottom:1.25rem;">Popular Services in ${a.area}</h2>
+        <div class="branch-grid">
+          ${svc.map(s => `
+          <div class="branch-card">
+            <div class="branch-card__name">${s.name}</div>
+            <p class="branch-card__address">${s.short}</p>
+            <p style="font-weight:700;color:var(--color-secondary);margin:.5rem 0 1rem;">${s.prices ? `From ${formatRupees(s.priceFrom)} / 1 BHK` : 'Quote after free inspection'}</p>
+            <a href="services/${s.slug}.html" class="btn btn--secondary-outline btn--sm"><span>${s.name} details</span></a>
+          </div>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-header text-center"><h2 class="section-title">How We Work in ${a.area}</h2></div>
+        <div class="process-steps">
+          ${PROCESS.map((p, i) => `
+          <article class="process-step">
+            <div class="process-step__node"><span class="process-step__number">${p.n}</span>${i < PROCESS.length - 1 ? '<div class="process-step__line" aria-hidden="true"></div>' : ''}</div>
+            <div class="process-step__body"><span class="process-step__label">Step ${p.n}</span><h3 class="process-step__title">${p.t}</h3><p class="process-step__desc">${p.d}</p></div>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section telangana-section" style="padding-top:1rem;">
+      <div class="container">
+        <h2 class="section-title" style="font-size:1.5rem;">Areas Near ${a.area} We Cover</h2>
+        <div class="localities__chips">${a.nearby.map(l => `<span class="chip">${l}</span>`).join('')}</div>
+        <p class="localities__note">Also see: ${others.map(o => `<a href="${o.slug}.html">${o.slug === 'pest-control-katora-houz' ? 'Katora Houz' : 'Pest control in ' + o.area}</a>`).join(' · ')} · <a href="areas-we-serve.html">All areas</a></p>
+      </div>
+    </section>
+${a.map ? `
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <h2 class="section-title" style="font-size:1.5rem;">Our Office</h2>
+        <p class="about__paragraph"><strong>GVR Pest Control</strong><br>${BRANCHES[0].address}<br>Open every day, 8 AM – 8 PM · <a href="tel:${PHONE_TEL}">91545 66701</a></p>
+        <div class="contact-map" style="border-radius:16px;overflow:hidden;height:340px;"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(BRANCHES[0].mapQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="340" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="GVR Pest Control office map near Katora Houz"></iframe></div>
+      </div>
+    </section>
+` : ''}
+    <section class="section faq-section" style="padding-top:1rem;">
+      <div class="container">
+        <h2 class="section-title" style="font-size:1.5rem;margin-bottom:1.25rem;">Pest Control in ${a.area}: FAQs</h2>
+        <div class="faq-accordion">
+          ${areaFaqs(a).map(([q, ans]) => `
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span class="faq-question__text">${q}</span><span class="faq-question__icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer"><div class="faq-answer__inner"><p>${ans}</p></div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </section>`;
+  writeFile(`${a.slug}.html`, page('', `${a.slug}.html`, {
+    title: a.title, description: a.description, canonical: `${a.slug}.html`,
+    body: body + jsonLd({
+      '@type': 'FAQPage',
+      mainEntity: areaFaqs(a).map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans.replace(/<[^>]+>/g, '') } }))
+    }) + jsonLd({
+      '@type': 'Service', serviceType: 'Pest control', name: `Pest Control in ${a.area}, Hyderabad`,
+      provider: { '@id': 'https://www.gvrpestcontrol.com/#business' },
+      areaServed: { '@type': 'Place', name: `${a.area}, Hyderabad, Telangana` }
+    })
+  }));
+});
+
 const SITE_ORIGIN = 'https://www.gvrpestcontrol.com';
 const STATIC_PAGES = [
   '', 'about.html', 'services.html', 'cleaning-services.html', 'products.html', 'gallery.html', 'sectors.html', 'pricing.html',
   'booking.html', 'branches.html', 'areas-we-serve.html', 'faq.html', 'contact.html',
-  'privacy.html', 'terms.html'
+  'privacy.html', 'terms.html',
+  ...AREA_PAGES.map(a => `${a.slug}.html`)
 ];
 const sitemapUrls = [
   ...STATIC_PAGES.map(p => `${SITE_ORIGIN}/${p}`),
