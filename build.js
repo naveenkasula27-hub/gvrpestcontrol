@@ -419,7 +419,7 @@ const GUARANTEE_POINTS = [
   'Service report shared after every visit, so there is a record of what was treated',
 ];
 
-// Real 5-star Google reviews for GVR Pest Control (4.7★, 96 reviews),
+// Real 5-star Google reviews for GVR Pest Control (4.7★, 99 reviews),
 // lightly cleaned up for spelling/punctuation only — wording and meaning
 // are the reviewer's own. Pulled from the business's own Google listing.
 const TESTIMONIALS = [
@@ -537,7 +537,7 @@ ${canonical === '' ? `  <link rel="preload" as="image" media="(max-width: 480px)
     "telephone": "${PHONE_TEL}",
     "address": { "@type": "PostalAddress", "streetAddress": "9-10-14, Golconda Fort, Mohalla Gunj, Bada Bazar Road, Near Hanuman Temple", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "postalCode": "500008", "addressCountry": "IN" },
     "areaServed": { "@type": "City", "name": "Hyderabad" },
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "96" },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "99" },
     "priceRange": "$$",
     "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "08:00", "closes": "20:00" }
   }
@@ -731,7 +731,7 @@ function writeFile(rel, content) {
 const statsStrip = `
     <section class="stats-strip" aria-label="Trust Stats">
       <div class="container stats-strip__grid">
-        <div class="stat-item"><span class="stat-item__value">${ICONS.star}<span class="stat-item__number" data-count-to="4.7" data-decimals="1">0</span>★</span><span class="stat-item__label">Google Rating (96 reviews)</span></div>
+        <div class="stat-item"><span class="stat-item__value">${ICONS.star}<span class="stat-item__number" data-count-to="4.7" data-decimals="1">0</span>★</span><span class="stat-item__label">Google Rating (99 reviews)</span></div>
         <div class="stat-item"><span class="stat-item__value"><span class="stat-item__number" data-count-to="15">0</span>+ Years</span><span class="stat-item__label">In Business</span></div>
         <div class="stat-item"><span class="stat-item__value"><span class="stat-item__number" data-count-to="10000">0</span>+</span><span class="stat-item__label">Customers Served</span></div>
         <div class="stat-item"><span class="stat-item__value"><span class="stat-item__number" data-count-to="100">0</span>%</span><span class="stat-item__label">Hyderabad Local Service</span></div>
@@ -1344,7 +1344,7 @@ SERVICES.forEach((s, idx) => {
           <div class="about__content">
             ${sectionTag('Service ' + s.n + ' of ' + String(SERVICES.length).padStart(2, '0'))}
             <h1 class="section-title">${s.name} in Hyderabad</h1>
-            <p style="font-weight:600;margin-bottom:.75rem;">★ 4.7 on Google (96 reviews) · 15+ years · 10,000+ customers served</p>
+            <p style="font-weight:600;margin-bottom:.75rem;">★ 4.7 on Google (99 reviews) · 15+ years · 10,000+ customers served</p>
             <p class="section-desc about__lead">${s.short}</p>
             <p class="about__paragraph">${s.detail}</p>
             <p style="font-family:var(--font-heading);font-weight:700;color:var(--color-secondary);font-size:1.2rem;">${s.prices ? `From ${formatRupees(s.priceFrom)} / 1 BHK` : 'Request a quote'}</p>
