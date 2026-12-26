@@ -117,6 +117,127 @@ const SERVICES = [
     priceFrom: null, priceUnit: 'quoted after inspection' },
 ];
 
+// ---------------- SERVICE PAGE EXTRA CONTENT (SEO: signs, prep, FAQs) ----------------
+const SERVICE_EXTRA = {
+  'cockroach-control': {
+    signs: ['Cockroaches seen at night in the kitchen, sink or bathroom', 'Small dark droppings like pepper inside drawers and cabinets', 'Egg cases (small brown capsules) behind appliances', 'A musty, oily smell in kitchen cupboards'],
+    prep: ['Clear kitchen counters and keep food in closed containers', 'Do not spray store-bought insecticide for 2–3 days before the visit, as it can make cockroaches avoid the gel', 'Avoid wiping the gel spots after treatment'],
+    faqs: [
+      ['Is cockroach gel treatment safe in the kitchen?', 'Yes. The gel is placed in small spots inside cracks, hinges and corners where cockroaches hide, not on open food surfaces, so it is suited to kitchens, restaurants and food-prep areas.'],
+      ['Do I need to leave the house during cockroach treatment?', 'For gel-bait treatment you usually do not need to leave. If a residual spray is also used, our technician will tell you how long to keep the treated rooms closed.'],
+      ['Why do I see more cockroaches right after treatment?', 'It is common to see cockroaches come out for a few days after treatment as the bait takes effect. Activity normally drops after that. If it does not, contact us for a follow-up visit.'],
+    ],
+  },
+  'termite-control': {
+    signs: ['Mud tubes on walls, along skirting or near the foundation', 'Hollow-sounding door frames, cupboards or wooden furniture', 'Small piles of wings near windows and lights after rain', 'Peeling paint or bubbling on walls and wooden surfaces'],
+    prep: ['Note down every place where you have seen mud tubes or damaged wood', 'Clear space along walls and around wooden furniture so the team can drill and treat', 'Tell us if the building is under construction, as pre-construction treatment is done differently'],
+    faqs: [
+      ['What is the difference between pre- and post-construction termite treatment?', 'Pre-construction treatment is done on the soil before the flooring is laid, creating a barrier under the building. Post-construction treatment is for existing buildings and is done by drilling along walls and floors and injecting treatment into the soil and affected wood.'],
+      ['Does termite treatment come with a warranty?', 'Yes. Termite treatment comes with a written warranty and free re-treatment if termites return within the warranty period. Ask our team for the warranty terms for your property.'],
+      ['Can termites damage concrete buildings?', 'Termites do not eat concrete, but they travel through cracks and gaps in it to reach door frames, cupboards, false ceilings and furniture. That is why the treatment covers the soil and wall base, not just the wood.'],
+    ],
+  },
+  'bed-bug-control': {
+    signs: ['Itchy red bites in a line or cluster after sleeping', 'Small dark spots or blood stains on bedsheets and mattress seams', 'Live bugs or shed skins in mattress edges, bed joints or sofa folds', 'A sweet, musty smell in the bedroom in heavy cases'],
+    prep: ['Wash bedsheets, pillow covers and curtains in hot water and dry them in the sun', 'Clear the area under the bed and empty bedside drawers', 'Keep mattresses and sofas accessible so seams and joints can be treated'],
+    faqs: [
+      ['How many visits does bed bug treatment need?', 'Light cases are often handled in one visit. Heavy infestations usually need a follow-up visit, because bed bug eggs can hatch after the first treatment.'],
+      ['Do I have to throw away my mattress?', 'In most cases, no. The mattress seams, bed frame and furniture joints are treated directly. Our technician will tell you if any item is too badly infested to save.'],
+      ['Is bed bug treatment safe for children and pets?', 'We use child- and pet-safe formulations. Our technician will tell you how long to keep children and pets out of the treated rooms.'],
+    ],
+  },
+  'mosquito-control': {
+    signs: ['Mosquitoes indoors during the day or evening', 'Stagnant water in pots, coolers, tanks, drains or construction areas', 'Overgrown garden areas or damp corners near the house', 'Frequent bites even with doors and windows closed'],
+    prep: ['Empty stagnant water from pots, trays, coolers and buckets', 'Cover water tanks and storage drums', 'Keep windows closed during and just after fogging, as advised by the technician'],
+    faqs: [
+      ['How often should mosquito treatment be done?', 'For societies, offices and homes near open drains or gardens, monthly treatment is recommended, especially in the monsoon season.'],
+      ['What is the difference between fogging and residual spray?', 'Fogging kills flying mosquitoes quickly. Residual spray stays on walls, drains and resting spots for longer and keeps working on mosquitoes that land there. We combine both for better results.'],
+      ['Do you treat gated communities and apartments?', 'Yes. We treat homes, apartment blocks, gated communities, offices and event venues across Hyderabad.'],
+    ],
+  },
+  'rodent-control': {
+    signs: ['Droppings near food, in kitchen cabinets or along walls', 'Chewed wires, packets, doors or plastic pipes', 'Scratching sounds in the ceiling or walls at night', 'Grease marks and runways along walls and corners'],
+    prep: ['Store food in closed containers and clear open waste', 'Note where you have seen droppings or chewed items', 'Keep kitchen and store-room areas accessible for bait station placement'],
+    faqs: [
+      ['Is rat control safe in a house with children and pets?', 'Yes. We use tamper-proof bait stations and place them where children and pets cannot reach them.'],
+      ['How long does it take to get rid of rats?', 'It depends on the size of the property and how many rodents there are. Homes often need one visit plus follow-up checks; larger properties like warehouses may need several visits and entry-point sealing.'],
+      ['Do you handle rodent control for restaurants and warehouses?', 'Yes. We treat homes, restaurants, kitchens, offices and warehouses, with bait stations and traps chosen for the property type.'],
+    ],
+  },
+  'ant-control': {
+    signs: ['Lines of ants on kitchen counters, walls or floors', 'Ants around sugar, sweets or pet food', 'Small soil piles near walls, tiles or the garden', 'Ants coming back a few days after spraying'],
+    prep: ['Keep sweets, sugar and food in sealed containers', 'Do not spray insecticide on ant trails before the visit, because the bait works by ants carrying it back', 'Show the technician where ant trails start and end'],
+    faqs: [
+      ['Why do ants come back after spraying?', 'Spraying kills only the ants you see. The colony stays alive and sends more ants. Bait treatment is carried back to the nest by worker ants and clears the colony.'],
+      ['Is ant bait safe near food?', 'Yes. The bait is placed in small amounts along trails and in cracks, away from open food, so it is safe around kitchens.'],
+      ['Do you treat garden and outdoor ants?', 'Yes. The treatment covers indoor areas and the garden or building perimeter where ants enter.'],
+    ],
+  },
+  'wood-borer-control': {
+    signs: ['Fine powder (like sawdust) under furniture or door frames', 'Small round holes on wooden surfaces', 'Weak or crumbling wood in old furniture', 'New powder piles appearing after cleaning'],
+    prep: ['Do not clean the powder piles before the visit, as they show active spots', 'Empty cupboards and drawers that need treatment', 'Keep the furniture accessible on all sides'],
+    faqs: [
+      ['Is wood borer the same as termite?', 'No. Wood borers are beetle larvae that tunnel inside wood and leave fine powder. Termites live in colonies in the soil and build mud tubes. The treatment for each is different.'],
+      ['How is wood borer treated?', 'Treatment is injected directly into the bore holes to kill the larvae inside the wood, followed by a surface coating to prevent re-infestation.'],
+      ['How much does wood borer treatment cost?', 'The price depends on how many pieces of furniture or wooden structures need treatment. We give a quote after a free inspection.'],
+    ],
+  },
+  'general-pest-control': {
+    signs: ['Cockroaches, ants, spiders or silverfish seen at home', 'Moving into a new home or flat', 'Pests seen in more than one room', 'Pest activity returning every few months'],
+    prep: ['Clear kitchen counters and cover food and utensils', 'Move small items away from walls and corners', 'Tell the technician which pests you have seen and where'],
+    faqs: [
+      ['What pests does general pest control cover?', 'It covers common household pests such as cockroaches, ants, spiders and silverfish. Termites, bed bugs and rodents need their own treatments.'],
+      ['How often should general pest control be done?', 'For most homes in Hyderabad, every three to six months is a good routine. Ask our team about an annual maintenance plan with scheduled visits.'],
+      ['Do I need to leave the house during treatment?', 'Usually not for long. Our technician will tell you which rooms to keep closed and for how long, based on the treatment used.'],
+    ],
+  },
+  'lizard-control': {
+    signs: ['Lizards on walls and ceilings, especially near lights', 'Droppings with a white tip on floors and window sills', 'Many insects around lights at night, which attract lizards', 'Gaps around windows, pipes and AC lines'],
+    prep: ['Note the rooms and windows where lizards are seen', 'Clear corners behind furniture and curtains', 'Keep windows accessible for gap checks'],
+    faqs: [
+      ['Does lizard control kill lizards?', 'The treatment focuses on keeping lizards away: repellent on walls and corners, sealing entry gaps and reducing the insects they feed on.'],
+      ['Why do lizards keep coming inside?', 'Lizards follow insects. If there are many insects near lights and windows, lizards will come in. Combining insect control with repellent and gap sealing gives better results.'],
+      ['Is the treatment safe at home?', 'Yes. The products are safe for homes with children and pets when used as directed by our technician.'],
+    ],
+  },
+  'spider-control': {
+    signs: ['Webs in ceiling corners, garages and storerooms', 'Egg sacs in corners or behind furniture', 'Webs coming back soon after cleaning', 'Many small insects, which spiders feed on'],
+    prep: ['Do not remove webs before the visit, so active areas are easy to find', 'Clear storerooms and garages enough to reach corners', 'Point out balconies and false ceilings with webs'],
+    faqs: [
+      ['Will spiders come back after treatment?', 'The residual treatment on corners and ceilings helps stop webs from coming back. For heavy infestations, a follow-up visit is recommended.'],
+      ['Do you remove the webs too?', 'Yes. We clear existing webs and egg sacs before applying the treatment.'],
+      ['How much does spider control cost?', 'The price depends on the area and the level of infestation. We give a quote after a free inspection.'],
+    ],
+  },
+  'silverfish-control': {
+    signs: ['Small silver, fish-shaped insects in bathrooms, cupboards or bookshelves', 'Yellow stains or small holes in books, papers and clothes', 'Damage to wallpaper or photo albums', 'Damp, dark storage areas'],
+    prep: ['Clear bookshelves and storage boxes so the corners can be treated', 'Point out damp areas such as bathrooms, store rooms and wardrobes', 'Keep important documents in sealed boxes'],
+    faqs: [
+      ['Are silverfish harmful?', 'Silverfish do not bite, but they damage books, papers, wallpaper and fabric, so it is better to treat them early.'],
+      ['Why do silverfish keep coming back?', 'Silverfish like damp places. Reducing moisture in bathrooms, cupboards and store rooms, along with treatment, keeps them away.'],
+      ['How much does silverfish control cost?', 'The price depends on the area to be treated. We give a quote after a free inspection.'],
+    ],
+  },
+  'fly-control': {
+    signs: ['Many flies in the kitchen or dining area', 'Flies near garbage bins, drains or outdoor kitchens', 'Small flies around fruit or waste', 'Flies returning daily even after cleaning'],
+    prep: ['Empty and close garbage bins before the visit', 'Clean drains and wet areas if possible', 'Tell us if it is a home, restaurant or commercial kitchen'],
+    faqs: [
+      ['Do you install UV fly traps?', 'Yes. We place UV light traps where they work best, along with fogging and residual treatment.'],
+      ['Is fly control suitable for restaurants?', 'Yes. We treat homes, restaurants, commercial kitchens and offices, and give sanitation advice to stop flies from breeding.'],
+      ['How much does fly control cost?', 'The price depends on the property and the problem. We give a quote after a free inspection.'],
+    ],
+  },
+  'anti-termite-piping': {
+    signs: ['You are building a new house, villa or commercial building', 'The foundation and plinth work is done but flooring is not yet laid', 'You want termite protection that can be renewed without breaking floors', 'The site is in an area with known termite problems'],
+    prep: ['Contact us before the flooring stage so the pipes can be laid in time', 'Share the building plan or plinth layout if available', 'Plan an accessible spot for the injection points around the building'],
+    faqs: [
+      ['When should the anti-termite piping system be installed?', 'It must be installed during construction, after the plinth work and before the flooring is laid. It cannot be fitted under a finished floor.'],
+      ['How is it different from normal termite treatment?', 'Normal treatment is done once on the soil. With the piping system, the treatment can be pumped in again through the access points for years, without drilling or breaking the floor.'],
+      ['How much does the piping system cost?', 'The price depends on the building size and layout. We give a quote after checking the site and plan.'],
+    ],
+  },
+};
+
 // Renders a service's photo, or — for services without a licensed photo yet
 // (icon-based placeholders until real photos are provided) — a branded icon
 // tile in its place, matching the original image's box so layout never shifts.
@@ -949,7 +1070,7 @@ const servicesBody = `
     </section>
 `;
 writeFile('services.html', page('', 'services.html', {
-  title: 'Pest Control Services in Hyderabad | GVR Pest Control',
+  title: 'All Pest Control Services &amp; Treatments | GVR Hyderabad',
   description: 'Cockroach, termite, bed bug, mosquito, rodent, ant, wood borer and general pest control services for homes and businesses in Hyderabad.',
   canonical: 'services.html', body: servicesBody + jsonLd({
     '@type': 'ItemList', name: 'Pest Control Services in Hyderabad',
@@ -1142,6 +1263,75 @@ writeFile('cleaning-services.html', page('', 'cleaning-services.html', {
   canonical: 'cleaning-services.html', body: cleaningBody
 }));
 
+// FAQ list for a service page: a price question built from the real price list, then the service's own FAQs.
+function serviceFaqs(s) {
+  const extra = SERVICE_EXTRA[s.slug];
+  const priceQ = [`How much does ${s.name.toLowerCase()} cost in Hyderabad?`,
+    s.prices
+      ? `${s.name} at GVR Pest Control starts at ${formatRupees(s.prices[0])} for a 1 BHK home. ${s.prices.map((a, i) => `${i + 1} BHK: ${formatRupees(a)}`).join(', ')}. Larger homes and commercial properties are quoted after a free inspection.`
+      : `${s.name} is priced after a free inspection, because the cost depends on the size of the property and the level of the problem. Call or WhatsApp 91545 66701 to book the inspection.`];
+  return [priceQ, ...extra.faqs];
+}
+
+function serviceExtraSections(s) {
+  const extra = SERVICE_EXTRA[s.slug];
+  const lower = s.name.toLowerCase();
+  const list = items => `<ul class="benefit-list">${items.map(p => `<li class="benefit-item"><span class="benefit-item__check">✓</span><span>${p}</span></li>`).join('')}</ul>`;
+  return `
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__content">
+            <h2 class="section-title" style="font-size:1.5rem;">Signs You Need ${s.name}</h2>
+            ${list(extra.signs)}
+          </div>
+          <div class="about__content">
+            <h2 class="section-title" style="font-size:1.5rem;">How to Prepare for the Visit</h2>
+            ${list(extra.prep)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">How Our ${s.name} Service Works</h2>
+        </div>
+        <div class="process-steps">
+          ${PROCESS.map((p, i) => `
+          <article class="process-step">
+            <div class="process-step__node"><span class="process-step__number">${p.n}</span>${i < PROCESS.length - 1 ? '<div class="process-step__line" aria-hidden="true"></div>' : ''}</div>
+            <div class="process-step__body"><span class="process-step__label">Step ${p.n}</span><h3 class="process-step__title">${p.t}</h3><p class="process-step__desc">${p.d}</p></div>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section telangana-section" style="padding-top:1rem;">
+      <div class="container">
+        <h2 class="section-title" style="font-size:1.5rem;">${s.name} Across Hyderabad</h2>
+        <p class="about__paragraph">We provide ${lower} for homes, apartments, offices, restaurants and commercial properties across Hyderabad and Secunderabad, including:</p>
+        <div class="localities__chips">${LOCALITIES.slice(0, 24).map(l => `<span class="chip">${l}</span>`).join('')}</div>
+        <p class="localities__note"><a href="../areas-we-serve.html">See all areas we serve</a> · Call or WhatsApp <a href="tel:${PHONE_TEL}">91545 66701</a> to check a slot in your area.</p>
+      </div>
+    </section>
+
+    <section class="section faq-section" style="padding-top:1rem;">
+      <div class="container">
+        <h2 class="section-title" style="font-size:1.5rem;margin-bottom:1.25rem;">${s.name} FAQs</h2>
+        <div class="faq-accordion">
+          ${serviceFaqs(s).map(([q, a]) => `
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span class="faq-question__text">${q}</span><span class="faq-question__icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer"><div class="faq-answer__inner"><p>${a}</p></div></div>
+          </div>`).join('')}
+        </div>
+        <p class="about__paragraph" style="margin-top:1.25rem;">More questions? Read our <a href="../faq.html">full FAQ</a> or see <a href="../pricing.html">all prices</a>.</p>
+      </div>
+    </section>`;
+}
+
 // ---------------- SERVICE DETAIL PAGES ----------------
 SERVICES.forEach((s, idx) => {
   const prev = SERVICES[(idx - 1 + SERVICES.length) % SERVICES.length];
@@ -1172,11 +1362,18 @@ ${s.prices ? `            ${bhkPriceRows(s)}
           <a href="${next.slug}.html" class="btn btn--secondary-outline"><span>${next.name}</span> &rarr;</a>
         </div>
       </div>
-    </section>`;
+    </section>
+${serviceExtraSections(s)}`;
   writeFile(`services/${s.slug}.html`, page('../', `services/${s.slug}.html`, {
     title: `${s.name} in Hyderabad | GVR Pest Control`,
     description: `${s.name} in Hyderabad. ${s.prices ? `Prices from ${formatRupees(s.priceFrom)} for 1 BHK.` : 'Request a quote after inspection.'} ${s.short}`,
-    canonical: `services/${s.slug}.html`, body
+    canonical: `services/${s.slug}.html`, body: body + jsonLd({
+      '@type': 'FAQPage',
+      mainEntity: serviceFaqs(s).map(([q, a]) => ({
+        '@type': 'Question', name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') }
+      }))
+    })
   }));
 });
 
@@ -2007,9 +2204,18 @@ const sitemapUrls = [
   ...STATIC_PAGES.map(p => `${SITE_ORIGIN}/${p}`),
   ...SERVICES.map(s => `${SITE_ORIGIN}/services/${s.slug}.html`)
 ];
+// lastmod: today if the built page differs from the committed copy, else the date of its last commit.
+function lastmodFor(u) {
+  const { execFileSync } = require('child_process');
+  const rel = path.join(OUT, u.slice(SITE_ORIGIN.length + 1) || 'index.html');
+  const git = args => { try { return execFileSync('git', args, { encoding: 'utf8', cwd: __dirname }).trim(); } catch (e) { return null; } };
+  const changed = git(['diff', '--numstat', 'HEAD', '--', rel]);
+  const last = git(['log', '-1', '--format=%cs', '--', rel]);
+  return (changed || !last) ? new Date().toISOString().slice(0, 10) : last;
+}
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
+${sitemapUrls.map(u => `  <url><loc>${u}</loc><lastmod>${lastmodFor(u)}</lastmod></url>`).join('\n')}
 </urlset>
 `;
 writeFile('sitemap.xml', sitemapXml);
